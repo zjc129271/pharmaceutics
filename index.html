@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制剂工坊：药剂学徒升职记</title>
+<meta name="theme-color" content="#0E6B63">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root {
+  --bg: #F3F1EA;
+  --paper: #FFFFFF;
+  --ink: #222A2E;
+  --muted: #5E6C63;
+  --line: #D9DDD2;
+  --brand: #0E6B63;
+  --brand2: #12857B;
+  --brand-soft: #E2F1EF;
+  --gold: #E4A12F;
+  --gold-soft: #FFF3D9;
+  --red: #CE4B35;
+  --red-soft: #FBEAE6;
+  --green: #2E8B57;
+  --green-soft: #E6F5EB;
+  --blue: #3467B0;
+  --radius: 16px;
+  --shadow: 0 2px 12px rgba(30, 42, 34, 0.07);
+  --shadow-lift: 0 10px 24px rgba(30, 42, 34, 0.14);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "微软雅黑", system-ui, -apple-system, sans-serif;
+  font-size: 16px; line-height: 1.65;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: break-word;
+}
+.qtext, .opt, .gitem, .qa-ans, .ptext, .qatext, .slot, .chip, .bubble, .ml, .mr, .mission p, .wb-sub, .note-item p, .feed-exp, .wrong-card .we, .wrong-card .wq { overflow-wrap: anywhere; word-break: break-word; }
+button { font-family: inherit; }
+.hidden { display: none !important; }
+
+.top { background: linear-gradient(120deg, #0B5750, #0E6B63 55%, #12857B); color: #FFFFFF; }
+.top-in { max-width: 1040px; margin: 0 auto; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand svg { width: 44px; height: 44px; flex: 0 0 auto; display: block; }
+.brand h1 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: 0.5px; }
+.brand p { margin: 2px 0 0; font-size: 12px; opacity: 0.85; }
+.stats { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); border-radius: 99px; padding: 4px 11px; font-size: 12px; white-space: nowrap; }
+.pill b { font-size: 14px; font-weight: 700; margin-left: 3px; }
+.pill.title { background: var(--gold-soft); color: #6B4300; border-color: transparent; }
+.pill.title b { margin: 0; }
+.iconbtn { border: 1px solid rgba(255,255,255,0.4); background: transparent; color: #FFFFFF; border-radius: 99px; padding: 4px 11px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.iconbtn:hover { background: rgba(255,255,255,0.12); }
+
+.tabs { position: sticky; top: 0; z-index: 30; background: rgba(243,241,234,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.tabs-in { max-width: 1040px; margin: 0 auto; padding: 8px 14px; display: flex; gap: 4px; overflow-x: auto; }
+.tab { border: 0; background: transparent; color: #4A5A50; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
+.tab:hover { background: #E7ECE4; }
+.tab.active { background: var(--brand); color: #FFFFFF; }
+.tbadge { display: inline-block; background: var(--red); color: #FFFFFF; border-radius: 99px; font-size: 11px; font-weight: 700; line-height: 1.5; padding: 0 6px; margin-left: 4px; vertical-align: 1px; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 16px 16px 48px; }
+
+/* ===== 地图 ===== */
+.hero { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; }
+.hero-main { flex: 1 1 320px; min-width: 240px; }
+.hero-title { font-size: 19px; font-weight: 700; }
+.hero-title b { color: var(--brand); }
+.hero-sub { font-size: 13px; color: var(--muted); margin-top: 2px; min-height: 20px; }
+.bar { height: 10px; background: #E6E9E1; border-radius: 99px; overflow: hidden; margin-top: 10px; max-width: 520px; }
+.bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2FAE8F, #0E6B63); border-radius: 99px; transition: width 0.35s ease; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.chipstat { background: #F5F8F4; border: 1px solid var(--line); border-radius: 12px; padding: 8px 13px; text-align: center; min-width: 84px; }
+.chipstat b { display: block; font-size: 19px; line-height: 1.25; color: var(--brand); }
+.chipstat span { font-size: 11.5px; color: var(--muted); }
+h2.sect { font-size: 16px; margin: 22px 0 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+h2.sect .small { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+.grid-w { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.wcard { position: relative; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 12px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.wcard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent, var(--brand)); }
+.wcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: #B7C6BB; }
+.wcard.done { border-color: #E2C27A; background: #FFFDF7; }
+.wtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wicon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; flex: 0 0 auto; background: var(--cs, #E2F1EF); color: var(--accent, var(--brand)); }
+.wicon svg { width: 28px; height: 28px; display: block; }
+.wstars { font-size: 16px; letter-spacing: 1px; white-space: nowrap; }
+.st { color: #D3D9CF; }
+.st.on { color: var(--gold); }
+.wcard .wno { font-size: 12px; font-weight: 700; color: var(--accent, var(--brand)); }
+.wcard h3 { margin: 0; font-size: 15.5px; font-weight: 700; line-height: 1.4; }
+.wcard .wsub { font-size: 12px; color: var(--muted); }
+.wtag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 1px 8px; margin-left: 4px; vertical-align: 1px; }
+.wtag.new { background: #EEF1EB; color: #6E7B71; }
+.wtag.doing { background: var(--gold-soft); color: #8A5A00; }
+.wtag.done { background: var(--green-soft); color: #1C5C3B; }
+
+.grid-p { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pcard { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px 10px; text-align: center; }
+.pcard .picon { width: 46px; height: 46px; margin: 0 auto 6px; border-radius: 12px; display: grid; place-items: center; background: var(--cs, #E2F1EF); color: var(--accent, var(--brand)); }
+.pcard .picon svg { width: 28px; height: 28px; display: block; }
+.pcard b { display: block; font-size: 13px; line-height: 1.45; }
+.pcard span { display: block; font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.pcard.locked { opacity: 0.45; filter: grayscale(1); }
+.grid-b { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; text-align: center; }
+.badge .bicon { width: 34px; height: 34px; margin: 0 auto 6px; display: grid; place-items: center; border-radius: 50%; background: var(--gold-soft); color: #A86A0C; }
+.badge .bicon svg { width: 19px; height: 19px; display: block; }
+.badge .bname { font-size: 13px; font-weight: 700; }
+.badge .bdesc { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.badge.locked { opacity: 0.5; }
+.badge.locked .bicon { background: #E9EEE7; color: #8A968C; }
+
+/* ===== 车间页 ===== */
+.backbtn { margin-bottom: 10px; }
+.wbanner { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; position: relative; overflow: hidden; }
+.wbanner::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent, var(--brand)); }
+.wb-left { display: flex; align-items: center; gap: 14px; min-width: 240px; flex: 1 1 320px; }
+.wb-icon { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; background: var(--cs, #E2F1EF); color: var(--accent, var(--brand)); flex: 0 0 auto; }
+.wb-icon svg { width: 38px; height: 38px; display: block; }
+.wb-title { font-size: 12px; color: var(--accent, var(--brand)); font-weight: 700; }
+.wbanner h2 { margin: 0; font-size: 21px; line-height: 1.35; }
+.wb-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.wb-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.wb-stars { font-size: 26px; letter-spacing: 3px; line-height: 1.1; }
+.wb-stars .st { color: #D3D9CF; }
+.wb-stars .st.on { color: var(--gold); }
+.wb-prod { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+.wb-prod svg { width: 16px; height: 16px; vertical-align: -3px; }
+.quote { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 4px; }
+.master { width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: #FFF; display: grid; place-items: center; font-weight: 700; font-size: 16px; flex: 0 0 auto; border: 2px solid #fff; box-shadow: var(--shadow); }
+.bubble { background: var(--paper); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 8px 13px; font-size: 13.5px; color: #3D4A41; box-shadow: var(--shadow); }
+.bubble b { color: var(--brand); }
+
+.missions { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 11px; margin-top: 10px; }
+.mission { text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.13s ease, border-color 0.13s ease; display: flex; flex-direction: column; gap: 4px; }
+.mission:hover { transform: translateY(-2px); border-color: #A9C3B0; }
+.mission .mtype { font-size: 11px; font-weight: 700; color: var(--brand); letter-spacing: 0.5px; }
+.mission h3 { margin: 0; font-size: 15.5px; line-height: 1.4; }
+.mission p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.mission .mstate { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.mission.done { border-color: #A9CEB5; background: #F7FCF8; }
+.mission.done .mstate { color: var(--green); }
+.mission.locked { opacity: 0.6; }
+.mission.locked .mstate { color: #9A6A12; }
+
+details.notes { margin-top: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 0 16px; box-shadow: var(--shadow); }
+details.notes summary { cursor: pointer; padding: 13px 2px; font-weight: 700; font-size: 15px; list-style: none; display: flex; align-items: center; gap: 8px; }
+details.notes summary::-webkit-details-marker { display: none; }
+details.notes summary::before { content: "▸"; color: var(--brand); font-size: 13px; }
+details.notes[open] summary::before { content: "▾"; }
+details.notes summary span { font-size: 12px; color: var(--muted); font-weight: 400; }
+.note-item { border-top: 1px dashed var(--line); padding: 9px 0 10px; }
+.note-item b { display: block; font-size: 14.5px; margin-bottom: 1px; color: var(--ink); }
+.note-item p { margin: 0; font-size: 13.5px; color: #43524A; line-height: 1.72; }
+
+/* ===== 答题 ===== */
+.quiz-wrap, .game-wrap { max-width: 740px; margin: 0 auto; }
+.quiz-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.quiz-title { font-size: 15px; font-weight: 700; flex: 1 1 auto; }
+.quiz-right { display: flex; align-items: center; gap: 8px; }
+.quiz-counter { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.combo-chip { background: var(--gold-soft); color: #8A5A00; border-radius: 99px; padding: 2px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; animation: pop 0.3s ease; }
+.quiz-note { font-size: 12.5px; color: #8A5A00; background: var(--gold-soft); border-radius: 10px; padding: 6px 12px; margin-bottom: 9px; }
+.quiz-card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 20px 22px 18px; display: flex; flex-direction: column; }
+.qtop { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.qmod { font-size: 12px; color: var(--brand); background: var(--brand-soft); border-radius: 7px; padding: 1px 8px; font-weight: 600; }
+.qtext { font-size: 19px; font-weight: 700; line-height: 1.55; margin-bottom: 10px; }
+.hint-area { margin-bottom: 12px; }
+.btn-hint { border: 1px dashed #B9C9BD; background: #F8FAF7; color: var(--brand); border-radius: 99px; font-size: 13px; font-weight: 600; padding: 5px 14px; cursor: pointer; }
+.btn-hint:hover { background: var(--brand-soft); }
+.hintbox { margin-top: 8px; background: #FFF8E4; border: 1px solid #F0DDB6; border-radius: 10px; padding: 8px 11px; font-size: 13.5px; color: #6B4E12; line-height: 1.65; }
+.hintbox b { color: #8A5A00; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opts.judge { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: #FCFDFB; border: 1.5px solid var(--line); border-radius: 14px; padding: 11px 13px; font-size: 15.5px; line-height: 1.5; color: var(--ink); cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease; }
+.opt:hover { border-color: var(--brand2); background: #F6FBF9; }
+.opt:active { transform: scale(0.995); }
+.opt .ol { width: 25px; height: 25px; border-radius: 50%; background: #EEF2EC; color: #4C5D52; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: 0 0 auto; }
+.opts.judge .opt { justify-content: center; padding: 13px 10px; font-weight: 700; }
+.opt.correct { border-color: #2E9E6B; background: var(--green-soft); color: #14532D; }
+.opt.correct .ol { background: #2E9E6B; color: #FFF; }
+.opt.wrong { border-color: var(--red); background: var(--red-soft); color: #8F2A16; }
+.opt.wrong .ol { background: var(--red); color: #FFF; }
+.opt.locked { cursor: default; }
+.opt.locked:hover { border-color: inherit; }
+.feed { margin-top: 12px; border-radius: 13px; padding: 11px 13px; font-size: 14px; line-height: 1.7; border-left: 4px solid var(--green); background: #F3FAF5; }
+.feed.bad { border-left-color: var(--red); background: #FDF4F1; }
+.feed-top { font-weight: 700; font-size: 14.5px; }
+.feed.ok .feed-top { color: #1C6B41; }
+.feed.bad .feed-top { color: #A2331E; }
+.feed-exp { color: #3B4A41; margin-top: 3px; }
+.feed-sec { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.btn-reveal { margin-top: 14px; width: 100%; border: 0; background: var(--brand); color: #FFFFFF; font-size: 16px; font-weight: 700; padding: 12px; border-radius: 13px; cursor: pointer; transition: filter 0.12s ease; }
+.btn-reveal:hover { filter: brightness(1.08); }
+
+/* ===== 小游戏 ===== */
+.gdesc { font-size: 13px; color: var(--muted); margin: 0 0 10px 2px; }
+.gcard { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 20px 20px 18px; min-height: 280px; display: flex; flex-direction: column; }
+.gfb { border-radius: 11px; padding: 8px 12px; font-size: 13.5px; line-height: 1.6; margin-bottom: 10px; }
+.gfb.ok { background: var(--green-soft); color: #1C6B41; border: 1px solid #B9DFC7; }
+.gfb.bad { background: var(--red-soft); color: #A2331E; border: 1px solid #EFC5BB; }
+.gitem { background: linear-gradient(135deg, #F2FAF8, #E7F3F0); border: 1.5px solid #B7D9D2; border-radius: 16px; padding: 22px 16px; text-align: center; font-size: 21px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+.bins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; }
+.bin { border: 1.5px solid #B9C9BD; background: #FBFDFB; color: var(--ink); border-radius: 14px; padding: 15px 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease; }
+.bin:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-1px); }
+.bin:active { transform: scale(0.98); }
+.mgrid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.ml, .mr { text-align: left; border: 1.5px solid var(--line); background: #FCFDFB; border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5; cursor: pointer; color: var(--ink); transition: border-color 0.1s ease, background 0.1s ease; }
+.ml:hover, .mr:hover { border-color: var(--brand2); }
+.ml.sel { border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 0 0 2px rgba(14,107,99,0.15); }
+.ml.done, .mr.done { background: #F1F7F2; border-color: #BFDBC8; color: #7C9183; text-decoration: line-through; cursor: default; }
+.seq { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.slot { border: 1.5px dashed #C8D4CA; border-radius: 11px; padding: 9px 12px; font-size: 14px; color: #8B998E; background: #FAFBF8; }
+.slot.filled { border-style: solid; border-color: #A9CEB5; background: #F3FAF5; color: #1C4B33; font-weight: 600; }
+.slot .sno { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: #D8E8DE; color: var(--brand); font-size: 12px; font-weight: 700; margin-right: 6px; }
+.pool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.chip { border: 1.5px solid #B9C9BD; background: #FFFFFF; border-radius: 99px; padding: 8px 15px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--ink); transition: transform 0.1s ease, background 0.1s ease; }
+.chip:hover { background: var(--brand-soft); border-color: var(--brand); transform: translateY(-1px); }
+.chip:active { transform: scale(0.96); }
+.pask { font-size: 16px; font-weight: 700; line-height: 1.55; margin-bottom: 12px; }
+.prow { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.plabel { width: 52px; font-size: 14px; font-weight: 700; flex: 0 0 auto; }
+.prow input[type=range] { flex: 1; accent-color: var(--brand); height: 28px; }
+.pval { width: 78px; text-align: right; font-weight: 700; color: var(--brand); font-size: 15px; white-space: nowrap; flex: 0 0 auto; }
+.gexp { background: #F3FAF5; border: 1px solid #B9DFC7; border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.7; color: #2B4A38; margin-top: 4px; }
+.gexp span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* ===== 结算 ===== */
+.result-wrap { max-width: 580px; margin: 10px auto 0; }
+.result-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-lift); padding: 26px 24px 22px; text-align: center; animation: pop-in 0.28s ease; }
+.res-medal { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; background: var(--gold-soft); color: #A86A0C; display: grid; place-items: center; }
+.res-medal svg { width: 34px; height: 34px; display: block; }
+.result-card h2 { margin: 0 0 4px; font-size: 21px; }
+.res-stars { font-size: 34px; letter-spacing: 5px; line-height: 1.3; margin: 4px 0 2px; }
+.res-stars .st { color: #D3D9CF; }
+.res-stars .st.on { color: var(--gold); }
+.res-big { font-size: 37px; font-weight: 800; color: var(--brand); line-height: 1.25; margin-top: 6px; }
+.res-big span { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.res-lines { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+.res-lines li { font-size: 13px; color: var(--muted); background: #F2F5EF; border-radius: 99px; padding: 3px 11px; }
+.res-note { font-size: 13.5px; color: #3B4A41; background: #F5F8F3; border-radius: 12px; padding: 9px 12px; margin: 12px 0 0; line-height: 1.7; text-align: left; }
+.res-new { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: #8A5A00; background: var(--gold-soft); border-radius: 99px; padding: 4px 13px; }
+.res-msg { font-size: 14px; color: var(--muted); margin: 13px 0 0; }
+.res-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.btn { border: 0; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.12s ease, filter 0.12s ease; }
+.btn:active { transform: scale(0.97); }
+.btn-main { background: var(--brand); color: #FFFFFF; }
+.btn-main:hover { filter: brightness(1.08); }
+.btn-line { background: var(--paper); color: var(--brand); border: 1px solid #B9C9BD; }
+.btn-line:hover { background: var(--brand-soft); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+/* ===== 手册 & 错题本 ===== */
+.book-head { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.search { flex: 1 1 260px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; font-size: 14px; font-family: inherit; background: var(--paper); color: var(--ink); outline: none; }
+.search:focus { border-color: var(--brand2); box-shadow: 0 0 0 3px rgba(18,133,123,0.12); }
+.hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 12px; }
+.bcard { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: 13px 15px 12px; margin-bottom: 10px; }
+.bcard-head { font-size: 14px; font-weight: 700; color: var(--brand); margin-bottom: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bcard-head .cno { background: var(--brand-soft); border-radius: 6px; padding: 0 7px; font-size: 12px; }
+.bcard .note-item b { font-size: 14px; }
+.bcard .note-item p { font-size: 13.5px; }
+.wrong-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.wrong-head h2 { margin: 0; font-size: 19px; }
+.wrong-card { background: var(--paper); border: 1px solid #E8D2BF; border-left: 4px solid #D9853A; border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; }
+.wrong-card .wq { font-size: 15.5px; font-weight: 700; line-height: 1.55; margin: 4px 0 6px; }
+.wrong-card .wa { font-size: 14px; color: #1C6B41; font-weight: 700; margin-bottom: 3px; }
+.wrong-card .we { font-size: 13.5px; color: #3B4A41; line-height: 1.65; }
+.wrong-card .ws { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.wrong-card .wbtns { margin-top: 8px; }
+.fixbtn { border: 1px solid #B9C9BD; background: var(--paper); color: var(--brand); border-radius: 99px; font-size: 12px; font-weight: 600; padding: 3px 11px; cursor: pointer; }
+.fixbtn:hover { background: var(--brand-soft); }
+.empty { text-align: center; padding: 34px 10px 30px; color: var(--muted); }
+.empty svg { width: 64px; height: 64px; display: block; margin: 0 auto 8px; }
+.empty p { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.empty span { font-size: 13px; }
+
+/* ===== 简答关 ===== */
+.qa-wrap { max-width: 980px; margin: 0 auto; }
+.qa-head { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.qa-head h2 { margin: 0; font-size: 19px; }
+.qa-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.qa-head-right { min-width: 220px; flex: 0 1 280px; }
+.qa-prog { font-size: 13px; color: var(--muted); }
+.qa-prog b { font-size: 19px; color: var(--brand); }
+.qatool { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 12px 0; }
+.qachips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.small { font-size: 12.5px; padding: 4px 11px; font-weight: 600; }
+.chip.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+.chip.active:hover { background: var(--brand); }
+.qa-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.switch { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--paper); }
+.seg button { border: 0; background: transparent; padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--ink); font-weight: 600; }
+.seg button.active { background: var(--brand); color: #FFFFFF; }
+.qa-notice { font-size: 13px; color: #8A5A00; background: var(--gold-soft); border-radius: 10px; padding: 7px 12px; margin-bottom: 10px; }
+.linkbtn { border: 0; background: transparent; color: var(--brand); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 13px; padding: 0 2px; }
+.qacard { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: 13px 15px 12px; margin-bottom: 10px; }
+.qacard-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 5px; }
+.nochip { font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 6px; padding: 1px 7px; }
+.modtag { font-size: 12px; color: var(--muted); }
+.state-tag { font-size: 11.5px; border-radius: 99px; padding: 1px 8px; font-weight: 600; }
+.state-tag.bad { background: var(--red-soft); color: #A2331E; }
+.donebtn { margin-left: auto; border: 1px solid #B9C9BD; background: var(--paper); color: var(--brand); border-radius: 99px; font-size: 12px; font-weight: 600; padding: 3px 11px; cursor: pointer; white-space: nowrap; }
+.donebtn.on { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.qatext { font-size: 16px; font-weight: 700; line-height: 1.55; margin: 0 0 5px; }
+.qa-ans { font-size: 14.5px; line-height: 1.7; color: #2D382F; }
+.pblock + .pblock { margin-top: 8px; }
+.pblock-label { font-weight: 700; font-size: 14.5px; margin: 0 0 2px; }
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist li { display: flex; align-items: flex-start; gap: 6px; padding: 2px 0; }
+.pnum { flex: 0 0 auto; color: var(--brand); font-weight: 700; min-width: 1.2em; }
+.ptext { flex: 1; }
+.tipbox { background: #F4F7F3; border-radius: 10px; padding: 8px 11px; font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-top: 8px; }
+.tipbox b { color: var(--brand); }
+.cardwrap { max-width: 700px; margin: 0 auto; }
+.cardpos { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.flashcard { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 20px 20px 18px; min-height: 260px; display: flex; flex-direction: column; }
+.fc-mod { font-size: 12px; color: var(--brand); background: var(--brand-soft); border-radius: 6px; padding: 1px 8px; align-self: flex-start; margin-bottom: 10px; font-weight: 600; }
+.fc-q { font-size: 20px; font-weight: 700; line-height: 1.55; margin: 0 0 8px; }
+.fc-a { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.fc-a .ptext, .fc-a .pnum { font-size: 15.5px; line-height: 1.7; }
+.fc-actions { margin-top: auto; padding-top: 16px; display: flex; gap: 10px; }
+.fc-actions .btn-reveal { margin-top: 0; }
+.btn-bad { flex: 1; border-radius: 13px; padding: 12px 10px; font-size: 15px; font-weight: 700; cursor: pointer; background: var(--red-soft); color: #A2331E; border: 1px solid #EBC5BB; }
+.btn-good { flex: 1; border-radius: 13px; padding: 12px 10px; font-size: 15px; font-weight: 700; cursor: pointer; background: var(--brand); color: #FFFFFF; border: 1px solid var(--brand); }
+.btn-bad:hover, .btn-good:hover { filter: brightness(0.98); }
+.qastrip { margin-top: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); font-size: 13.5px; }
+.qastrip b { color: var(--brand); }
+.wrong-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.kbd { text-align: center; font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+
+/* 浮层 */
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
+#toasts { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.toast { background: #222A2E; color: #FFFFFF; font-size: 13px; padding: 8px 15px; border-radius: 99px; box-shadow: 0 6px 18px rgba(0,0,0,0.2); animation: toastin 0.25s ease; white-space: nowrap; }
+.toast.out { opacity: 0; transition: opacity 0.3s ease; }
+
+@keyframes pop { 0% { transform: scale(0.75); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(0.96) translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes toastin { 0% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: none; } }
+
+@media (max-width: 620px) {
+  .top-in { padding: 10px 12px; gap: 8px 10px; }
+  .brand { gap: 8px; }
+  .brand h1 { font-size: 16.5px; letter-spacing: 0.2px; }
+  .brand p { display: none; }
+  .brand svg { width: 34px; height: 34px; }
+  .stats { gap: 4px; }
+  .pill { padding: 3px 7px; font-size: 10.5px; }
+  .pill b { font-size: 11.5px; margin-left: 2px; }
+  .pill.title { padding: 3px 7px; }
+  .iconbtn { padding: 3px 7px; font-size: 10.5px; }
+  .tabs-in { padding: 6px 10px; gap: 2px; }
+  .tab { font-size: 13px; padding: 7px 11px; }
+  main { padding: 12px 12px 40px; }
+  .hero { padding: 14px 14px; }
+  .hero-title { font-size: 17px; }
+  .hero-badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .chipstat { min-width: 0; padding: 6px 3px; border-radius: 10px; }
+  .chipstat b { font-size: 16px; }
+  .chipstat span { font-size: 10.5px; white-space: nowrap; }
+  .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .wcard { padding: 11px 11px 10px; }
+  .wicon { width: 36px; height: 36px; border-radius: 11px; }
+  .wicon svg { width: 22px; height: 22px; }
+  .wcard h3 { font-size: 14px; }
+  .wcard .wsub { font-size: 11px; }
+  .wbanner { padding: 14px 14px; gap: 8px; }
+  .wbanner h2 { font-size: 18px; }
+  .wb-left { gap: 10px; min-width: 0; }
+  .wb-icon { width: 50px; height: 50px; border-radius: 14px; }
+  .wb-icon svg { width: 30px; height: 30px; }
+  .wb-right { align-items: flex-start; }
+  .wb-stars { font-size: 22px; }
+  .quote { gap: 8px; }
+  .master { width: 34px; height: 34px; font-size: 14px; }
+  .bubble { font-size: 13px; padding: 7px 11px; }
+  .grid-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-p { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pcard { padding: 10px 6px 8px; }
+  .pcard .picon { width: 38px; height: 38px; border-radius: 10px; }
+  .pcard .picon svg { width: 23px; height: 23px; }
+  .pcard b { font-size: 12px; }
+  .pcard span { font-size: 10px; }
+  .missions { grid-template-columns: 1fr; gap: 9px; }
+  .mission { padding: 12px 13px; }
+  .quiz-card, .gcard { padding: 16px 14px 14px; border-radius: 16px; }
+  .qtext { font-size: 17px; }
+  .opt { font-size: 15px; padding: 10px 11px; }
+  .opts.judge .opt { padding: 12px 8px; }
+  .gitem { font-size: 18px; padding: 18px 12px; }
+  .mgrid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .ml, .mr { font-size: 13px; padding: 9px 9px; }
+  .bins { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bin { padding: 13px 8px; font-size: 14px; }
+  .prow { gap: 8px; }
+  .pval { width: 66px; font-size: 14px; }
+  .res-big { font-size: 32px; }
+  .result-card { padding: 20px 16px 18px; }
+  .fc-q { font-size: 18px; }
+  .qatext { font-size: 15px; }
+  .flashcard { padding: 16px 14px 14px; }
+  .qa-head { padding: 12px 14px; }
+  .qa-head h2 { font-size: 17px; }
+  .qatool { gap: 8px; }
+  .qachips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .qachips .chip { flex: 0 0 auto; }
+  .qa-right { width: 100%; justify-content: space-between; }
+  .wrong-head { align-items: flex-start; }
+  .wrong-actions { width: 100%; }
+  .wrong-actions .btn { flex: 1 1 auto; }
+  .qacard { padding: 12px 13px 11px; }
+}
+@media (max-width: 360px) {
+  .brand h1 { font-size: 15px; }
+  .pill { padding: 3px 6px; font-size: 10.5px; }
+  .chipstat b { font-size: 15px; }
+  .grid-w { gap: 7px; }
+  .wcard h3 { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="rgba(255,255,255,0.16)"/><path d="M19 9h10M21 9v10L11.5 35a3.2 3.2 0 0 0 2.8 4.8h19.4A3.2 3.2 0 0 0 36.5 35L27 19V9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 31h16" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/><circle cx="21.5" cy="36" r="1.8" fill="#FFFFFF"/></svg>
+      <div>
+        <h1>制剂工坊 · 药剂学徒升职记</h1>
+        <p>药物制剂技术重点 · 10 个车间 · 边玩边记</p>
+      </div>
+    </div>
+    <div class="stats">
+      <span class="pill title" title="通过车间验收来升职">职位<b id="hTitle">见习生</b></span>
+      <span class="pill">工分<b id="hPoints">0</b></span>
+      <span class="pill">星级<b id="hStars">0/30</b></span>
+      <span class="pill">图鉴<b id="hProd">0/10</b></span>
+      <button class="iconbtn" id="soundBtn" type="button" data-act="sound">音效：开</button>
+      <button class="iconbtn" type="button" data-act="reset">重置</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="功能导航">
+  <div class="tabs-in">
+    <button class="tab active" type="button" data-act="tab" data-tab="map">车间地图</button>
+    <button class="tab" type="button" data-act="tab" data-tab="qa">简答关</button>
+    <button class="tab" type="button" data-act="tab" data-tab="book">工艺手册</button>
+    <button class="tab" type="button" data-act="tab" data-tab="wrong">错题本<span id="wrongBadge" class="tbadge hidden">0</span></button>
+  </div>
+</nav>
+
+<main>
+  <section id="view-map" class="view"></section>
+  <section id="view-workshop" class="view hidden"></section>
+  <section id="view-qa" class="view hidden"></section>
+  <section id="view-quiz" class="view hidden"></section>
+  <section id="view-game" class="view hidden"></section>
+  <section id="view-result" class="view hidden"></section>
+  <section id="view-book" class="view hidden"></section>
+  <section id="view-wrong" class="view hidden"></section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toasts" aria-live="polite"></div>
+
+<script id="db" type="application/json">{"chapters": [{"id": 1, "title": "绪论", "short": "绪论", "workshop": "入职培训室", "product": "剂型图鉴卡", "icon": "card", "quote": "新来的？先把厂规和剂型认全，别把药丸当糖吃。", "notes": [["剂型 ≠ 制剂", "剂型是类别，制剂是具体品种。丸剂是剂型，9g 大蜜丸是制剂。"], ["药剂学与药品", "药剂学研究药物制剂的基本理论、处方设计、制备工艺、质量控制和合理应用；药品规定有适应证、用法和用量，用于预防、诊断、治疗人的疾病并调节生理功能。"], ["有效期三种标示", "标明有效期：用到当月最后一天；标明失效期：用到上月最后一天；标明有效期＋批号：从批号日期起算 2 年（如批号 20040302、有效期 2 年，用到 2006-03-01）。"], ["特殊管理药品", "麻醉药品、精神药品、医疗用毒性药品、放射性药品。"], ["假药与劣药", "假药——所含成分与国家药品标准规定的成分不符（非药品冒充药品、变质的、适应证超范围等）；劣药——成分的含量不符合国家药品标准（未标或更改有效期、污染、更改批号、超过有效期、擅加着色剂等）。"], ["《中国药典》四部", "一部中药；二部化学药；三部生物制品；四部通则和药用辅料。现行 2025 年版，第一版 1953 年版。"], ["剂型重要性 5 点", "改变作用性质（硫酸镁：口服泻下、注射镇静解痉）；改变作用速度（注射剂、吸入气雾剂起效快）；降低或消除毒副作用（氨茶碱制成栓剂）；影响药效发挥（胰岛素、链霉素须制成注射剂）；产生靶向作用（脂质体、微球）。"], ["剂型按形态分类", "液体：溶液剂、注射剂、合剂、洗剂、搽剂；固体：散剂、丸剂、片剂、膜剂、栓剂；半固体：软膏剂、乳膏剂、糊剂；气体：气雾剂、喷雾剂。"], ["处方与保存", "处方分法定处方、协定处方、医师处方。普通/急诊/儿科处方保存 1 年；医疗用毒性药品和第二类精神药品处方 2 年；麻醉药品和第一类精神药品处方 3 年。"], ["处方颜色标识", "普通白；急诊淡黄标“急诊”；儿科淡绿标“儿科”；麻、精一淡红标“麻、精一”；精二白标“精二”。"], ["非处方药标识", "甲类非处方药红底白字；乙类非处方药绿底白字。"], ["处方四查十对", "查处方：对科别、姓名、年龄；查药品：对药名、剂型、规格、数量；查配伍禁忌：对药品性状、用法用量；查用药合理性：对临床诊断。"], ["五代制剂", "第一代普通剂型；第二代口服缓释、长效制剂；第三代控释制剂；第四代靶向给药系统；第五代自调式给药系统。后三代统称药物传递系统（DDS）。"]], "games": [{"type": "classify", "title": "剂型形态归类", "desc": "把下面这些剂型，按物质形态投进对应的货架。", "bins": ["液体剂型", "固体剂型", "半固体剂型", "气体剂型"], "items": [{"text": "溶液剂", "bin": 0, "why": "溶液剂属于液体剂型。"}, {"text": "注射剂", "bin": 0, "why": "注射剂属于液体剂型。"}, {"text": "散剂", "bin": 1, "why": "散剂属于固体剂型。"}, {"text": "片剂", "bin": 1, "why": "片剂属于固体剂型。"}, {"text": "栓剂", "bin": 1, "why": "膜剂、栓剂按形态属固体剂型。"}, {"text": "软膏剂", "bin": 2, "why": "软膏剂属于半固体剂型。"}, {"text": "乳膏剂", "bin": 2, "why": "乳膏剂属于半固体剂型。"}, {"text": "气雾剂", "bin": 3, "why": "气雾剂属于气体剂型。"}, {"text": "喷雾剂", "bin": 3, "why": "喷雾剂属于气体剂型。"}]}, {"type": "classify", "title": "假药劣药鉴别", "desc": "质检员上岗：把情形分到“假药”或“劣药”的章里。", "bins": ["假药", "劣药"], "items": [{"text": "以非药品冒充药品", "bin": 0, "why": "按假药论处：以非药品冒充药品。"}, {"text": "变质的", "bin": 0, "why": "按假药论处：变质的。"}, {"text": "所标明的适应证超出规定范围", "bin": 0, "why": "按假药论处：适应证或功能主治超出规定范围。"}, {"text": "未标明或者更改有效期", "bin": 1, "why": "按劣药论处：未标明或者更改有效期的。"}, {"text": "被污染的", "bin": 1, "why": "按劣药论处：被污染的。"}, {"text": "不注明或者更改生产批号", "bin": 1, "why": "按劣药论处：不注明或者更改生产批号的。"}, {"text": "超过有效期的", "bin": 1, "why": "按劣药论处：超过有效期的。"}, {"text": "擅自添加着色剂、防腐剂", "bin": 1, "why": "按劣药论处：擅自添加着色剂、防腐剂、香料、矫味剂及辅料的。"}]}], "quiz": [{"q": "关于“剂型”与“制剂”，下列说法正确的是？", "opts": ["剂型是类别，制剂是具体品种", "剂型是具体品种，制剂是类别", "丸剂是制剂，9g 大蜜丸是剂型", "两者是一回事，只是叫法不同"], "ans": 0, "hint": "想想“丸剂”和“9g 大蜜丸”哪个是类别、哪个是具体品种。", "exp": "剂型是类别，制剂是具体品种：丸剂是剂型，9g 的大蜜丸是一个制剂。", "sec": "一、药物制剂及相关术语的概念"}, {"q": "某批药品批号为 20040302，标明“有效期 2 年”，该批药品可使用到哪一天？", "opts": ["2006 年 3 月 1 日", "2006 年 3 月 2 日", "2006 年 3 月 31 日", "2005 年 3 月 2 日"], "ans": 0, "hint": "有效期 2 年：从批号中的日期起算，用到到期日的前一天。", "exp": "例：批号 20040302、有效期 2 年，可使用到 2006 年 3 月 1 日止，3 月 2 日起失效。", "sec": "二、药品有效期的表示方法"}, {"q": "下列哪一组全部属于特殊管理药品？", "opts": ["麻醉药品、精神药品、医疗用毒性药品、放射性药品", "处方药、非处方药、保健食品、消毒剂", "麻醉药品、抗生素、疫苗、血液制品", "精神药品、放射性药品、中药饮片、中成药"], "ans": 0, "hint": "四类：麻、精、毒、放射。", "exp": "特殊管理药品包括麻醉药品、精神药品、医疗用毒性药品、放射性药品四类。", "sec": "三、特殊管理药品"}, {"q": "下列情形中，按假药论处的是？", "opts": ["未标明或者更改有效期", "超过有效期", "以非药品冒充药品", "擅自添加着色剂、防腐剂"], "ans": 2, "hint": "假药看成分：冒充、变质、超范围；期限、批号、污染这些多归劣药。", "exp": "以非药品冒充药品属于按假药论处；未标有效期、超过有效期、擅加着色剂等属于按劣药论处。", "sec": "四、假药与劣药"}, {"q": "《中国药典》四部收载的内容主要是？", "opts": ["中药", "化学药", "生物制品", "通则和药用辅料"], "ans": 3, "hint": "一部中药、二部化学药、三部生物制品，剩下的四部管“规矩”和辅料。", "exp": "四部收载通则和药用辅料，包括制剂通则、检验方法、指导原则、标准物质和试液试药相关通则，以及药用辅料等。", "sec": "六、《中国药典》"}, {"q": "硫酸镁口服可泻下、注射可镇静解痉，这体现了剂型可以？", "opts": ["改变药物的作用速度", "改变药物的作用性质", "产生靶向作用", "降低药物的毒副作用"], "ans": 1, "hint": "同一味药，剂型不同作用就变了——这是“性质”还是“速度”？", "exp": "同一药物因剂型不同呈现不同作用：硫酸镁口服泻下、注射镇静解痉，体现剂型可改变药物的作用性质。", "sec": "七、药物剂型的重要性"}, {"q": "炉甘石洗剂按分散系统分类属于？", "opts": ["溶液型药剂", "胶体溶液型药剂", "混悬型药剂", "乳剂型药剂"], "ans": 2, "hint": "炉甘石不溶于水，以固体微粒分散在水中；原文“剂型归属典型判断”里有它。", "exp": "炉甘石洗剂按分散系统属混悬剂；石灰搽剂按分散系统属乳剂。", "sec": "八、药物剂型的分类"}, {"q": "麻醉药品和第一类精神药品处方的保存期限是？", "opts": ["1 年", "2 年", "3 年", "5 年"], "ans": 2, "hint": "普通/急诊/儿科 1 年，精二 2 年，麻/精一 3 年。", "exp": "麻醉药品和第一类精神药品处方为淡红色、右上角标注“麻、精一”，保存 3 年。", "sec": "九、处方"}, {"q": "判断：《中国药典》一部收载化学药品、抗生素、生化药品和放射性药品。", "opts": ["正确", "错误"], "ans": 1, "hint": "一部中药，二部才是化学药。", "exp": "错误。一部收载中药（药材、饮片、植物油脂和提取物、成方制剂和单味制剂）；二部收载化学药。", "sec": "六、《中国药典》"}, {"q": "判断：非处方药专有标识中，甲类为红底白字，乙类为绿底白字。", "opts": ["正确", "错误"], "ans": 0, "hint": "红甲绿乙。", "exp": "正确。甲类非处方药为红底白字，乙类非处方药为绿底白字。", "sec": "九、处方"}], "boss": [{"q": "某药品标签标明“有效期 2005 年 4 月”，该批药品可使用到？", "opts": ["2005 年 4 月 1 日", "2005 年 4 月 30 日", "2005 年 5 月 1 日", "2005 年 12 月 31 日"], "ans": 1, "hint": "标“有效期”用到当月最后一天；标“失效期”才用到上月最后一天。", "exp": "标明“有效期 2005 年 4 月”，指可使用到 2005 年 4 月 30 日止，5 月 1 日起失效。", "sec": "二、药品有效期的表示方法"}, {"q": "下列情形中，按劣药论处的是？", "opts": ["变质的", "以他种药品冒充此种药品的", "被污染的", "所标明适应证超出规定范围的"], "ans": 2, "hint": "劣药多与“含量不符、期限、污染、批号”有关。", "exp": "被污染的按劣药论处；变质、冒充、适应证超范围属于按假药论处。", "sec": "四、假药与劣药"}, {"q": "关于《中国药典》，说法错误的是？", "opts": ["由国家药典委员会编纂", "具有法律约束力", "现行版为 2020 年版", "一部收载中药"], "ans": 2, "hint": "注意现行版本的年份，第一版是 1953 年版。", "exp": "现行版为 2025 年版（第一版 1953 年版），因此“现行版为 2020 年版”错误。", "sec": "六、《中国药典》"}, {"q": "按给药途径分类，下列属于黏膜给药剂型的是？", "opts": ["口服溶液剂", "舌下片剂", "软膏剂", "注射剂"], "ans": 1, "hint": "黏膜给药包括滴眼、滴鼻、含漱、舌下片、贴膜等。", "exp": "黏膜给药剂型如滴眼剂、滴鼻剂、含漱剂、舌下片剂、粘贴片及贴膜剂等；口服溶液经胃肠道，软膏剂经皮肤，注射剂经注射途径。", "sec": "八、药物剂型的分类"}, {"q": "判断：GMP 是适用于制药行业的强制性标准。", "opts": ["正确", "错误"], "ans": 0, "hint": "GMP＝《药品生产质量管理规范》。", "exp": "正确。GMP 即《药品生产质量管理规范》，是一套适用于制药行业的强制性标准。", "sec": "十、GMP"}, {"q": "现代药物制剂五代发展中，“口服缓释制剂和长效制剂”属于第几代？", "opts": ["第一代", "第二代", "第三代", "第四代"], "ans": 1, "hint": "第一代普通剂型，第二代缓释长效，第三代控释，第四代靶向，第五代自调式。", "exp": "第二代药物制剂为口服缓释制剂和长效制剂；第一代为片剂、注射剂、胶囊剂、气雾剂等，第三代为控释制剂，第四代为靶向给药系统，第五代为自调式给药系统。", "sec": "十一、现代药物制剂的五代发展"}], "full": [{"q": "下列关于“剂型”与“制剂”的举例，说法正确的是？", "opts": ["片剂是剂型，元胡止痛片是制剂", "片剂是制剂，元胡止痛片是剂型", "阿司匹林片是剂型，片剂是制剂", "红霉素粉针剂和注射剂都是剂型"], "ans": 0, "hint": "剂型是类别（片剂、注射剂），制剂是具体品种（元胡止痛片、阿司匹林片）。", "exp": "剂型是类别，制剂是具体品种。片剂、丸剂、注射剂是剂型；元胡止痛片、9g 大蜜丸、止喘灵注射液是对应的制剂；阿司匹林片、红霉素粉针剂属制剂；阿司匹林片作为冠名上市、标明功效与用法用量的成品药物又可称成药。", "sec": "一、药物制剂及相关术语"}, {"q": "判断：双黄连口服液属于药物制剂。", "opts": ["正确", "错误"], "ans": 0, "hint": "××口服液属什么？", "exp": "正确。××口服液属药物制剂；保健食品、兽药、医疗器械（如创可贴）不属药品，百白破疫苗属生物制品。", "sec": "一、药物制剂及相关术语"}, {"q": "判断：创可贴和保健食品都属于药品。", "opts": ["正确", "错误"], "ans": 1, "hint": "创可贴是医疗器械，保健食品不是药。", "exp": "错误。创可贴属于医疗器械，保健食品不属于药品；百白破疫苗属于生物制品。", "sec": "一、药物制剂及相关术语"}, {"q": "“生产药品和调配处方时所用的附加剂和赋形剂”指的是？", "opts": ["辅料", "新药", "成药", "制剂"], "ans": 0, "hint": "附加剂＋赋形剂。", "exp": "辅料是生产药品和调配处方时所用的附加剂和赋形剂。", "sec": "一、药物制剂及相关术语"}, {"q": "“未曾在中国境内上市销售的药品”称为？", "opts": ["新药", "成药", "制剂", "辅料"], "ans": 0, "hint": "关键词：未曾在中国境内上市销售。", "exp": "新药是指未曾在中国境内上市销售的药品。", "sec": "一、药物制剂及相关术语"}, {"q": "我国的药品标准分为《中国药典》和另一类，另一类是？", "opts": ["局颁标准（主要是药品注册标准）", "药品生产质量管理规范（GMP）", "制剂通则", "企业内控标准"], "ans": 0, "hint": "药典之外就是局颁（部颁）标准。", "exp": "药品标准分为《中国药典》与局颁标准或部颁标准，后者主要是药品注册标准。", "sec": "四、药品标准"}, {"q": "下列不属于《中国药典》特点的是？", "opts": ["记载药品规格标准的最高法典", "由国家药典委员会编纂、政府颁布实施，具有法律约束力", "收载疗效确切、不良反应小、质量较稳定的常用药物和制剂", "由制药企业自行制定并备案，企业可自行修改"], "ans": 3, "hint": "药典是国家级的最高法典，不是企业自定。", "exp": "《中国药典》是药品规格标准的最高法典，由国家药典委员会编纂、政府颁布实施，具法律约束力；企业自行制定备案的不是药典特点。", "sec": "四、药品标准"}, {"q": "由医院药剂科与医师协商共同制订的处方是？", "opts": ["协定处方", "法定处方", "医师处方", "麻醉药品处方"], "ans": 0, "hint": "药剂科和医师商量出来的。", "exp": "协定处方是医院药剂科与医师协商共同制订的处方；法定处方是药典等药品标准收载、具法定性的处方；医师处方是医师对患者用药的书面文件。", "sec": "七、处方"}, {"q": "儿科处方的颜色和右上角标注分别是？", "opts": ["淡绿色，标注“儿科”", "淡黄色，标注“急诊”", "淡红色，标注“麻、精一”", "白色，标注“精二”"], "ans": 0, "hint": "白普通、黄急诊、绿儿科、红麻精一。", "exp": "儿科处方为淡绿色，右上角标注“儿科”，保存 1 年。", "sec": "七、处方"}, {"q": "第二类精神药品处方的颜色、标注和保存期限是？", "opts": ["白色，标注“精二”，保存 2 年", "淡红色，标注“麻、精一”，保存 3 年", "淡黄色，标注“急诊”，保存 1 年", "淡绿色，标注“儿科”，保存 1 年"], "ans": 0, "hint": "精二＝白色、标“精二”、2 年。", "exp": "第二类精神药品处方为白色，右上角标注“精二”，保存 2 年；普通/急诊/儿科处方 1 年，麻、精一处方 3 年。", "sec": "七、处方"}, {"q": "关于处方药与非处方药，说法正确的是？", "opts": ["处方药只准在专业性医药报刊上进行广告宣传", "非处方药必须凭医师处方才能购买", "处方药可以在电视和大众报刊上做广告", "甲类非处方药可在任何普通商店随意销售"], "ans": 0, "hint": "处方药广告只能在专业医药报刊；非处方药可自行购买。", "exp": "处方药必须凭医师处方购买使用，只准在专业性医药报刊做广告；非处方药（OTC）可自行购买和使用；甲类 OTC 红底白字、零售需药品经营许可证并配备药师，乙类绿底白字。", "sec": "七、处方"}, {"q": "甲类非处方药与乙类非处方药的专有标识颜色分别是？", "opts": ["红底白字、绿底白字", "绿底白字、红底白字", "白底红字、白底绿字", "蓝底白字、红底白字"], "ans": 0, "hint": "红甲绿乙。", "exp": "甲类非处方药专有标识为红底白字，乙类非处方药为绿底白字。", "sec": "七、处方"}, {"q": "下列不属于药物剂型重要性的是？", "opts": ["改变药物的作用性质", "改变药物的作用速度", "提高企业经济效益", "产生靶向作用"], "ans": 2, "hint": "易考：剂型意义里没有“提高经济效益”。", "exp": "剂型的重要性：改变作用性质、改变作用速度、降低毒副作用、影响药效发挥、产生靶向作用；“提高经济效益”不属于剂型意义。", "sec": "五、药物剂型的重要性"}, {"q": "判断：浸出制剂属于按分散系统分类的一类剂型。", "opts": ["正确", "错误"], "ans": 1, "hint": "按分散系统分类不含浸出制剂。", "exp": "错误。按分散系统分类包括溶液型、胶体溶液型、乳剂型、混悬型、气体分散型、固体分散型；浸出制剂（汤剂、流浸膏剂、酊剂）和注射剂、滴眼剂等属于按制备方法分类。", "sec": "六、药物剂型的分类"}]}, {"id": 2, "title": "药物制剂的基本操作", "short": "基本操作", "workshop": "前处理车间", "product": "合格原辅料", "icon": "powder", "quote": "称、量、粉碎、过筛、混合、灭菌……手上的活，差一点都算劣药。", "notes": [["基本操作四件事", "称量、粉碎、过筛、混合。"], ["称量", "架盘天平：左物右码；读数＝砝码总重＋游码读数；称重前调零、调平；砝码用镊子夹取；称量不准确可致药品含量不准，成为劣药。"], ["量取要点", "试剂瓶标签朝手心；瓶盖倒放桌面；多余药液不得倒回原瓶；量器垂直、视线与液面水平，透明液体以凹液面最低处为准；量取温度以 20℃ 为准。"], ["粉碎目的", "增大表面积，促进溶解与吸收；利于进一步制备各种剂型；便于混合均匀和服用；提高有效成分的浸出速度。"], ["特殊粉碎", "串料：熟地黄、枸杞子、大枣等黏性药材；串油：苦杏仁、桃仁、火麻仁等含油脂多的药物；蒸罐：动物的皮、肉、筋骨。"], ["湿法粉碎", "水飞法：矿物药、动物贝壳（朱砂、炉甘石、滑石粉、雄黄、珍珠）；水溶性药物硼砂、芒硝不宜。加液研磨法：樟脑、冰片等脆性小的非结晶性药物。"], ["药筛与粉末", "药典规定 9 种筛号，一号筛孔内径最大、九号最小；目＝每英寸（2.54cm）长度上的筛孔数；粉末分 6 等：最粗粉、粗粉、中粉、细粉、最细粉、极细粉。"], ["混合", "方法：搅拌、混合筒、过筛、研磨混合；等量递加法（配研法）用于比例相差大、毒剧药、贵重药；打底套色法用于色泽相差较大的物料；轻者在下、重者在上。"], ["增溶·助溶·潜溶", "增溶：表面活性剂形成胶束（如吐温-80，浓度须大于 CMC）；助溶：与第三种物质形成络合物、复盐等（碘＋碘化钾）；潜溶：两种以上溶剂混合（乙醇＋水等）。"], ["滤过", "微孔滤膜：0.22μm 除菌、0.45μm 精滤；垂熔玻璃滤器：3 号多用于常压，4 号减压/加压，6 号、G5、G6 常用于除菌滤过；超滤器可除热原。"], ["制药用水", "饮用水、纯化水、注射用水、灭菌注射用水；纯化水不得用于注射剂的配制与稀释；注射用水经纯化水蒸馏制得，70℃ 以上保温循环存放，贮存不超过 12 小时。"], ["灭菌条件", "干热：160~170℃ 2 小时以上、170~180℃ 1 小时以上、250℃ 45 分钟以上；除热原：250℃ 30 分钟以上；热压：121℃、15~30 分钟；紫外线最强波长 254nm。"], ["热压灭菌柜操作", "①必须使用饱和蒸汽；②必须排尽灭菌柜内的空气；③全部药液达到所要求的温度时开始计时；④停止加热，放出蒸汽至压力表指针为零再开柜。"], ["洁净级别", "分 A、B、C、D 四级，A 级最高。最终灭菌产品灌封：C 级背景下局部 A 级；非最终灭菌产品：B 级背景下局部 A 级；洁净室 18~26℃、相对湿度 45%~65%，压差≥10Pa、维持正压。"]], "games": [{"type": "param", "title": "灭菌温控台", "desc": "调温度、时间、波长到规定范围，调对了灭菌柜才亮绿灯。", "rounds": [{"ask": "【热压灭菌】把温度与灭菌时间调到规定范围。", "params": [{"label": "温度", "unit": "℃", "min": 100, "max": 140, "step": 1, "start": 110, "tmin": 121, "tmax": 121}, {"label": "时间", "unit": "分钟", "min": 5, "max": 60, "step": 1, "start": 10, "tmin": 15, "tmax": 30}], "exp": "热压灭菌：121℃、15~30 分钟；最可靠、应用最广，介质是高压饱和水蒸气。", "sec": "十、灭菌"}, {"ask": "【干热灭菌除热原】把温度与维持时间调到规定范围。", "params": [{"label": "温度", "unit": "℃", "min": 180, "max": 300, "step": 5, "start": 200, "tmin": 250, "tmax": 250}, {"label": "时间", "unit": "分钟", "min": 10, "max": 120, "step": 5, "start": 20, "tmin": 30, "tmax": 120}], "exp": "除热原条件：250℃、30 分钟以上（干热灭菌条件另记 160~170℃ 2 小时以上、170~180℃ 1 小时以上或 250℃ 45 分钟以上）。", "sec": "十、灭菌"}, {"ask": "【紫外线灭菌】把波长调到灭菌力最强的值。", "params": [{"label": "波长", "unit": "nm", "min": 200, "max": 300, "step": 1, "start": 220, "tmin": 254, "tmax": 254}], "exp": "紫外线波长 200~300nm，灭菌力最强的为 254nm；仅适合物体表面灭菌、无菌室空气灭菌。", "sec": "十、灭菌"}]}, {"type": "sort", "title": "热压灭菌柜操作顺序", "desc": "按正确顺序点击四张卡片，排错会报警。", "steps": ["必须使用饱和蒸汽", "必须排尽灭菌柜内的空气", "全部药液温度达到所要求的温度时开始计时", "停止加热，放出蒸汽至压力表指针为零，再打开灭菌柜"], "exp": "操作热压灭菌柜四步：饱和蒸汽 → 排尽空气 → 达到要求温度开始计时 → 压力表回零再开柜。"}], "quiz": [{"q": "用架盘天平称量，右盘砝码 20g，游码标尺读数 2.5g，物品的重量是？", "opts": ["22.5g", "20g", "17.5g", "25g"], "ans": 0, "hint": "左物右码：物品重量＝砝码总重＋游码读数。", "exp": "读数时物品重量为右盘中砝码的总和加上游码的标尺读数，即 20＋2.5＝22.5g。", "sec": "二、称量"}, {"q": "量取薄荷水等透明药液，读数时视线应与液面水平，并以什么为准？", "opts": ["凹液面最低处", "凹液面最高处", "量器刻度线中点", "任意位置"], "ans": 0, "hint": "量器垂直，视线与液面水平，透明液体看凹液面最低处。", "exp": "读数时使量器垂直，视线与液面呈水平，透明液体以液体凹面最低处为准，不能仰视或俯视。", "sec": "三、量取"}, {"q": "下列药物中，适宜采用水飞法粉碎的是？", "opts": ["朱砂", "硼砂", "樟脑", "冰片"], "ans": 0, "hint": "水飞法用于矿物药、动物贝壳；水溶性药（硼砂、芒硝）不宜；樟脑、冰片用加液研磨法。", "exp": "水飞法适用于矿物药、动物贝壳的粉碎，如朱砂、炉甘石、滑石粉、雄黄、珍珠等。", "sec": "四、粉碎"}, {"q": "含糖分、黏液质较多的药材（如熟地黄、枸杞子、大枣），粉碎时宜采用？", "opts": ["串料", "串油", "蒸罐", "水飞"], "ans": 0, "hint": "糖、黏液质→黏→串料；油多→串油；皮肉筋骨→蒸罐。", "exp": "含糖分、黏液质等黏性成分较多的药材采用串料；含油脂较多的采用串油；动物皮、肉、筋骨采用蒸罐。", "sec": "四、粉碎"}, {"q": "关于《中国药典》药筛与“目”，说法正确的是？", "opts": ["一号筛的筛孔内径最大", "九号筛的筛孔内径最大", "目数越大，筛孔内径越大", "80 目筛指每厘米长度有 80 个孔"], "ans": 0, "hint": "一号最大、九号最小；目＝每英寸（2.54cm）长度上的孔数。", "exp": "药典 9 种筛号中一号筛孔内径最大、九号最小；目是以每英寸长度上所含筛孔的数目来表示。", "sec": "五、过筛"}, {"q": "混合少量毒剧药、贵重药（如麝香、牛黄）与大量辅料时，应采用哪种混合方法？", "opts": ["等量递加法", "打底套色法", "搅拌混合法", "过筛混合法"], "ans": 0, "hint": "比例差大、毒剧、贵重→等量递加（配研法）；色泽差大→打底套色法。", "exp": "等量递加法又称配研法，比例量相差过大时采用，尤其适用于含有毒剧药品、贵重药品（如麝香、牛黄）等物料的混合。", "sec": "六、混合"}, {"q": "碘加碘化钾提高溶解度，属于哪种方法？", "opts": ["助溶", "增溶", "潜溶", "乳化"], "ans": 0, "hint": "加第三种物质形成络合物/复盐→助溶；表面活性剂胶束→增溶；混合溶剂→潜溶。", "exp": "碘与碘化钾属于助溶：难溶性药物与第三种物质形成可溶性络合物、复盐或缔合物等。", "sec": "七、溶解"}, {"q": "注射剂除菌滤过时，微孔滤膜滤器用于除菌的孔径是？", "opts": ["0.22μm", "0.45μm", "0.8μm", "1.2μm"], "ans": 0, "hint": "0.22 除菌，0.45 精滤。", "exp": "微孔滤膜滤器：0.22μm 除菌、0.45μm 精滤。", "sec": "八、滤过"}, {"q": "热压灭菌法的灭菌条件是？", "opts": ["121℃、15~30 分钟", "100℃、30 分钟", "160~170℃、2 小时以上", "60~80℃、60 分钟"], "ans": 0, "hint": "热压要用高压饱和水蒸气，121℃。", "exp": "热压灭菌法：121℃、15~30 分钟；最可靠、应用最广，介质是高压饱和水蒸气。", "sec": "十、灭菌"}, {"q": "判断：纯化水可作为注射剂的配制与稀释用水。", "opts": ["正确", "错误"], "ans": 1, "hint": "纯化水不得用于注射剂的配制与稀释，注射剂要用注射用水。", "exp": "错误。纯化水不得用于注射剂的配制与稀释；配制注射剂、滴眼剂等应用注射用水。", "sec": "九、制药用水"}], "boss": [{"q": "干热灭菌法除热原的条件是？", "opts": ["250℃、30 分钟以上", "121℃、15~30 分钟", "160~170℃、2 小时以上", "180℃、1 小时以上"], "ans": 0, "hint": "除热原比普通灭菌更“狠”：250℃ 起。", "exp": "干热灭菌除热原条件：250℃，30 分钟以上。", "sec": "十、灭菌"}, {"q": "紫外线灭菌法灭菌力最强的波长是？", "opts": ["254nm", "200nm", "300nm", "365nm"], "ans": 0, "hint": "紫外线波长 200~300nm，最强在中间偏左：254nm。", "exp": "紫外线灭菌法波长 200~300nm，灭菌力最强的波长为 254nm。", "sec": "十、灭菌"}, {"q": "注射用水的贮存要求是？", "opts": ["70℃ 以上保温循环存放，贮存不超过 12 小时", "常温存放 24 小时", "4℃ 冷藏 7 天", "阴凉处存放 7 天"], "ans": 0, "hint": "70℃ 以上保温循环，12 小时内用完。", "exp": "注射用水贮存条件：70℃ 以上保温循环存放；使用时限：贮存不得超过 12 小时。", "sec": "九、制药用水"}, {"q": "洁净区与非洁净区之间、不同级别洁净区之间的压差应不低于？", "opts": ["10Pa", "5Pa", "50Pa", "100Pa"], "ans": 0, "hint": "压差≥10Pa，洁净室维持正压。", "exp": "洁净区与非洁净区之间、不同级别洁净区之间的压差应不低于 10Pa；洁净室应维持正压状态。", "sec": "十一、无菌操作法与空气净化"}, {"q": "判断：热压灭菌时，灭菌时间应从开始加热时计时。", "opts": ["正确", "错误"], "ans": 1, "hint": "计时起点不是开始加热，而是全部药液达到规定温度时。", "exp": "错误。灭菌时间应以全部药液温度达到所要求的温度时开始计时。", "sec": "十、灭菌"}, {"q": "滤过除菌法常用的滤器是？", "opts": ["0.22μm 微孔滤膜滤器和 6 号、G5、G6 垂熔玻璃滤器", "砂滤棒", "普通漏斗", "板框压滤机"], "ans": 0, "hint": "除菌用 0.22μm 微孔滤膜，或 6 号、G5、G6 垂熔玻璃滤器。", "exp": "滤过除菌法：0.22μm 的微孔滤膜滤器和 6 号、G5、G6 垂熔玻璃滤器。", "sec": "十、灭菌"}], "full": [{"q": "称量不准确可导致药品含量不准确，这种情况按什么论处？", "opts": ["劣药", "假药", "正常误差", "合格药品"], "ans": 0, "hint": "含量不准＝劣药。", "exp": "称量不准确会导致药品含量不准确，成分含量不符合国家药品标准，按劣药论处。", "sec": "一、称量与量取"}, {"q": "使用架盘天平称量时，下列操作正确的是？", "opts": ["左盘放物品、右盘放砝码，称前游码归零并调平", "左盘放砝码、右盘放物品", "用手直接拿砝码", "称量后游码不必回零"], "ans": 0, "hint": "左物右码，砝码用镊子夹。", "exp": "架盘天平使用：放稳→游码归零、调平衡螺母使指针居中→左物右码、调游码至平衡→读数＝砝码＋游码；用后游码回零、两盘合放。砝码须用镊子夹取。", "sec": "一、称量与量取"}, {"q": "量取药液时，试剂瓶标签应朝向哪里？", "opts": ["手心", "手背", "量器外侧", "任意方向"], "ans": 0, "hint": "标签朝手心，防止药液流下沾污标签。", "exp": "量取时试剂瓶标签朝向手心，以免瓶口药液流下沾污标签；瓶盖倒放在桌面上，取用后立即盖回原瓶。", "sec": "一、称量与量取"}, {"q": "量取药液时，若注入量器的药液过量，多余部分应如何处理？", "opts": ["不得倒回原瓶", "立即倒回原瓶", "倒回原瓶前先加热", "倒回原瓶并摇匀"], "ans": 0, "hint": "倒回去会污染整瓶药液。", "exp": "如注入过量，其多余部分不得注回原瓶，以免污染原瓶内药液。", "sec": "一、称量与量取"}, {"q": "量取操作中，量取温度一般以多少摄氏度为准？", "opts": ["20℃", "10℃", "25℃", "37℃"], "ans": 0, "hint": "量取温度以 20℃ 为准。", "exp": "量取操作中液体的量取温度以 20℃ 时为准；读数时量器垂直、视线与液面呈水平，透明液体以凹面最低处为准。", "sec": "一、称量与量取"}, {"q": "下列不属于粉碎目的的是？", "opts": ["增加药物表面积，促进溶解与吸收", "便于混合均匀和服用", "加速药材中有效成分的浸出", "提高药物在体内的稳定性"], "ans": 3, "hint": "易考：“提高体内稳定性”不属粉碎目的。", "exp": "粉碎目的：增加表面积促溶解吸收；利于制备各种剂型；便于混合均匀和服用；加速药材有效成分浸出；利于药材干燥和贮存。“提高体内稳定性”不属于粉碎目的。", "sec": "二、粉碎"}, {"q": "水飞法不能用于下列哪类药物？", "opts": ["朱砂、炉甘石", "滑石粉、雄黄", "硼砂、芒硝", "珍珠"], "ans": 2, "hint": "易考：水溶性药物硼砂、芒硝不宜水飞。", "exp": "水飞法适用于矿物药、动物贝壳类（朱砂、炉甘石、滑石粉、雄黄、珍珠）；水溶性药物如硼砂、芒硝不宜采用水飞法。", "sec": "二、粉碎"}, {"q": "动物皮、肉、筋骨类药材的粉碎宜采用？", "opts": ["蒸罐", "串料", "串油", "水飞"], "ans": 0, "hint": "皮肉筋骨→蒸罐；黏性→串料；油多→串油。", "exp": "特殊粉碎：串料用于含糖分、黏液质多的药材（熟地黄、枸杞、大枣）；串油用于含油脂多的药物（苦杏仁、桃仁、火麻仁）；蒸罐用于动物的皮、肉、筋骨。", "sec": "二、粉碎"}, {"q": "人参、三七、冬虫夏草、灵芝孢子等贵重药材的粉碎宜采用？", "opts": ["超微粉碎", "干法粉碎", "混合粉碎", "水飞法"], "ans": 0, "hint": "贵重药材细得再细一点才不浪费。", "exp": "超微粉碎主要应用于贵重药材的粉碎，如人参、三七、羚羊角、冬虫夏草、灵芝孢子等。", "sec": "二、粉碎"}, {"q": "树脂、树胶、干浸膏以及含挥发性成分的物料，宜采用哪种粉碎方法？", "opts": ["低温粉碎", "水飞法", "加液研磨法", "蒸罐"], "ans": 0, "hint": "怕热的、有弹性的、含挥发的→低温粉碎（加液氮也算）。", "exp": "低温粉碎适用于温度敏感或弹性大的药物，如树脂、树胶、干浸膏、含挥发性成分的物料；加液氮属于低温粉碎。", "sec": "二、粉碎"}, {"q": "粉碎少量毒剧药或贵重药时，宜选用的粉碎器械是？", "opts": ["玻璃或玛瑙乳钵", "铁研船", "锤击式粉碎机", "万能粉碎机"], "ans": 0, "hint": "毒剧药、贵重药 → 玻璃/玛瑙乳钵，装量≤容积 1/4。", "exp": "乳钵常用于粉碎少量药物：瓷制乳钵适用于结晶性及脆性药物的研磨；毒性药或贵重药物常采用玻璃或玛瑙乳钵；加入药量一般不超过乳钵容积的 1/4。", "sec": "二、粉碎"}, {"q": "下列粉碎器械中，可密闭操作、粉尘少，并能在无菌条件下粉碎眼用、注射用药物的是？", "opts": ["球磨机", "铁研船", "锤击式粉碎机", "万能粉碎机"], "ans": 0, "hint": "密闭、无菌条件粉碎 → 球磨机。", "exp": "球磨机粉碎效率高、密闭操作、粉尘少，适应范围广，可在无菌条件下粉碎眼用、注射用药物，对结晶性、硬而脆的药物效果尤佳。", "sec": "二、粉碎"}, {"q": "多种物料同时过筛，除将物料按粒度分等外，还兼有什么作用？", "opts": ["混合作用", "灭菌作用", "溶解作用", "乳化作用"], "ans": 0, "hint": "一起过筛就顺便混匀了。", "exp": "过筛的主要目的将物料按粒度大小分等，获得较均匀的粒子；多种物料同时过筛还兼有混合的作用。", "sec": "三、过筛"}, {"q": "能全部通过一号筛，但混有能通过三号筛不超过 20% 的粉末，属于哪一级？", "opts": ["最粗粉", "粗粉", "中粉", "细粉"], "ans": 0, "hint": "最粗粉：一号筛＋三号筛≤20%。", "exp": "最粗粉：能全部通过一号筛，但混有能通过三号筛不超过 20% 的粉末；粗粉二号/四号≤40%；中粉四号/五号≤60%；细粉五号/六号≥95%；最细粉六号/七号≥95%；极细粉八号/九号≥95%。", "sec": "三、过筛"}, {"q": "混合物料时，“轻者在下、重者在上”的目的是？", "opts": ["防止轻粉飞扬、混合更均匀", "让重粉先溶解", "加快灭菌", "减少过筛次数"], "ans": 0, "hint": "轻的放下面，重的压在上面。", "exp": "混合注意事项：轻者在下、重者在上；组分比例相差过大时用等量递加法；含液体成分可用处方中其他固体成分吸收。", "sec": "四、混合"}, {"q": "用乙醇－水、甘油－水、丙二醇－水作混合溶剂增大溶解度，称为？", "opts": ["潜溶", "助溶", "增溶", "乳化"], "ans": 0, "hint": "两种以上溶剂混合→潜溶；加第三种物质形成络合物→助溶；胶束→增溶。", "exp": "潜溶是指两种或两种以上溶剂混合后溶解能力大于单一溶剂，如乙醇-水、甘油-水、丙二醇-水；助溶如碘化钾助溶碘；增溶如吐温-80 增溶克霉唑（浓度须大于 CMC）。", "sec": "五、溶解"}, {"q": "下列滤器中，化学性质稳定、吸附性小、一般不影响药液 pH 的是？", "opts": ["垂熔玻璃滤器", "砂滤棒", "普通漏斗", "板框压滤机"], "ans": 0, "hint": "影响 pH 的是砂滤棒；垂熔玻璃滤器稳定又不影响 pH。", "exp": "垂熔玻璃滤器化学性质稳定、吸附性小，一般不影响药液 pH：3 号常压、4 号减压/加压、6 号及 G5、G6 用于除菌。砂滤棒粗滤、易脱砂、吸附药液并影响 pH。", "sec": "六、滤过"}, {"q": "注射用水是由纯化水经什么方法制得的？", "opts": ["蒸馏", "离子交换", "反渗透", "电渗析"], "ans": 0, "hint": "纯化水经蒸馏才成为注射用水。", "exp": "注射用水为纯化水经蒸馏制得；蒸馏水器设隔沫装置，防止热原随雾状液滴进入冷凝器；70℃ 以上保温循环存放，贮存不超过 12 小时。", "sec": "七、制药用水"}, {"q": "采用 100℃ 流通蒸汽灭菌法时，下列说法正确的是？", "opts": ["适用于 1~2ml 安瓿剂、口服液，但不能保证杀灭所有芽孢", "是最可靠、应用最广的灭菌法", "灭菌后药效可完全保持不变", "适用于所有耐高温玻璃器皿的除热原"], "ans": 0, "hint": "流通蒸汽 100℃，杀不光芽孢，只作辅助。", "exp": "流通蒸汽灭菌法：100℃ 流通蒸汽，适用于 1~2ml 安瓿剂、口服液或不耐热制剂，不能保证杀灭所有芽孢，一般作为不耐热无菌产品的辅助灭菌手段。", "sec": "八、灭菌"}, {"q": "洁净室的四个级别中，A 级是什么区域？", "opts": ["最高级别，无菌操作关键区域", "最低级别，普通控制区", "只用于包装材料的存放区", "仅用于医疗器械清洗"], "ans": 0, "hint": "A 级最高，是无菌操作关键区域。", "exp": "药品生产区域洁净度分 A、B、C、D 四级，A 级最高，是无菌操作关键区域；最终灭菌产品灌封在 C 级背景下局部 A 级，非最终灭菌产品在 B 级背景下局部 A 级。", "sec": "九、无菌操作与洁净级别"}]}, {"id": 3, "title": "表面活性剂", "short": "表面活性剂", "workshop": "表活配料间", "product": "HLB 调配液", "icon": "flask", "quote": "HLB 调到 15 以上才好增溶，别把消泡剂当乳化剂用！", "notes": [["概念", "表面活性剂：具有很强的表面活性、能使液体的表面张力显著下降的物质；“略微减小”或“增大”表面张力都不算。分子由亲水基团和亲油基团组成。"], ["分类与代表", "阴离子型：高级脂肪酸盐（肥皂、硬脂酸钠）、硫酸化物（十二烷基硫酸钠）、磺酸化物（十二烷基苯磺酸钠）；阳离子型：季铵盐（苯扎溴铵、苯扎氯铵）；两性离子型：卵磷脂、氨基酸型与甜菜碱型；非离子型：司盘（脂肪酸山梨坦）、吐温（聚山梨酯）、卖泽、苄泽、泊洛沙姆、聚乙二醇（PEG）。"], ["各类特点", "阴离子型：去污、乳化剂，有刺激性、毒性较大、具溶血作用，只供外用；阳离子型：杀菌、消毒，毒性最大，一般不作内服；两性离子型：碱性呈阴离子性质（起泡、去污），酸性呈阳离子性质（杀菌），毒性小；非离子型：不解离、稳定性高、毒性小、溶血作用小。"], ["代表品种", "司盘——非离子型，常用作 W/O 型乳化剂；吐温——非离子型，常用作 O/W 型乳化剂和增溶剂；苯扎溴铵——阳离子型，杀菌消毒；卵磷脂——天然两性离子型，是制备注射用乳剂及脂质体的主要辅料；肥皂——阴离子型，只供外用。"], ["CMC", "临界胶束浓度：表面活性剂在溶液中开始形成胶束的最低浓度。CMC 越小，越易形成胶束，增溶能力越强；CMC 随碳链增长而降低。"], ["HLB 值", "亲水亲油平衡值。HLB 越大亲水性越强，越小亲油性越强。对应应用：1~3 消泡剂；3~6 W/O 型乳化剂；7~9 润湿剂；8~18 O/W 型乳化剂；15~18 增溶剂。"], ["HLB 加和性", "混合 HLB 值可加和计算：HLBAB＝(WA×HLBA＋WB×HLBB)/(WA＋WB)。加和性仅适用于非离子型表面活性剂。"], ["Krafft 点", "离子型表面活性剂溶解度随温度升高到某一温度时急剧增大的温度，是离子型表面活性剂的特征值（非离子型没有）；是应用温度的下限，使用温度应高于 Krafft 点；Krafft 点越高，CMC 越小。"], ["昙点（起昙）", "某些聚氧乙烯型非离子表面活性剂，温度升高到一定程度后溶解度急剧下降、溶液由澄明变混浊甚至分层，冷却后恢复澄明——可逆；原因是氢键断裂；只出现于含聚氧乙烯基的非离子型（吐温、卖泽、苄泽等）。"], ["毒性与溶血", "毒性、刺激性大小：阳离子型＞阴离子型＞非离子型。聚山梨酯类溶血强弱：吐温-20＞吐温-60＞吐温-40＞吐温-80。静脉注射用乳剂的乳化剂：泊洛沙姆和磷脂。"], ["制剂中的应用", "增溶（形成胶束，增溶剂 HLB 15~18，浓度大于 CMC）；乳化（W/O 型乳化剂 HLB 3~6，O/W 型 8~18）；润湿（HLB 7~9）；助悬；起泡与消泡；去污；杀菌与防腐。"]], "games": [{"type": "classify", "title": "表面活性剂分类", "desc": "把常见品种投进它的类型里。", "bins": ["阴离子型", "阳离子型", "两性离子型", "非离子型"], "items": [{"text": "硬脂酸钠（肥皂）", "bin": 0, "why": "肥皂属阴离子型表面活性剂（高级脂肪酸盐）。"}, {"text": "十二烷基硫酸钠", "bin": 0, "why": "硫酸化物，属阴离子型表面活性剂。"}, {"text": "苯扎溴铵", "bin": 1, "why": "季铵盐类，属阳离子型表面活性剂，常用于杀菌、消毒。"}, {"text": "卵磷脂", "bin": 2, "why": "天然两性离子型表面活性剂，是制备注射用乳剂及脂质体的主要辅料。"}, {"text": "司盘", "bin": 3, "why": "脂肪酸山梨坦类，属非离子型表面活性剂，常用作 W/O 型乳化剂。"}, {"text": "吐温", "bin": 3, "why": "聚山梨酯类，属非离子型表面活性剂，常用作 O/W 型乳化剂和增溶剂。"}, {"text": "泊洛沙姆", "bin": 3, "why": "属非离子型表面活性剂。"}, {"text": "十二烷基苯磺酸钠", "bin": 0, "why": "磺酸化物，属阴离子型表面活性剂。"}]}, {"type": "match", "title": "HLB 值配配对", "desc": "点左边的一个用途，再点右边对应的 HLB 值，配对成功即“入锅”。", "pairs": [{"l": "消泡剂", "r": "HLB 1~3"}, {"l": "W/O 型乳化剂", "r": "HLB 3~6"}, {"l": "润湿剂", "r": "HLB 7~9"}, {"l": "O/W 型乳化剂", "r": "HLB 8~18"}, {"l": "增溶剂", "r": "HLB 15~18"}], "exp": "HLB 值与应用：1~3 消泡剂；3~6 W/O 型乳化剂；7~9 润湿剂；8~18 O/W 型乳化剂；15~18 增溶剂。"}], "quiz": [{"q": "关于表面活性剂的概念，正确的是？", "opts": ["能使液体表面张力显著下降的物质", "能使液体表面张力略微减小的物质", "能增大液体表面张力的物质", "所有可溶于水的物质"], "ans": 0, "hint": "关键词是“显著下降”——略微减小、增大都不算。", "exp": "表面活性剂是指具有很强的表面活性、能使液体的表面张力显著下降的物质。", "sec": "一、表面现象与表面活性剂的概念"}, {"q": "下列属于阳离子型表面活性剂的是？", "opts": ["苯扎溴铵", "十二烷基硫酸钠", "卵磷脂", "吐温"], "ans": 0, "hint": "阳离子型代表是季铵盐类：苯扎溴铵、苯扎氯铵。", "exp": "苯扎溴铵、苯扎氯铵属季铵盐类，为阳离子型表面活性剂；十二烷基硫酸钠为阴离子型，卵磷脂为两性离子型，吐温为非离子型。", "sec": "二、表面活性剂的分类"}, {"q": "司盘属于哪类表面活性剂，常用作什么？", "opts": ["非离子型，W/O 型乳化剂", "非离子型，O/W 型乳化剂", "阴离子型，去污剂", "阳离子型，杀菌剂"], "ans": 0, "hint": "司盘（脂肪酸山梨坦）——非离子、W/O；吐温——O/W、增溶。", "exp": "司盘为脂肪酸山梨坦类，属非离子型表面活性剂，常用作 W/O 型乳化剂；吐温常用作 O/W 型乳化剂和增溶剂。", "sec": "三、各类表面活性剂的特点"}, {"q": "用吐温-80 增溶克霉唑时，吐温-80 的浓度必须超过什么才有增溶能力？", "opts": ["临界胶束浓度（CMC）", "Krafft 点", "昙点", "HLB 值 10"], "ans": 0, "hint": "增溶靠胶束，浓度要超过开始形成胶束的浓度。", "exp": "表面活性剂在水中形成胶束而增溶，浓度必须大于临界胶束浓度（CMC）才有增溶能力；如克霉唑加入吐温-80 作增溶剂。", "sec": "四、表面活性剂的特性"}, {"q": "司盘类表面活性剂的 HLB 值较小，这说明它？", "opts": ["亲油性越强", "亲水性越强", "毒性越小", "CMC 越大"], "ans": 0, "hint": "HLB 越大越亲水，越小越亲油；司盘常作 W/O 型乳化剂。", "exp": "HLB 值越大，亲水性越强；HLB 值越小，亲油性越强。司盘 HLB 较小，常用作 W/O 型乳化剂。", "sec": "四、表面活性剂的特性"}, {"q": "吐温-80 常用作增溶剂，其 HLB 值范围一般为？", "opts": ["1~3", "3~6", "7~9", "15~18"], "ans": 3, "hint": "增溶剂 HLB 15~18；O/W 乳化剂 8~18；润湿剂 7~9；W/O 乳化剂 3~6；消泡剂 1~3。", "exp": "HLB 值与应用的对应：1~3 消泡剂、3~6 W/O 型乳化剂、7~9 润湿剂、8~18 O/W 型乳化剂、15~18 增溶剂；吐温类常用作 O/W 型乳化剂和增溶剂。", "sec": "四、表面活性剂的特性"}, {"q": "下列表面活性剂中，具有 Krafft 点的是？", "opts": ["十二烷基硫酸钠", "吐温-80", "司盘", "泊洛沙姆"], "ans": 0, "hint": "Krafft 点是离子型表面活性剂的特征值，非离子型没有。", "exp": "Krafft 点是离子型表面活性剂的特征值，非离子型表面活性剂不具有 Krafft 点。十二烷基硫酸钠属阴离子型；吐温、司盘、泊洛沙姆属非离子型。", "sec": "四、表面活性剂的特性"}, {"q": "“起昙（昙点）”现象只出现于哪类表面活性剂？", "opts": ["含聚氧乙烯基的非离子型表面活性剂", "阴离子型表面活性剂", "阳离子型表面活性剂", "两性离子型表面活性剂"], "ans": 0, "hint": "起昙是含聚氧乙烯基的非离子型（吐温、卖泽、苄泽等）的“专利”。", "exp": "起昙只出现于含聚氧乙烯基的非离子型表面活性剂，如聚山梨酯类（吐温）、卖泽类、苄泽类等。", "sec": "四、表面活性剂的特性"}, {"q": "表面活性剂的毒性大小顺序一般是？", "opts": ["阳离子型＞阴离子型＞非离子型", "阴离子型＞阳离子型＞非离子型", "非离子型＞阴离子型＞阳离子型", "三者毒性相同"], "ans": 0, "hint": "阳离子型毒性最大，一般不作内服；非离子型最小。", "exp": "毒性大小顺序：阳离子型＞阴离子型＞非离子型；刺激性也是同样顺序。", "sec": "五、表面活性剂的生物学性质"}, {"q": "判断：吐温与司盘混合后的 HLB 值可用加和性公式计算。", "opts": ["正确", "错误"], "ans": 0, "hint": "两者都是非离子型——加和性只适用于非离子型。", "exp": "正确。HLB 值的加和性仅适用于非离子型表面活性剂，吐温（聚山梨酯类）和司盘（脂肪酸山梨坦类）均属非离子型。", "sec": "四、表面活性剂的特性"}], "boss": [{"q": "卵磷脂属于哪类表面活性剂，在制剂中主要用作什么？", "opts": ["天然两性离子型，制备注射用乳剂及脂质体的主要辅料", "阴离子型，去污剂", "阳离子型，杀菌消毒剂", "非离子型，消泡剂"], "ans": 0, "hint": "卵磷脂是天然的、两性的；注射用乳剂和脂质体都靠它。", "exp": "卵磷脂是天然两性离子型表面活性剂，是制备注射用乳剂及脂质体的主要辅料。", "sec": "三、各类表面活性剂的特点"}, {"q": "吐温-80 在制剂中常用作？", "opts": ["O/W 型乳化剂和增溶剂", "W/O 型乳化剂", "消泡剂", "杀菌消毒剂"], "ans": 0, "hint": "吐温（聚山梨酯）是非离子型，偏亲水。", "exp": "吐温为聚山梨酯类，属非离子型表面活性剂，常用作 O/W 型乳化剂和增溶剂。", "sec": "三、各类表面活性剂的特点"}, {"q": "Krafft 点越高的表面活性剂，其临界胶束浓度（CMC）？", "opts": ["越小", "越大", "不变", "与 Krafft 点无关"], "ans": 0, "hint": "原文：Krafft 点越高，CMC 越小。", "exp": "Krafft 点越高的表面活性剂，其临界胶束浓度越小。", "sec": "四、表面活性剂的特性"}, {"q": "吐温类表面活性剂的水溶液加热后由澄明变混浊，产生起昙的原因是？", "opts": ["氢键断裂，使表面活性剂的溶解度突然下降", "表面活性剂被氧化", "溶液 pH 升高", "胶束被破坏成单体"], "ans": 0, "hint": "温度升高破坏了表面活性剂与水之间的氢键。", "exp": "起昙产生的原因是氢键断裂，使表面活性剂的溶解度突然下降；温度降到昙点以下，氢键重新形成，溶液又变澄明；起昙见于含聚氧乙烯基的非离子型（吐温等）。", "sec": "四、表面活性剂的特性"}, {"q": "静脉注射用乳剂的乳化剂常用？", "opts": ["泊洛沙姆和磷脂", "司盘和硬脂酸钠", "肥皂和苯扎溴铵", "吐温-20 和吐温-60"], "ans": 0, "hint": "静脉注射用乳剂的乳化剂是泊洛沙姆和磷脂。", "exp": "静脉注射用乳剂的乳化剂：泊洛沙姆和磷脂。", "sec": "五、表面活性剂的生物学性质"}, {"q": "判断：卵磷脂在碱性水溶液中呈阴离子型表面活性剂性质，在酸性溶液中呈阳离子型性质。", "opts": ["正确", "错误"], "ans": 0, "hint": "卵磷脂是天然两性离子型，碱里像阴离子、酸里像阳离子。", "exp": "正确。两性离子型在碱性水溶液中呈阴离子型性质（起泡、去污），在酸性溶液中呈阳离子型性质（杀菌）；卵磷脂是天然两性离子型表面活性剂。", "sec": "三、各类表面活性剂的特点"}], "full": [{"q": "下列属于阴离子型表面活性剂，主要用作去污、乳化剂的是？", "opts": ["硬脂酸钠（肥皂）", "苯扎溴铵", "卵磷脂", "吐温"], "ans": 0, "hint": "肥皂类、硫酸化物、磺酸化物都是阴离子型。", "exp": "阴离子型表面活性剂包括高级脂肪酸盐（肥皂、硬脂酸钠）、硫酸化物（十二烷基硫酸钠）、磺酸化物（十二烷基苯磺酸钠），主要用作去污、乳化剂；有刺激性、具溶血作用，只供外用。", "sec": "二、分类与代表"}, {"q": "苯扎溴铵的主要用途及使用限制是？", "opts": ["杀菌、消毒；毒性最大，一般不作内服", "增溶；可静脉注射", "去污；只供外用", "消泡；可口服"], "ans": 0, "hint": "阳离子型：苯扎溴铵，杀菌消毒，毒性最大。", "exp": "阳离子型表面活性剂以季铵盐类为代表（苯扎溴铵、苯扎氯铵），主要用途为杀菌、消毒，毒性最大，一般不作内服。", "sec": "二、分类与代表"}, {"q": "两性离子型表面活性剂在碱性水溶液和酸性水溶液中分别呈现什么性质？", "opts": ["碱性呈阴离子型性质，酸性呈阳离子型性质", "碱性呈阳离子型性质，酸性呈阴离子型性质", "酸碱中都呈非离子型性质", "酸碱中都呈阳离子型性质"], "ans": 0, "hint": "碱里像阴离子（起泡去污），酸里像阳离子（杀菌）。", "exp": "两性离子型表面活性剂在碱性水溶液中呈阴离子型性质，起泡、去污；在酸性溶液中呈阳离子型性质，杀菌力强；毒性小、刺激性低。", "sec": "二、分类与代表"}, {"q": "关于非离子型表面活性剂的特点，正确的是？", "opts": ["不解离、稳定性高、毒性小、溶血作用小", "水溶液中解离成离子，毒性最大", "有较强溶血作用，只供外用", "在酸性溶液中呈阳离子性质"], "ans": 0, "hint": "非离子型＝不解离、稳定、毒性小、溶血小。", "exp": "非离子型表面活性剂不解离、稳定性高、毒性小、溶血作用小，如司盘、吐温、卖泽、苄泽、泊洛沙姆、聚乙二醇。", "sec": "二、分类与代表"}, {"q": "聚山梨酯类的溶血强弱顺序，正确的是？", "opts": ["吐温-20＞吐温-60＞吐温-40＞吐温-80", "吐温-80＞吐温-40＞吐温-60＞吐温-20", "吐温-40＞吐温-20＞吐温-80＞吐温-60", "四种吐温溶血作用相同"], "ans": 0, "hint": "20 最强，80 最弱：20＞60＞40＞80。", "exp": "聚山梨酯类溶血强弱：吐温-20＞吐温-60＞吐温-40＞吐温-80；静脉注射用乳剂的乳化剂仅用泊洛沙姆与磷脂。", "sec": "二、分类与代表"}, {"q": "临界胶束浓度（CMC）越小，说明该表面活性剂？", "opts": ["越易形成胶束，增溶能力越强", "越难形成胶束，增溶能力越弱", "毒性越大", "只适合做消泡剂"], "ans": 0, "hint": "CMC 越小，越容易形成胶束，增溶越强。", "exp": "CMC 越小，表面活性剂越易在较低浓度下形成胶束，增溶能力越强；CMC 随分子中碳链增长而降低，也因加入其他药物或盐类而降低。", "sec": "三、四个特征值"}, {"q": "Krafft 点是表面活性剂应用温度的什么界限？", "opts": ["下限，使用温度应高于 Krafft 点", "上限，使用温度应低于 Krafft 点", "最适温度，必须等于 Krafft 点", "与使用温度无关"], "ans": 0, "hint": "Krafft 点是应用温度的下限。", "exp": "Krafft 点是表面活性剂应用温度的下限，表面活性剂使用温度应高于其 Krafft 点；它是离子型表面活性剂的特征值，非离子型不具有。", "sec": "三、四个特征值"}, {"q": "下列不属于表面活性剂在药物制剂中应用的是？", "opts": ["增溶", "润湿", "助悬", "提高注射剂的渗透压"], "ans": 3, "hint": "表面活性剂应用 7 项：增溶、乳化、润湿、助悬、起泡消泡、去污、杀菌防腐。", "exp": "表面活性剂在制剂中的应用：增溶、乳化、润湿、助悬、起泡与消泡、去污、杀菌与防腐；提高渗透压靠渗透压调节剂，不是表面活性剂的应用。", "sec": "四、应用"}, {"q": "HLB 值为 3~6 的表面活性剂，常作什么用途？", "opts": ["W/O 型乳化剂（如司盘）", "O/W 型乳化剂（如吐温）", "增溶剂（如吐温-80）", "润湿剂"], "ans": 0, "hint": "3~6 亲油，做 W/O 型乳化剂。", "exp": "HLB 值与应用：1~3 消泡剂；3~6 W/O 型乳化剂（如司盘）；7~9 润湿剂；8~18 O/W 型乳化剂（如吐温、十二烷基硫酸钠）；15~18 增溶剂（如吐温-80）。", "sec": "四、应用"}, {"q": "阴离子型表面活性剂一般只供外用的主要原因是？", "opts": ["有刺激性、毒性较大并具溶血作用", "完全不能溶于水", "只对真菌有效", "遇光立即分解"], "ans": 0, "hint": "阴离子型：刺激性、毒性、溶血。", "exp": "阴离子型表面活性剂主要用途为去污、乳化剂；有刺激性，毒性较大并具溶血作用，只供外用。", "sec": "二、分类与代表"}]}, {"id": 4, "title": "液体制剂", "short": "液体制剂", "workshop": "液体配制间", "product": "合剂·糖浆剂", "icon": "bottle", "quote": "摇一摇，匀一匀，液体制剂最怕你偷懒不摇匀。", "notes": [["特点", "优点：分散度大、吸收快、作用迅速；给药途径广泛；使用方便、易分取剂量（适合婴幼儿和老年患者）；可减少某些药物的刺激性。缺点：化学稳定性较差；水性液体制剂易霉变；体积大，携带、运输和贮存不便。"], ["按分散体系分类", "低分子溶液剂（均相）；高分子溶液剂（均相，1~100nm）；溶胶剂（非均相，1~100nm）；混悬剂（非均相，>100nm）；乳剂（非均相，>100nm）。"], ["常用溶剂", "极性：水（最常用）、甘油、二甲基亚砜（“万能溶剂”）；半极性：乙醇、丙二醇、聚乙二醇；非极性：脂肪油、液状石蜡。"], ["常用附加剂", "增溶剂（吐温类，HLB 15~18，形成胶束）；助溶剂（碘化钾）；潜溶剂（乙醇和水、甘油和水等）；防腐剂；矫味剂；着色剂；抗氧剂；金属络合剂（依地酸二钠）。"], ["防腐剂要点", "苯甲酸及其钠盐：酸性溶液中抑菌效果好，尤适用于中药水性制剂；山梨酸：酸性好，特别适用于含聚氧乙烯型表面活性剂（吐温）的液体制剂；羟苯酯类（尼泊金类）：在含吐温的药液中不宜采用；季铵盐类（苯扎溴铵等）外用。"], ["溶液型液体制剂", "溶液剂：溶解法、稀释法、化学反应法（复方硼砂溶液）。糖浆剂：含蔗糖量不低于 45%（g/ml）；单糖浆含蔗糖 85%（g/ml）或 65%（g/g）。醑剂：挥发性药物的乙醇溶液，乙醇浓度一般 60%~90%。芳香水剂：饱和或近饱和水溶液。甘油剂：药物的甘油溶液，专供外用。"], ["高分子溶液剂", "稳定性主要因素是水化膜，其次是电荷；不稳定现象：盐析作用（加入大量电解质破坏水化膜，主要是阴离子起作用）、脱水作用（加乙醇、丙酮）、凝聚作用（相反电荷中和）、絮凝作用、陈化现象。制备方法：溶解法（溶胀过程）。"], ["溶胶剂", "固体药物微细粒子（1~100nm）分散在液体中形成的非均相液体制剂。性质：布朗运动、丁铎尔效应、胶粒带电、稳定性（主要因素是电荷排斥，其次是水化膜）；加亲水高分子溶液可作保护胶体。制备：分散法（机械、胶溶、超声）、凝聚法（物理、化学）。"], ["混悬剂", "沉降速度：与微粒半径平方成正比、与密度差成正比、与分散介质黏度成反比。稳定剂：助悬剂、润湿剂、絮凝剂与反絮凝剂（均为电解质）。沉降体积比 F 越大越稳定，口服混悬剂 F 不低于 0.90。絮凝可逆、不结块、振摇恢复；反絮凝改善流动性。"], ["乳剂", "组成：油相（O）、水相（W）、乳化剂。O/W 型（水包油）、W/O 型（油包水）；决定类型主要因素是乳化剂的类型。不稳定：分层（可逆）、絮凝（可逆）、转相（不可逆）、合并与破裂（不可逆）、酸败。制备：胶溶法（干胶法先加油再加水；湿胶法先加水再加油）、新生皂法、机械法、两相交替加入法。"], ["初乳比例", "植物油:水:胶＝4:2:1；挥发油:水:胶＝2:2:1；液状石蜡:水:胶＝3:2:1。"], ["按用途分类的液体制剂", "含漱剂（pH 微碱性，常加着色剂表示外用）；洗剂；搽剂；涂剂（启用后最多 4 周）；滴耳剂（弱酸性，多剂量装量不超过 10ml，启用后 4 周）；滴鼻剂（pH 5.5~7.5，与鼻黏液等渗，装量不超过 10ml，启用后 4 周）；灌肠剂。"]], "games": [{"type": "classify", "title": "均相还是非均相", "desc": "把剂型投进“均相”或“非均相”料斗。", "bins": ["均相液体制剂", "非均相液体制剂"], "items": [{"text": "低分子溶液剂", "bin": 0, "why": "低分子溶液剂：均相液体制剂。"}, {"text": "高分子溶液剂", "bin": 0, "why": "高分子溶液剂：均相液体制剂。"}, {"text": "糖浆剂", "bin": 0, "why": "糖浆剂属于低分子溶液剂，均相液体制剂。"}, {"text": "芳香水剂", "bin": 0, "why": "芳香水剂属于低分子溶液剂，均相液体制剂。"}, {"text": "溶胶剂", "bin": 1, "why": "溶胶剂：非均相液体制剂。"}, {"text": "混悬剂", "bin": 1, "why": "混悬剂：非均相液体制剂。"}, {"text": "乳剂", "bin": 1, "why": "乳剂：非均相液体制剂。"}]}, {"type": "match", "title": "乳剂不稳定现象配对", "desc": "把现象和它的特点配成对。", "pairs": [{"l": "分层", "r": "可逆，振摇能重新分散"}, {"l": "絮凝", "r": "可逆，是破裂或转相的前奏"}, {"l": "转相", "r": "不可逆，O/W 与 W/O 互变"}, {"l": "合并与破裂", "r": "不可逆，分成油水两相"}, {"l": "酸败", "r": "油或乳化剂发生变质"}], "exp": "乳剂不稳定现象：分层、絮凝可逆；转相、合并与破裂不可逆；酸败是油或乳化剂变质。"}], "quiz": [{"q": "液体制剂按分散体系分类，下列属于均相液体制剂的是？", "opts": ["高分子溶液剂", "溶胶剂", "混悬剂", "乳剂"], "ans": 0, "hint": "均相溶质的粒子最小，低分子溶液剂和高分子溶液剂是均相。", "exp": "低分子溶液剂、高分子溶液剂为均相液体制剂；溶胶剂、混悬剂、乳剂为非均相液体制剂。", "sec": "二、液体制剂的分类"}, {"q": "将炉甘石洗剂中的固体微粒粉碎得更细（半径减小），其沉降速度将？", "opts": ["变慢", "变快", "不变", "无法判断"], "ans": 0, "hint": "Stokes 定律：沉降速度与微粒半径的平方成正比。", "exp": "由 Stokes 定律可知，混悬微粒的沉降速度与微粒半径的平方成正比（微粒半径越小沉降越慢），与分散介质黏度成反比。", "sec": "八、混悬剂"}, {"q": "阿奇霉素干混悬剂属于口服混悬剂，其沉降体积比应不低于？", "opts": ["0.90", "0.70", "0.50", "1.00"], "ans": 0, "hint": "F 值越大越稳定，口服混悬剂不低于 0.90。", "exp": "沉降体积比 F 值在 0~1 之间，F 值越大混悬剂越稳定；口服混悬剂沉降体积比应不低于 0.90（阿奇霉素干混悬剂是混悬剂代表品种）。", "sec": "八、混悬剂"}, {"q": "用吐温作乳化剂常形成 O/W 型乳剂，用司盘常形成 W/O 型，这说明决定乳剂类型的主要因素是？", "opts": ["乳化剂的类型", "油水两相的体积比", "制备时的温度", "搅拌的速度"], "ans": 0, "hint": "乳化剂类型是主要因素，油水体积比也有影响但不是主要。", "exp": "乳剂类型的主要决定因素是乳化剂的类型；此外油水两相的体积比也影响乳剂类型。吐温为 O/W 型乳化剂，司盘为 W/O 型乳化剂。", "sec": "九、乳剂"}, {"q": "乳剂由 O/W 型转变为 W/O 型或由 W/O 型转变为 O/W 型，这种现象称为？", "opts": ["分层", "絮凝", "转相", "破裂"], "ans": 2, "hint": "乳剂类型的改变＝转相；主要原因是乳化剂类型改变。", "exp": "转相：不可逆，乳剂类型的改变，即 O/W 型与 W/O 型互变，主要原因是乳化剂的类型发生改变。", "sec": "九、乳剂"}, {"q": "以阿拉伯胶为乳化剂、用干胶法制备鱼肝油乳（O/W 型）时，油、水、胶的加入顺序是？", "opts": ["将水相加到含乳化剂的油相中，即先加油再加水", "将油相加到含乳化剂的水相中，即先加水再加油", "油、水、胶同时加入", "先加一半水再加胶"], "ans": 0, "hint": "干胶法＝“先加油再加水”；湿胶法＝“先加水再加油”。", "exp": "干胶法：将水相加到含乳化剂的油相中，即先加油再加水；湿胶法：将油相加到含乳化剂的水相中，即先加水再加油。鱼肝油乳为 O/W 型乳剂。", "sec": "九、乳剂"}, {"q": "供配制含药糖浆剂、亦可作矫味剂、助悬剂、黏合剂用的单糖浆，其含蔗糖量为？", "opts": ["85%（g/ml）或 65%（g/g）", "45%（g/ml）", "60%（g/ml）", "95%（g/ml）"], "ans": 0, "hint": "糖浆剂含蔗糖不低于 45%（g/ml）；单糖浆 85%（g/ml）或 65%（g/g）。", "exp": "单糖浆系指单纯蔗糖的近饱和水溶液，含蔗糖量为 85%（g/ml）或 65%（g/g），可供配制含药糖浆剂，亦可作矫味剂、助悬剂、黏合剂。", "sec": "五、溶液型液体制剂"}, {"q": "某含吐温-80 的糖浆剂，宜选用的防腐剂是？", "opts": ["山梨酸", "羟苯酯类（尼泊金类）", "苯酚", "甲醛溶液"], "ans": 0, "hint": "羟苯酯类在含吐温的药液中不宜采用；山梨酸特别适用于含吐温的液体制剂。", "exp": "山梨酸特别适用于含聚氧乙烯型表面活性剂（吐温）的液体制剂；羟苯酯类在含吐温的药液中不宜采用。", "sec": "四、液体制剂的附加剂"}, {"q": "胃蛋白酶合剂（高分子溶液剂）的主要稳定因素是？", "opts": ["水化膜", "电荷", "黏度", "密度差"], "ans": 0, "hint": "高分子看水化膜；溶胶剂稳定的主要因素是电荷排斥。", "exp": "高分子溶液的主要稳定因素是水化膜，其次是电荷；溶胶剂稳定的主要因素是电荷排斥，其次是水化膜。胃蛋白酶合剂属于高分子溶液剂。", "sec": "六、高分子溶液剂"}, {"q": "判断：向炉甘石洗剂中加入少量电解质，使 ζ 电位适当降低、形成疏松的絮状聚集体而沉降，这个过程称为絮凝。", "opts": ["正确", "错误"], "ans": 0, "hint": "题干的描述正是絮凝的定义。", "exp": "正确。絮凝：向混悬剂中加入少量电解质，使 ζ 电位适当降低，形成疏松的絮状聚集体而沉降；所加电解质称为絮凝剂。", "sec": "八、混悬剂"}], "boss": [{"q": "用干胶法制备鱼肝油乳，若油相为植物油，其初乳比例（植物油:水:胶）是？", "opts": ["4:2:1", "3:2:1", "2:2:1", "1:2:4"], "ans": 0, "hint": "植物油 4:2:1；挥发油 2:2:1；液状石蜡 3:2:1。", "exp": "初乳比例：植物油:水:胶＝4:2:1；挥发油:水:胶＝2:2:1；液状石蜡:水:胶＝3:2:1。", "sec": "九、乳剂"}, {"q": "下列属于非均相液体制剂的是？", "opts": ["溶胶剂", "低分子溶液剂", "高分子溶液剂", "糖浆剂"], "ans": 0, "hint": "非均相三个：溶胶剂、混悬剂、乳剂。", "exp": "非均相液体制剂包括溶胶剂、混悬剂、乳剂；低分子溶液剂、高分子溶液剂为均相液体制剂。", "sec": "二、液体制剂的分类"}, {"q": "胃蛋白酶合剂属于哪类液体制剂？", "opts": ["高分子溶液剂", "低分子溶液剂", "混悬剂", "乳剂"], "ans": 0, "hint": "代表品种：胃蛋白酶合剂、羧甲纤维素钠胶浆都是高分子溶液剂。", "exp": "高分子溶液剂的代表品种：胃蛋白酶合剂、羧甲纤维素钠胶浆等。", "sec": "十一、各类液体制剂的代表品种"}, {"q": "在含聚氧乙烯型表面活性剂（吐温）的药液中，不宜采用的防腐剂是？", "opts": ["羟苯酯类（尼泊金类）", "山梨酸", "苯甲酸", "三氯叔丁醇"], "ans": 0, "hint": "羟苯酯类会和吐温“打架”；含吐温的药液宜用山梨酸。", "exp": "羟苯酯类在含聚氧乙烯型表面活性剂（吐温）的药液中不宜采用；山梨酸特别适用于含吐温的液体制剂。", "sec": "四、液体制剂的附加剂"}, {"q": "判断：炉甘石洗剂中微粒半径越小、分散介质黏度越大，沉降越慢。", "opts": ["正确", "错误"], "ans": 0, "hint": "沉降速度与半径平方成正比、与黏度成反比。", "exp": "正确。沉降速度与微粒半径的平方成正比、与分散介质黏度成反比，所以半径越小、黏度越大，沉降越慢。", "sec": "八、混悬剂"}, {"q": "石灰搽剂按分散系统属于？", "opts": ["乳剂", "溶液剂", "混悬剂", "胶体溶液"], "ans": 0, "hint": "石灰搽剂由新生皂法（有机酸与碱发生皂化反应生成的肥皂类作乳化剂）制得。", "exp": "石灰搽剂按分散系统属乳剂，常用新生皂法制备。", "sec": "九、乳剂"}], "full": [{"q": "下列属于液体制剂缺点的是？", "opts": ["分散度大、吸收快", "给药途径广泛", "水性液体制剂易霉变", "易于分取剂量"], "ans": 2, "hint": "优点是吸收快、途径广、易分剂量、减少刺激；缺点是稳定差、易霉变、体积大。", "exp": "液体制剂优点：分散度大、吸收快；给药途径广；易于分取剂量；减少某些药物刺激性。缺点：化学稳定性差；水性液体制剂易霉变；体积大，携带、运输、贮存不便。", "sec": "一、液体制剂的特点"}, {"q": "高分子溶液剂与溶胶剂的质点大小均为 1~100nm，二者的主要区别是？", "opts": ["高分子溶液剂为均相，溶胶剂为非均相", "高分子溶液剂为非均相，溶胶剂为均相", "两者都是均相", "两者都是非均相"], "ans": 0, "hint": "一个均相稳定，一个非均相聚结不稳定。", "exp": "高分子溶液剂：1~100nm，均相，稳定（主要稳定因素水化膜）；溶胶剂：1~100nm，非均相，聚结不稳定（主要稳定因素电荷排斥）。", "sec": "二、液体制剂的分类"}, {"q": "用甘油作溶剂时，含水多少以上的甘油无刺激性？", "opts": ["10%", "5%", "20%", "30%"], "ans": 0, "hint": "含水 10% 以上无刺激；含甘油 30% 以上有防腐作用。", "exp": "甘油（丙三醇）：无水甘油对皮肤有刺激性，含水 10% 以上的甘油无刺激性；含甘油 30% 以上的液体制剂有防腐作用。", "sec": "三、液体制剂的溶剂"}, {"q": "液体制剂中含甘油达到多少以上时具有防腐作用？", "opts": ["10%", "20%", "30%", "50%"], "ans": 2, "hint": "甘油 30% 以上有防腐作用。", "exp": "含甘油 30% 以上的液体制剂有防腐作用；含水 10% 以上的甘油无刺激性。", "sec": "三、液体制剂的溶剂"}, {"q": "乙醇在水溶液中达到多少浓度以上具有防腐作用？", "opts": ["10%", "20%", "30%", "50%"], "ans": 1, "hint": "乙醇 20% 以上有防腐作用。", "exp": "乙醇：含乙醇 20% 以上的溶液有防腐作用；稀释乙醇时应冷至室温 25℃ 后再调整至需要浓度。", "sec": "三、液体制剂的溶剂"}, {"q": "被称为“万能溶剂”的是？", "opts": ["二甲基亚砜", "甘油", "乙醇", "液状石蜡"], "ans": 0, "hint": "万能溶剂＝二甲基亚砜。", "exp": "极性溶剂中，水是最常用溶剂、本身无药理作用；甘油又称丙三醇；二甲基亚砜为“万能溶剂”。", "sec": "三、液体制剂的溶剂"}, {"q": "矫味剂中的泡腾剂，通常由哪两种物质组成？", "opts": ["枸橼酸与碳酸氢钠", "蔗糖与甘油", "乙醇与丙二醇", "薄荷油与桂皮油"], "ans": 0, "hint": "有机酸＋碳酸氢钠，遇水放 CO₂。", "exp": "泡腾剂由有机酸（枸橼酸、酒石酸）与碳酸氢钠组成，遇水后产生二氧化碳气体。", "sec": "四、液体制剂的附加剂"}, {"q": "液体制剂中使用合成食用色素，其用量不得超过？", "opts": ["万分之一", "千分之一", "百分之一", "十分之一"], "ans": 0, "hint": "合成食用色素用量不得超过万分之一。", "exp": "食用色素（如苋菜红、胭脂红、柠檬黄等）用量不得超过万分之一；外用着色剂如伊红、品红、亚甲蓝等，以示不可内服。", "sec": "四、液体制剂的附加剂"}, {"q": "下列属于油溶性抗氧剂的是？", "opts": ["没食子酸丙酯、生育酚", "焦亚硫酸钠、亚硫酸氢钠", "维生素 C、硫代硫酸钠", "依地酸二钠"], "ans": 0, "hint": "水溶性：焦亚硫酸钠等；油溶性：没食子酸丙酯、生育酚。", "exp": "水溶性抗氧剂常用焦亚硫酸钠、亚硫酸氢钠、维生素 C 等；油溶性抗氧剂常用没食子酸丙酯、生育酚等；依地酸二钠是金属络合剂。", "sec": "四、液体制剂的附加剂"}, {"q": "复方硼砂溶液、硼酸甘油在制备时均采用的方法是？", "opts": ["化学反应法", "溶解法", "稀释法", "水蒸气蒸馏法"], "ans": 0, "hint": "这两个是化学反应法的代表例子。", "exp": "溶液剂制备方法有溶解法、稀释法、化学反应法（复方硼砂溶液）；甘油剂制备也有溶解法、化学反应法（硼酸甘油）。", "sec": "五、溶液型液体制剂"}, {"q": "甘油剂（药物的甘油溶液）在给药途径上的要求是？", "opts": ["专供外用", "可供静脉注射", "仅供口服", "可供滴眼"], "ans": 0, "hint": "甘油剂专供外用。", "exp": "甘油剂系指药物的甘油溶液，专供外用；制备方法有溶解法、化学反应法（硼酸甘油采用化学反应法）。", "sec": "五、溶液型液体制剂"}, {"q": "糖浆剂中蔗糖的含量应不低于？", "opts": ["45%（g/ml）", "30%（g/ml）", "65%（g/ml）", "85%（g/ml）"], "ans": 0, "hint": "糖浆剂≥45%；单糖浆 85%（g/ml）或 65%（g/g）。", "exp": "糖浆剂含蔗糖量应不低于 45%（g/ml）；单糖浆含蔗糖量为 85%（g/ml）或 65%（g/g）。", "sec": "五、溶液型液体制剂"}, {"q": "醑剂是指？", "opts": ["挥发性药物的乙醇溶液", "挥发油的饱和或近饱和水溶液", "药物的甘油溶液", "含原料药物的浓蔗糖水溶液"], "ans": 0, "hint": "醑＝挥发性药物的乙醇溶液；芳香水剂＝挥发油的水溶液。", "exp": "醑剂系指挥发性药物的乙醇溶液，可供内服或外用；芳香水剂是芳香挥发性药物（多为挥发油）的饱和或近饱和水溶液。", "sec": "五、溶液型液体制剂"}, {"q": "溶胶剂稳定的主要因素是？", "opts": ["电荷排斥", "水化膜", "黏度", "密度差"], "ans": 0, "hint": "溶胶看电荷，高分子看水化膜。", "exp": "溶胶剂稳定的主要因素是电荷排斥，其次是水化膜；高分子溶液剂的主要稳定因素是水化膜，其次是电荷。", "sec": "五、高分子溶液剂与溶胶剂"}, {"q": "下列药物中，不宜制成混悬剂的是？", "opts": ["难溶性药物", "需延长药效的药物", "毒性药物、剂量小的药物", "剂量超过其溶解度的药物"], "ans": 2, "hint": "毒性药、剂量小的药不宜做混悬剂。", "exp": "宜制成混悬剂：难溶性药物、剂量超过溶解度、混合后产生不溶物、需延长药效；不宜制成混悬剂：毒性药物、剂量小的药物。", "sec": "六、混悬剂"}, {"q": "由 Stokes 公式可知，混悬微粒的沉降速度与微粒和分散介质的密度差成什么关系？", "opts": ["成正比", "成反比", "成平方反比", "无关"], "ans": 0, "hint": "与密度差成正比，与黏度成反比。", "exp": "混悬微粒沉降速度：与微粒半径的平方成正比，与微粒和分散介质的密度差成正比，与分散介质黏度成反比。", "sec": "六、混悬剂"}, {"q": "混悬剂助悬剂除增黏、形成保护膜外，还能使混悬剂具有什么特性？", "opts": ["触变性", "挥发性", "引湿性", "腐蚀性"], "ans": 0, "hint": "助悬剂三件事：增黏、保护膜、触变性。", "exp": "助悬剂能增加分散介质黏度、形成保护膜增加微粒亲水性、使混悬剂具有触变性；常用阿拉伯胶、西黄蓍胶、CMC-Na、甘油、糖浆及触变胶等。", "sec": "六、混悬剂"}, {"q": "下列不属于混悬剂质量评价项目的是？", "opts": ["微粒大小的测定", "沉降体积比", "重新分散试验", "融变时限"], "ans": 3, "hint": "融变时限是栓剂的检查项。", "exp": "混悬剂质量评价：微粒大小的测定、沉降体积比、重新分散试验、絮凝度的测定；融变时限属于栓剂质量检查。", "sec": "六、混悬剂"}, {"q": "用导电法鉴别乳剂类型时，O/W 型乳剂的表现是？", "opts": ["导电", "不导电或几乎不导电", "与油的颜色近似", "只能被油稀释"], "ans": 0, "hint": "O/W 外相是水，导电；W/O 外相是油，不导电。", "exp": "乳剂类型鉴别：颜色法（O/W 乳白色，W/O 与油近似）、稀释法（O/W 可被水稀释）、导电法（O/W 导电，W/O 不导电或几乎不导电）、染色法（O/W 外相被水性染料染色）。", "sec": "七、乳剂"}, {"q": "下列因素中，可引起乳剂破裂的是？", "opts": ["添加丙酮（油水两相均能溶解的溶剂）", "加入阿拉伯胶", "加入西黄蓍胶", "加入适量吐温-80"], "ans": 0, "hint": "过冷过热、加相反乳化剂、加电解质、离心、加丙酮、微生物都会破坏乳剂。", "exp": "引起乳剂破裂的因素：过冷、过热；添加相反类型的乳化剂；添加电解质；离心力的作用；添加油水两相均能溶解的溶剂（如丙酮）；微生物的作用等。", "sec": "七、乳剂"}, {"q": "关于按给药途径使用的液体制剂，说法错误的是？", "opts": ["含漱剂 pH 微碱性，常加着色剂表示不可咽下", "洗剂、搽剂用于无破损皮肤或腔道", "滴鼻剂 pH 为 5.5~7.5，多剂量装量不超过 10ml", "涂剂启用后最多可用 2 年"], "ans": 3, "hint": "涂剂启用后最多用 4 周。", "exp": "含漱剂 pH 微碱性；洗剂、搽剂用于无破损皮肤；滴鼻剂 pH 5.5~7.5、装量≤10ml、启用后最多 4 周；涂剂启用后最多可用 4 周。", "sec": "八、按给药途径分类的液体制剂"}, {"q": "用于外耳道的滴耳剂，其 pH 和启用后使用期限通常是？", "opts": ["弱酸性，启用后最多 4 周", "弱碱性，启用后最多 4 周", "中性，启用后最多 2 周", "强酸性，启用后最多 1 周"], "ans": 0, "hint": "滴耳剂常配成弱酸性，多剂量装量≤10ml。", "exp": "用于外耳道的滴耳剂常配成弱酸性；多剂量包装装量不超过 10ml，启用后最多可用 4 周。", "sec": "八、按给药途径分类的液体制剂"}]}, {"id": 5, "title": "注射剂与眼用液体药剂", "short": "注射剂与眼用", "workshop": "无菌灌装线", "product": "注射剂·滴眼剂", "icon": "syringe", "quote": "进灌装线前先记住：无菌、无热原，一微克都别放过。", "notes": [["注射剂概念与特点", "供注入体内的无菌制剂。优点：剂量准确、作用迅速可靠，适用于抢救危重患者；适用于不能口服给药的病人；适用于不宜口服的药物；具有局部定位作用。缺点：安全性不如口服；用药不方便；生产成本较高。"], ["分类与给药限制", "药典分注射液、注射用无菌粉末、注射用浓溶液；按分散形式分溶液型、乳剂型、混悬型、注射用无菌粉末。限制：混悬型不得用于静脉注射与椎管注射；乳剂型不得用于椎管注射；脊椎腔注射剂须中性（pH 5.0~8.0）、等渗、不得加抑菌剂。"], ["质量要求", "无菌；无热原；pH 与血液（7.35~7.45）相等或接近，一般 4~9；等渗；无可见异物；安全性；稳定性；其他（含量、杂质、装量差异等）。"], ["附加剂", "抑菌剂（静脉输液、脑池内、硬膜外、椎管内均不得加；一次注射量超过 5ml 也不得加；常用苯酚、甲酚、三氯叔丁醇、羟苯酯类）；pH 调节剂；渗透压调节剂（氯化钠、葡萄糖）；抗氧剂（焦亚硫酸钠等）；金属络合剂（依地酸钙钠、依地酸二钠）；惰性气体（氮气、二氧化碳）；增溶剂/助溶剂；局部止痛剂（三氯叔丁醇、盐酸普鲁卡因、利多卡因）；助悬剂（1% 羟丙甲纤维素）；乳化剂；延效剂（聚乙烯吡咯烷酮）。"], ["等渗计算", "血浆和泪液冰点均为 -0.52℃；冰点降低数据法 W＝(0.52－a)/b；氯化钠等渗当量法 X＝0.009V－EW。例：1% 盐酸可卡因 100ml，a＝0.09、b＝0.58 → W＝0.74g。"], ["热原概念与组成", "热原：微生物产生的代谢产物，能引起恒温动物体温异常升高的致热物质，是细菌的内毒素。组成：磷脂、脂多糖（活性中心，致热能力最强）、蛋白质。革兰阴性杆菌产生的内毒素致热能力最强。"], ["热原性质", "耐热性（180~200℃ 干热 2 小时或 250℃ 以上 30 分钟、650℃ 1 分钟可破坏）；水溶性；不挥发性（可随水蒸气雾滴进入蒸馏水，蒸馏水器设隔沫装置）；可吸附性（活性炭、白陶土、硅藻土）；滤过性（一般除菌滤器不能除去，小于 1nm 孔径的微孔滤膜或超滤膜可滤除）；可被强酸、强碱、强氧化剂破坏。"], ["热原污染途径与除去", "途径：溶剂带入（注射用水是主要途径）、原辅料、容器用具管道装置、输液器、生产过程。除去：高温法（250℃ 30 分钟）、酸碱法、吸附法（活性炭）、离子交换法、凝胶滤过法、其他（反渗透法、超滤法）。检查：热原检查法（家兔试验法）、细菌内毒素检查法（鲎试剂法，灵敏度大 10 倍）。"], ["注射剂制备", "流程：原辅料准备→配液→滤过→灌封→灭菌与检漏→质量检查→印字与包装→成品入库。配液：稀配法、浓配法；活性炭 0.1%~0.3%，酸性条件下吸附力强；除菌滤过用 0.22μm 微孔滤膜；灌封洁净度 C 级背景下局部 A 级；配液到灭菌不超过 8 小时（输液不超过 4 小时）。"], ["输液剂", "大容量注射剂，一般不小于 100ml（生物制品一般不小于 50ml）。分类：电解质输液、营养输液、血浆代用液、含药输液。质量要求同注射剂，不得添加任何抑菌剂；灌封区域 C 级背景下局部 A 级；玻璃瓶包装 115.5℃ 热压灭菌 30 分钟，塑料包装 109℃ 45 分钟。"], ["注射用无菌粉末", "分注射用无菌分装制品（抗生素如青霉素）和注射用冷冻干燥制品（生物制品如酶类）。制备：无菌分装法（B 级背景下局部 A 级；丁基胶塞 125℃ 干热灭菌 2.5 小时）、冷冻干燥法（核心步骤：预冻、升华干燥、再干燥）。临用前溶剂为灭菌注射用水；青霉素钾（钠）制成粉针的目的是防止水解。"], ["眼用液体制剂", "分类：滴眼剂、洗眼剂、眼内注射溶液。质量要求：pH 5~9；渗透压与泪液等渗；无菌（不得有铜绿假单胞菌和金黄色葡萄球菌）；可见异物与混悬微粒细度；黏度；多剂量装量不超过 10ml；遮光密封贮存，启用后最多 4 周。滴眼剂不需检查热原；主要靠角膜吸收（约 90%）；眼外伤、手术用滴眼剂及眼内注射液不得加抑菌剂或抗氧剂。"]], "games": [{"type": "match", "title": "附加剂配对", "desc": "把附加剂的种类和它的常用品种配成对。", "pairs": [{"l": "渗透压调节剂", "r": "氯化钠、葡萄糖"}, {"l": "抑菌剂", "r": "苯酚、甲酚、三氯叔丁醇"}, {"l": "抗氧剂", "r": "焦亚硫酸钠、亚硫酸氢钠"}, {"l": "金属络合剂", "r": "依地酸钙钠、依地酸二钠"}, {"l": "局部止痛剂", "r": "盐酸普鲁卡因、利多卡因"}], "exp": "注射剂附加剂常用品种：渗透压调节剂用氯化钠、葡萄糖；抑菌剂用苯酚、甲酚、三氯叔丁醇、羟苯酯类；抗氧剂用焦亚硫酸钠等；金属络合剂用依地酸钙钠/二钠；局部止痛剂用三氯叔丁醇、盐酸普鲁卡因、利多卡因。"}, {"type": "sort", "title": "注射剂生产流水线", "desc": "按注射剂制备工艺流程顺序点击，流水线才会运转。", "steps": ["原辅料的准备", "配液", "滤过", "灌封", "灭菌与检漏", "质量检查", "印字与包装", "成品入库"], "exp": "液体安瓿剂一般生产工艺流程：原辅料的准备→配液→滤过→灌封→灭菌与检漏→质量检查→印字与包装→成品入库。"}], "quiz": [{"q": "按给药限制，混悬型注射剂不得用于？", "opts": ["静脉注射与椎管注射", "肌内注射", "皮下注射", "关节腔注射"], "ans": 0, "hint": "混悬型：不得静脉、不得椎管；乳剂型：不得椎管。", "exp": "混悬型注射剂不得用于静脉注射与椎管注射；乳剂型注射剂不得用于椎管注射。", "sec": "一、注射剂的概念、特点与分类"}, {"q": "注射剂的 pH 一般应在什么范围内？", "opts": ["4~9", "2~5", "5.5~7.5", "7~10"], "ans": 0, "hint": "与血液 pH（7.35~7.45）相等或接近，一般 4~9。", "exp": "注射剂 pH 要求与血液 pH（7.35~7.45）相等或接近，一般在 4~9 的范围内。", "sec": "二、注射剂的质量要求"}, {"q": "下列注射剂中，不得添加抑菌剂的是？", "opts": ["静脉输液", "肌内注射的小容量注射剂", "皮下注射的小容量注射剂", "局部止痛用的小容量注射剂"], "ans": 0, "hint": "静脉输液、脑池内、硬膜外、椎管内、一次注射量超过 5ml 的注射剂均不得添加抑菌剂。", "exp": "供静脉输液与脑池内、硬膜外、椎管内用的注射剂均不得添加抑菌剂；一次注射量超过 5ml 的注射剂也不得加入。", "sec": "四、注射剂的附加剂"}, {"q": "热原的活性中心、致热能力最强的成分是？", "opts": ["脂多糖", "磷脂", "蛋白质", "胆固醇"], "ans": 0, "hint": "热原三组成：磷脂、脂多糖、蛋白质，活性中心是脂多糖。", "exp": "热原由磷脂、脂多糖、蛋白质组成，其中脂多糖是活性中心，致热能力最强。", "sec": "七、热原"}, {"q": "注射剂被热原污染的主要途径是？", "opts": ["由溶剂带入（注射用水）", "由原辅料带入", "由输液器带入", "由容器、用具带入"], "ans": 0, "hint": "原文：注射用水是注射剂被热原污染的主要途径。", "exp": "热原污染途径包括溶剂、原辅料、容器用具管道装置、输液器、生产过程；其中由溶剂带入是主要途径，注射用水是主要来源。", "sec": "七、热原"}, {"q": "血浆和泪液的冰点均为多少，故将溶液冰点调至该值即与血浆等渗？", "opts": ["-0.52℃", "-0.50℃", "0.52℃", "-1.00℃"], "ans": 0, "hint": "等渗溶液：冰点 -0.52℃。", "exp": "人的血浆和泪液的冰点均为 -0.52℃，任何溶液只要将冰点调至 -0.52℃ 即与血浆等渗。", "sec": "五、等渗调节的计算"}, {"q": "热原检查法又称？", "opts": ["家兔试验法", "鲎试剂法", "显色基质法", "薄膜过滤法"], "ans": 0, "hint": "热原检查法＝家兔试验法；细菌内毒素检查法＝鲎试剂法。", "exp": "热原检查法又称家兔试验法，试验结果接近人体真实情况，但操作烦琐费时。", "sec": "七、热原"}, {"q": "注射剂附加剂中，常用作局部止痛剂的是？", "opts": ["三氯叔丁醇、盐酸普鲁卡因、利多卡因", "苯酚、甲酚", "依地酸钙钠、依地酸二钠", "焦亚硫酸钠、亚硫酸氢钠"], "ans": 0, "hint": "局部止痛剂：三氯叔丁醇、盐酸普鲁卡因、利多卡因。", "exp": "局部止痛剂常用三氯叔丁醇、盐酸普鲁卡因、利多卡因；苯酚、甲酚为抑菌剂，依地酸类为金属络合剂，焦亚硫酸钠等为抗氧剂。", "sec": "四、注射剂的附加剂"}, {"q": "滴眼剂的 pH 应控制在？", "opts": ["5~9", "4~6", "6~8", "7~10"], "ans": 0, "hint": "眼用 pH 5~9，渗透压与泪液等渗。", "exp": "眼用液体制剂（如滴眼剂）的质量要求：pH 应控制在 5~9 之间；渗透压应与泪液等渗。", "sec": "十一、眼用液体制剂"}, {"q": "判断：热原本身不挥发，但可随水蒸气的雾滴进入蒸馏水，因此蒸馏水器设有隔沫装置。", "opts": ["正确", "错误"], "ans": 0, "hint": "热原“不挥发”但会搭水蒸气的便车——所以要隔沫装置。", "exp": "正确。热原本身不挥发，可随水蒸气的雾滴进入蒸馏水，故蒸馏水器均设隔沫装置。", "sec": "七、热原"}], "boss": [{"q": "用氯化钠等渗当量法：配制 2% 盐酸丁卡因注射液 200ml，E＝0.18，需加入氯化钠多少克？（X＝0.009V－EW）", "opts": ["1.08g", "0.72g", "1.8g", "2.16g"], "ans": 0, "hint": "W＝药物克数＝2%×200＝4g；X＝0.009×200－0.18×4。", "exp": "X＝0.009×200－0.18×(2%×200)＝1.8－0.18×4＝1.8－0.72＝1.08g。", "sec": "五、等渗调节的计算"}, {"q": "注射用针筒、玻璃容器等耐高温玻璃器皿用高温法除热原，条件是？", "opts": ["250℃ 加热 30 分钟", "121℃ 加热 30 分钟", "100℃ 加热 1 小时", "180℃ 加热 1 小时"], "ans": 0, "hint": "高温法：250℃、30 分钟，适用于耐高温玻璃器皿等。", "exp": "高温法：250℃ 加热 30 分钟，适用于耐高温的玻璃器皿，如注射用针筒、玻璃容器等。", "sec": "七、热原"}, {"q": "氯化钠注射液（输液剂）的灌封区域洁净度必须达到？", "opts": ["C 级背景下的局部 A 级", "D 级背景下的局部 B 级", "普通清洁区即可", "B 级背景下的局部 C 级"], "ans": 0, "hint": "输液剂/注射剂灌封（最终灭菌）用 C 级背景＋局部 A 级。", "exp": "输液剂的灌封区域洁净度必须达到 C 级背景下的局部 A 级；输液剂灌封的洁净度与注射剂一致。", "sec": "九、输液剂"}, {"q": "青霉素钾（钠）制成粉针的主要目的是？", "opts": ["防止水解", "掩盖不良臭味", "提高溶解度", "增加刺激性"], "ans": 0, "hint": "青霉素在水溶液中容易水解，所以做成粉针。", "exp": "青霉素钾（钠）制成粉针的目的是防止水解。", "sec": "十、注射用无菌粉末"}, {"q": "判断：酶类等生物制品常用冷冻干燥法制成注射用无菌粉末，其核心步骤为预冻、升华干燥、再干燥。", "opts": ["正确", "错误"], "ans": 0, "hint": "冻干三步：预冻→升华干燥→再干燥。", "exp": "正确。注射用冷冻干燥制品常见于生物制品（如酶类），冷冻干燥法的核心步骤为预冻、升华干燥、再干燥。", "sec": "十、注射用无菌粉末"}, {"q": "葡萄糖注射液（输液剂）从配液到灭菌的时限是不超过？", "opts": ["4 小时", "8 小时", "12 小时", "24 小时"], "ans": 0, "hint": "输液从配液到灭菌不超过 4 小时；注射剂不超过 8 小时。", "exp": "输液从配液到灭菌的时限不超过 4 小时；注射剂配液到灭菌的时限不超过 8 小时。", "sec": "八、注射剂的制备"}], "full": [{"q": "下列属于注射剂缺点的是？", "opts": ["安全性不如口服给药", "药物剂量准确", "作用迅速可靠", "具有局部定位作用"], "ans": 0, "hint": "注射剂优点：剂量准、起效快、定位；缺点是安全性不如口服、不方便、成本高。", "exp": "注射剂优点：剂量准确、作用迅速可靠（适用于抢救危重患者）、适用于不能口服患者、适用于不宜口服的药物、具有局部定位作用；缺点：安全性不如口服、用药不方便、生产成本较高。", "sec": "一、注射剂的概念、特点、分类与质量要求"}, {"q": "《中国药典》把注射剂分为哪三类？", "opts": ["注射液、注射用无菌粉末、注射用浓溶液", "溶液型、乳剂型、混悬型", "静脉注射、肌内注射、皮下注射", "水针、粉针、输液"], "ans": 0, "hint": "药典三类：注射液、注射用无菌粉末、注射用浓溶液。", "exp": "《中国药典》把注射剂分为注射液、注射用无菌粉末、注射用浓溶液；按药物分散形式分为溶液型、乳剂型、混悬型注射剂和注射用无菌粉末。", "sec": "一、注射剂的概念、特点、分类与质量要求"}, {"q": "关于脊椎腔注射剂的要求，正确的是？", "opts": ["须为中性（pH 5.0~8.0）且等渗，不得添加抑菌剂", "pH 4~9，可加抑菌剂", "必须是 W/O 型乳剂", "只能是混悬型"], "ans": 0, "hint": "脊椎腔注射：中性（pH5.0~8.0）、等渗、不加抑菌剂。", "exp": "注射剂给药途径限制：混悬型不得用于静脉注射与椎管注射；乳剂型不得用于椎管注射；脊椎腔注射剂须为中性（pH 5.0~8.0）且等渗，不得添加抑菌剂。", "sec": "一、注射剂的概念、特点、分类与质量要求"}, {"q": "一次注射量超过多少毫升的注射剂，不得加入抑菌剂？", "opts": ["2ml", "5ml", "10ml", "20ml"], "ans": 1, "hint": "超过 5ml 不得加抑菌剂；静脉输液、椎管内等也不能加。", "exp": "供静脉输液与脑池内、硬膜外、椎管内用的注射剂均不得添加抑菌剂；一次注射量超过 5ml 的注射剂也不得加入。", "sec": "二、注射剂的附加剂"}, {"q": "下列属于注射常用 pH 调节剂的是？", "opts": ["盐酸、枸橼酸及其盐、碳酸氢钠、磷酸盐", "焦亚硫酸钠、亚硫酸氢钠", "苯酚、甲酚、三氯叔丁醇", "氯化钠、葡萄糖"], "ans": 0, "hint": "抗氧剂是焦亚硫酸钠类；抑菌剂苯酚类；渗透压调节剂氯化钠葡萄糖。", "exp": "pH 调节剂常用盐酸、枸橼酸及其盐、氢氧化钠、碳酸氢钠、磷酸氢二钠和磷酸二氢钠等，将药液调至反应速度最小的 pH。", "sec": "二、注射剂的附加剂"}, {"q": "注射剂中可使用的表面活性剂（增溶剂/乳化剂等）是？", "opts": ["吐温-80、卵磷脂、泊洛沙姆 F68", "苯扎溴铵、十二烷基硫酸钠", "司盘、多价皂", "硬脂酸钠、肥皂"], "ans": 0, "hint": "注射剂可用的表面活性剂：吐温-80、磷脂、泊洛沙姆。", "exp": "注射剂常用增溶剂为吐温-80、卵磷脂、泊洛沙姆 F68；静脉注射用乳剂的乳化剂可用卵磷脂、豆磷脂、泊洛沙姆。", "sec": "二、注射剂的附加剂"}, {"q": "用冰点降低数据法计算等渗调节剂用量，公式是？", "opts": ["W＝(0.52－a)/b", "W＝(0.52＋a)/b", "X＝0.009V－EW", "X＝0.009V＋EW"], "ans": 0, "hint": "冰点法 W=(0.52-a)/b；等渗当量法 X=0.009V-EW。", "exp": "冰点降低数据法：W＝(0.52－a)/b，W 为配制 100ml 等渗溶液需加等渗调节剂的克数，a 为调节前药物溶液冰点降低值，b 为 1%（g/ml）等渗调节剂的冰点降低值。", "sec": "三、等渗调节计算"}, {"q": "配制 1% 盐酸可卡因注射液 100ml，查得 a＝0.09、1% 氯化钠 b＝0.58，需加入氯化钠多少克？", "opts": ["0.74g", "0.09g", "0.58g", "1.00g"], "ans": 0, "hint": "W＝(0.52－0.09)/0.58＝0.74g。", "exp": "W＝(0.52－a)/b＝(0.52－0.09)/0.58＝0.74g，即需加入氯化钠 0.74g。", "sec": "三、等渗调节计算"}, {"q": "热原的组成不包括下列哪项？", "opts": ["磷脂", "脂多糖", "蛋白质", "胆固醇"], "ans": 3, "hint": "热原＝磷脂＋脂多糖＋蛋白质；脂多糖是活性中心。", "exp": "热原由磷脂、脂多糖、蛋白质组成，其中脂多糖是活性中心、致热能力最强；革兰阴性杆菌产生的内毒素致热能力最强。", "sec": "四、热原"}, {"q": "利用热原不挥发的性质，注射用水制备中采取的措施是？", "opts": ["蒸馏，并在蒸馏水器设隔沫装置", "活性炭吸附", "0.22μm 微孔滤膜滤过", "加入强酸强碱"], "ans": 0, "hint": "不挥发但会随雾滴跑，所以蒸馏＋隔沫装置。", "exp": "热原不挥发性：本身不挥发，但可随水蒸气雾滴进入蒸馏水，故蒸馏水器设隔沫装置；注射用水为纯化水经蒸馏制得。", "sec": "四、热原"}, {"q": "热原检查中，灵敏度比家兔法高约 10 倍、可用于生产过程热原监控的方法是？", "opts": ["细菌内毒素检查法（鲎试剂法）", "家兔试验法", "薄膜过滤法", "家兔法＋鲎试剂法联合法"], "ans": 0, "hint": "鲎试剂法＝细菌内毒素检查法，快、灵敏。", "exp": "细菌内毒素检查法又称鲎试剂法，比热原检查法（家兔法）灵敏度大 10 倍、操作简单、结果迅速，特别适用于检测生产过程中的热原；但只对革兰阴性菌灵敏，不能取代家兔法。", "sec": "四、热原"}, {"q": "注射剂从配液到灭菌的时限是不超过？", "opts": ["8 小时", "4 小时", "12 小时", "24 小时"], "ans": 0, "hint": "注射剂 8 小时；输液 4 小时。", "exp": "注射剂配液到灭菌的时限不超过 8 小时；输液从配液到灭菌的时限不超过 4 小时。", "sec": "五、注射剂的制备"}, {"q": "下列属于输液剂中“血浆代用液”代表品种的是？", "opts": ["右旋糖酐注射液、羟乙基淀粉注射液", "氯化钠注射液", "葡萄糖注射液", "复方氨基酸注射液"], "ans": 0, "hint": "血浆代用液：右旋糖酐、羟乙基淀粉；补水盐的是电解质输液。", "exp": "输液剂分类：电解质输液（氯化钠、复方乳酸钠）；营养输液（葡萄糖、复方氨基酸、静脉注射脂肪乳）；血浆代用液（右旋糖酐、羟乙基淀粉，增加血容量维持血压，不代替全血）；含药输液（甲硝唑等）。", "sec": "六、输液剂"}, {"q": "玻璃瓶包装的输液剂，其常用灭菌条件是？", "opts": ["115.5℃ 热压灭菌 30 分钟", "109℃ 热压灭菌 45 分钟", "121℃ 热压灭菌 15 分钟", "150℃ 干热灭菌 1 小时"], "ans": 0, "hint": "玻璃瓶 115.5℃ 30 分钟；塑料瓶 109℃ 45 分钟。", "exp": "玻璃瓶包装的输液灭菌条件一般为 115.5℃ 热压灭菌 30 分钟，塑料包装常采用 109℃ 热压灭菌 45 分钟。", "sec": "六、输液剂"}, {"q": "非最终灭菌的无菌粉末分装，其洁净环境要求是？", "opts": ["B 级背景下局部 A 级", "C 级背景下局部 A 级", "D 级背景下局部 B 级", "普通洁净区"], "ans": 0, "hint": "最终灭菌产品（注射剂、输液剂）C 背景局部 A；非最终灭菌产品 B 背景局部 A。", "exp": "无菌粉末分装在 B 级背景下局部 A 级；最终灭菌产品（注射剂、输液剂）的灌封在 C 级背景下局部 A 级。", "sec": "七、无菌粉末"}, {"q": "滴眼剂的药物吸收主要途径是？", "opts": ["角膜吸收（约 90%）", "结膜吸收（约 90%）", "直接经泪腺吸收", "经眼睑皮肤吸收"], "ans": 0, "hint": "滴眼剂约 90% 经角膜吸收；结膜吸收可致全身反应。", "exp": "滴眼剂的吸收途径有角膜和结膜两条，主要靠角膜吸收（约 90% 经角膜吸收）；结膜血管丰富，药物经结膜吸收可进入全身循环引起全身不良反应。", "sec": "八、眼用制剂"}, {"q": "关于眼外伤、眼科手术用滴眼剂及眼内注射液，正确的是？", "opts": ["要求绝对无菌，不得加抑菌剂或抗氧剂，采用一次性使用包装", "需加抑菌剂防止污染", "可加抗氧剂提高稳定性", "可以多剂量包装反复使用"], "ans": 0, "hint": "眼外伤、手术用滴眼剂及眼内注射液不得加抑菌剂/抗氧剂，一次性包装。", "exp": "多剂量滴眼剂需加抑菌剂；眼外伤、眼外科手术用滴眼剂及眼内注射液要求绝对无菌，均不得加抑菌剂或抗氧剂，且应采用一次性使用包装。", "sec": "八、眼用制剂"}, {"q": "混悬型滴眼剂中，大于 50μm 的粒子不得多于几个，且不得检出大于多少微米的粒子？", "opts": ["2 个；90μm", "2 个；50μm", "5 个；90μm", "10 个；100μm"], "ans": 0, "hint": "混悬型眼用制剂：大于 50μm 粒子不得多于 2 个，不得检出大于 90μm 的粒子。", "exp": "眼用制剂粒度：混悬型眼用制剂大于 50μm 的粒子不得多于 2 个，且不得检出大于 90μm 的粒子。", "sec": "八、眼用制剂"}, {"q": "判断：滴眼剂与注射剂一样，都需要检查热原。", "opts": ["正确", "错误"], "ans": 1, "hint": "滴眼剂不查热原。", "exp": "错误。滴眼剂不需检查热原；注射剂必须检查细菌内毒素或热原。", "sec": "八、眼用制剂"}]}, {"id": 6, "title": "浸出制剂", "short": "浸出制剂", "workshop": "提取车间", "product": "浸膏·酊剂", "icon": "bowl", "quote": "药材扔进锅里不等于浸出，火候、溶剂、方法样样有讲究。", "notes": [["概念与特点", "浸出制剂：用适当的溶剂和方法，从药材中浸出有效成分所制成的供内服或外用的一类药物制剂。特点：具有药材各成分的综合作用（多效性）；药效较缓和持久、毒性较低；提高了有效成分浓度、减少服药体积；易产生沉淀或变质。"], ["按溶剂分类", "水性：汤剂、中药合剂；醇性：酊剂、酒剂、流浸膏剂；含糖：煎膏剂（膏滋）、颗粒剂；精制：中药注射剂、片剂、滴丸剂。"], ["煎煮法", "适用于有效成分能溶于水、且对湿、热均稳定的药材；不耐热或含挥发性成分较多的药材不宜。器具：砂锅、不锈钢锅、搪瓷锅；不能用铁器、铜器、铝器。"], ["浸渍法", "常温或温热浸泡。适宜带黏性、无组织结构、新鲜易膨胀的药材，尤其适用于有效成分遇热易挥发或易破坏的药材；不适用于贵重药材、有效成分含量低、高浓度制剂。"], ["渗漉法", "药材粉末装渗漉器，溶剂从上部加入、渗过药粉层往下流动浸出，属动态浸出，始终保持较大浓度差，效果优于浸渍法。流程：药材粉碎→润湿→装筒→排气→渗漉→收集渗漉液。适用毒性药材、含量较低或贵重药材、高浓度制剂；不适用新鲜、易膨胀、无组织结构、含黏液质多易成糊的药材。"], ["渗漉要点", "润湿溶剂用量一般为 1:0.8~1:0.6，放置 30~60 分钟；装筒后加溶剂高出药粉面数厘米，浸渍 24~48 小时；高浓度制剂收集药材量 85% 的初漉液另器保存；渗漉速度（1000g 药材）：慢渗 1~3ml/min、快渗 3~5ml/min。"], ["浓缩与干燥", "蒸馏（回收溶剂：常压、减压、精馏）；蒸发（除溶剂：常压、减压、薄膜蒸发）；干燥（常压、减压、喷雾、冷冻、沸腾、微波、红外线等）。"], ["汤剂", "饮片加水煎煮去渣取汁，主要供内服，是我国使用最早、应用最广的剂型。头煎煮沸 20~30 分钟、二煎 15~20 分钟；滋补剂延长 10~45 分钟，解表剂缩短 5~10 分钟。特殊处理：先煎、后下、包煎、另煎、烊化、冲服。"], ["特殊煎法举例", "先煎：石膏、牡蛎、鳖甲（坚硬），生川乌、生半夏（毒性），党参、黄芪（滋补）；后下：薄荷、砂仁（挥发性），大黄、麦芽、鸡内金；包煎：青黛、蒲黄、车前子、旋覆花；另煎：人参、鹿茸；烊化：阿胶、龟甲胶；冲服：麝香、羚羊角、三七等。"], ["酒剂与酊剂", "酒剂（药酒）：饮片用蒸馏酒浸提制成，含醇量高可久贮；不适宜儿童、孕妇、心脏病及高血压患者。酊剂：规定浓度乙醇提取或溶解；含毒性药的酊剂每 100ml 相当于原饮片 10g，其他酊剂每 100ml 相当于原饮片 20g；久贮产生沉淀可滤除并调整乙醇浓度后仍可用。"], ["流浸膏剂与浸膏剂", "流浸膏剂：1ml 相当于原药材 1g；一般以乙醇为溶剂、用渗漉法制备。浸膏剂：1g 相当于原饮片 2~5g；稠浸膏含溶剂 15%~20%，干浸膏约 3%；为膏状或粉状固体制剂。"], ["煎膏剂（膏滋）", "饮片水煎煮去渣浓缩后加炼糖或炼蜜制成的半流体制剂，供内服，属于含糖浸出制剂。炼糖炼蜜目的：去除水分、净化杂质、破坏酶、灭菌、使蔗糖大部分转化为转化糖。收膏：膏汁用棒挑起呈薄片状流下（“挂大旗”）。"]], "games": [{"type": "sort", "title": "渗漉法工艺流程", "desc": "按渗漉法的工艺顺序点击卡片，排错会“漏液”。", "steps": ["药材粉碎", "润湿", "装筒", "排气", "渗漉", "收集渗漉液"], "exp": "渗漉法工艺流程：药材粉碎、润湿、装筒、排气、渗漉、收集渗漉液。"}, {"type": "classify", "title": "浸出制剂按溶剂归类", "desc": "把制剂投进对应的溶剂类别料斗。", "bins": ["水性浸出制剂", "醇性浸出制剂", "含糖浸出制剂", "精制浸出制剂"], "items": [{"text": "汤剂", "bin": 0, "why": "水性浸出制剂：汤剂、中药合剂等。"}, {"text": "中药合剂", "bin": 0, "why": "水性浸出制剂：汤剂、中药合剂等。"}, {"text": "酊剂", "bin": 1, "why": "醇性浸出制剂：酊剂、酒剂、流浸膏剂等。"}, {"text": "酒剂", "bin": 1, "why": "醇性浸出制剂：酊剂、酒剂、流浸膏剂等。"}, {"text": "流浸膏剂", "bin": 1, "why": "醇性浸出制剂：酊剂、酒剂、流浸膏剂等。"}, {"text": "煎膏剂", "bin": 2, "why": "含糖浸出制剂：煎膏剂（膏滋）、颗粒剂等。"}, {"text": "颗粒剂", "bin": 2, "why": "含糖浸出制剂：煎膏剂（膏滋）、颗粒剂等。"}, {"text": "中药注射剂", "bin": 3, "why": "精制浸出制剂：中药注射剂、片剂、滴丸剂等。"}]}], "quiz": [{"q": "浸出制剂按溶剂分类，下列属于醇性浸出制剂的是？", "opts": ["酊剂", "汤剂", "煎膏剂", "中药注射剂"], "ans": 0, "hint": "醇性：酊剂、酒剂、流浸膏剂；汤剂水性；煎膏剂含糖；中药注射剂精制。", "exp": "醇性浸出制剂如酊剂、酒剂、流浸膏剂等；汤剂为水性，煎膏剂为含糖浸出制剂，中药注射剂为精制浸出制剂。", "sec": "一、浸出制剂的概念、特点与分类"}, {"q": "薄荷、砂仁等含挥发性成分较多的药材，不宜采用的浸出方法是？", "opts": ["煎煮法", "浸渍法", "渗漉法"], "ans": 0, "hint": "煎煮要“水溶＋耐湿热”；挥发性成分、不耐热的药材不宜煎煮。", "exp": "煎煮法适用于有效成分能溶于水，且对湿、热均稳定的药材；有效成分不耐热或含挥发性成分较多的药材（如薄荷、砂仁）不宜采用煎煮法。", "sec": "三、常用的浸出方法"}, {"q": "煎煮法制备时，不能使用的器具材质是？", "opts": ["铁器、铜器、铝器", "砂锅", "不锈钢锅", "搪瓷锅"], "ans": 0, "hint": "煎煮器具可用砂锅、不锈钢或搪瓷；铁、铜、铝不行。", "exp": "煎煮器具小量生产常用砂锅，大量生产常用不锈钢或搪瓷多功能煎药锅；不能用铁器、铜器与铝器。", "sec": "三、常用的浸出方法"}, {"q": "以制备流浸膏剂为例，渗漉法的工艺流程是？", "opts": ["药材粉碎→润湿→装筒→排气→渗漉→收集渗漉液", "药材粉碎→装筒→润湿→排气→渗漉→收集", "药材润湿→粉碎→排气→装筒→渗漉→收集", "药材粉碎→排气→润湿→装筒→渗漉→收集"], "ans": 0, "hint": "先粉碎、润湿，再装筒、排气，然后渗漉、收集。", "exp": "渗漉法工艺流程：药材粉碎、润湿、装筒、排气、渗漉、收集渗漉液；流浸膏剂一般以乙醇为溶剂、用渗漉法制备。", "sec": "三、常用的浸出方法"}, {"q": "与浸渍法相比，用渗漉法制备流浸膏剂浸出效果更好的主要原因是？", "opts": ["渗漉过程中始终保持较大的浓度差，属动态浸出", "渗漉法溶剂用量更大", "渗漉法温度更高", "渗漉法不需要润湿药材"], "ans": 0, "hint": "浸渍是“泡着不动”，渗漉是“往下流过”，浓度差大。", "exp": "渗漉法属动态浸出，渗漉过程中始终保持较大的浓度差，浸出效果优于浸渍法；流浸膏剂常用渗漉法制备。", "sec": "三、常用的浸出方法"}, {"q": "含有毒性药的酊剂，每 100ml 相当于原饮片多少克？", "opts": ["10g", "20g", "5g", "50g"], "ans": 0, "hint": "毒性药酊剂 10g/100ml；其他酊剂 20g/100ml。", "exp": "含有毒性药的酊剂每 100ml 相当于原饮片 10g；其他酊剂每 100ml 相当于原饮片 20g。", "sec": "六、常用浸出制剂"}, {"q": "1ml 流浸膏剂相当于原药材多少克？", "opts": ["1g", "2~5g", "10g", "20g"], "ans": 0, "hint": "流浸膏 1ml＝1g；浸膏 1g＝2~5g。", "exp": "流浸膏剂的浓度规定：1ml 流浸膏剂相当于原药材 1g；浸膏剂 1g 相当于 2~5g 原饮片。", "sec": "六、常用浸出制剂"}, {"q": "煎膏剂（膏滋）属于哪一类浸出制剂？", "opts": ["含糖浸出制剂", "水性浸出制剂", "醇性浸出制剂", "精制浸出制剂"], "ans": 0, "hint": "煎膏剂加了炼糖或炼蜜，属于含糖浸出制剂。", "exp": "煎膏剂系指饮片用水煎煮、去渣浓缩后加炼糖或炼蜜制成的半流体制剂，属于含糖浸出制剂。", "sec": "六、常用浸出制剂"}, {"q": "汤剂中，薄荷、砂仁等含挥发性成分的药材应如何处理？", "opts": ["后下", "先煎", "包煎", "另煎"], "ans": 0, "hint": "挥发性成分久煎会跑掉，所以后下；先煎用于坚硬、毒性、滋补药。", "exp": "后下：薄荷、砂仁等含挥发性成分的药材，大黄、麦芽、鸡内金等不宜久煎的药材。", "sec": "六、常用浸出制剂"}, {"q": "判断：酒剂不适宜儿童、孕妇、心脏病患者及高血压患者服用。", "opts": ["正确", "错误"], "ans": 0, "hint": "酒剂含醇量高，四类人群不宜。", "exp": "正确。酒剂因含醇量高可久贮不变质，但不适于儿童、孕妇、心脏病患者及高血压患者服用。", "sec": "六、常用浸出制剂"}], "boss": [{"q": "用渗漉法制备流浸膏，润湿药材时润湿溶剂用量一般为？", "opts": ["1:0.8~1:0.6，放置 30~60 分钟", "1:2，放置 2 小时", "1:5，放置 24 小时", "不润湿直接装筒"], "ans": 0, "hint": "润湿用量 1:0.8~1:0.6，放置 30~60 分钟。", "exp": "润湿与浸渍：润湿溶剂用量一般为 1:0.8~1:0.6，放置 30~60 分钟；流浸膏剂用渗漉法制备。", "sec": "三、常用的浸出方法"}, {"q": "制备流浸膏剂等高浓度浸出制剂时，初漉液应收集药材量的？", "opts": ["85%", "50%", "60%", "95%"], "ans": 0, "hint": "初漉液收集药材量的 85%，另器保存。", "exp": "制备高浓度浸出制剂如流浸膏剂时，收集药材量 85% 的初漉液另器保存，续漉液经低温浓缩后与初漉液合并。", "sec": "三、常用的浸出方法"}, {"q": "1g 浸膏剂相当于原饮片多少克？", "opts": ["2~5g", "1g", "10g", "20g"], "ans": 0, "hint": "流浸膏 1ml＝原药材 1g；浸膏 1g＝2~5g 原饮片。", "exp": "浸膏剂的浓度规定：1g 浸膏剂相当于 2~5g 原饮片。", "sec": "六、常用浸出制剂"}, {"q": "下列哪种情形不宜采用渗漉法？", "opts": ["新鲜、易膨胀、无组织结构、含黏液质多易成糊状的药材", "毒性药材", "贵重药材", "有效成分含量较低的药材"], "ans": 0, "hint": "渗漉适合毒、贵、含量低、高浓度；怕“膨胀、糊住”。", "exp": "新鲜、易膨胀、无组织结构以及含黏液质多、与浸出溶剂易形成糊状物而不易渗漉的药材，不宜采用渗漉法；毒性药材、含量较低或贵重药材适用渗漉法。", "sec": "三、常用的浸出方法"}, {"q": "判断：浸膏剂为液体制剂，流浸膏剂为膏状或粉状固体制剂。", "opts": ["正确", "错误"], "ans": 1, "hint": "说反了：流浸膏是液体，浸膏是膏状/粉状固体。", "exp": "错误。流浸膏剂为液体制剂，浸膏剂为膏状或粉状的固体制剂。", "sec": "六、常用浸出制剂"}, {"q": "汤剂煎煮时，第一次一般煮沸多长时间？", "opts": ["20~30 分钟", "5~10 分钟", "1~2 小时", "3 小时以上"], "ans": 0, "hint": "头煎 20~30 分钟，二煎 15~20 分钟；解表剂缩短、滋补剂延长。", "exp": "汤剂煎煮：一般至少煎煮两次，第一次煮沸 20~30 分钟，第二次煮沸 15~20 分钟。", "sec": "六、常用浸出制剂"}], "full": [{"q": "中药注射剂、滴丸剂属于哪一类浸出制剂？", "opts": ["精制浸出制剂", "水性浸出制剂", "醇性浸出制剂", "含糖浸出制剂"], "ans": 0, "hint": "提纯精致后的浸出制剂。", "exp": "水性（汤剂、合剂）、醇性（酊剂、酒剂、流浸膏）、含糖（煎膏剂、颗粒剂）、精制（中药注射剂、滴丸）。", "sec": "一、浸出制剂的分类"}, {"q": "有效成分尚未明确的中药材，或进行剂型改革时，宜采用的浸出方法是？", "opts": ["煎煮法", "渗漉法", "浸渍法", "回流法"], "ans": 0, "hint": "成分还不清楚，就按传统水煎。", "exp": "煎煮法适用于有效成分能溶于水、对湿热稳定的药材；对有效成分尚未清楚的中药材或方剂进行剂型改革时，也采用煎煮法。", "sec": "二、浸出方法"}, {"q": "黏性强、无组织结构、新鲜易膨胀、遇热易挥发或易破坏的药材，最适宜采用？", "opts": ["浸渍法", "煎煮法", "渗漉法", "超临界萃取"], "ans": 0, "hint": "怕热、黏、无组织、新鲜膨胀 → 浸渍法。", "exp": "浸渍法适用于黏性、无组织结构、新鲜易膨胀的药材，尤其适用于有效成分遇热易挥发或易破坏的药材。", "sec": "二、浸出方法"}, {"q": "以 1000g 药材计，渗漉法的慢渗、快渗速度分别是？", "opts": ["慢渗 1~3ml/min，快渗 3~5ml/min", "慢渗 3~5ml/min，快渗 5~10ml/min", "慢渗 0.1~0.3ml/min，快渗 0.5~1ml/min", "慢渗 10ml/min，快渗 20ml/min"], "ans": 0, "hint": "慢 1~3、快 3~5（ml/min 每 1000g 药材）。", "exp": "渗漉速度：以 1000g 药材计算，慢渗 1~3ml/min，快渗 3~5ml/min。", "sec": "二、浸出方法"}, {"q": "一般酊剂（非毒性药）每 100ml 相当于原饮片多少克？", "opts": ["20g", "10g", "1g", "2~5g"], "ans": 0, "hint": "毒性药酊剂 10g，一般酊剂 20g。", "exp": "酊剂浓度规定：含毒性药的酊剂每 100ml 相当于原饮片 10g；其他（一般）酊剂每 100ml 相当于原饮片 20g。", "sec": "三、常用浸出制剂"}, {"q": "浸膏剂中，稠浸膏剂含溶剂量为多少？", "opts": ["15%~20%", "约 3%", "1%~5%", "45%~60%"], "ans": 0, "hint": "稠浸膏 15%~20%，干浸膏约 3%。", "exp": "稠浸膏剂为半固体稠厚膏状，含溶剂量 15%~20%；干浸膏剂为干燥粉状，含溶剂量约 3%；1g 浸膏剂相当于 2~5g 原饮片。", "sec": "三、常用浸出制剂"}, {"q": "炼糖、炼蜜的目的不包括下列哪项？", "opts": ["去除水分、净化杂质", "破坏酶的作用并灭菌", "使部分蔗糖成为转化糖，避免贮存中析出结晶", "促使蔗糖大量析出结晶，便于成型"], "ans": 3, "hint": "炼糖是为了“不析晶”，不是“促析晶”。", "exp": "炼糖炼蜜目的：去除水分、净化杂质、破坏酶、灭菌、使蔗糖大部分成为转化糖，避免煎膏剂在贮存中析出结晶而影响质量。", "sec": "三、常用浸出制剂"}, {"q": "汤剂中，阿胶、龟甲胶等胶类药材应如何处理？", "opts": ["烊化", "先煎", "后下", "包煎"], "ans": 0, "hint": "胶类→烊化；糖、蜂蜜、芒硝等易溶物也烊化。", "exp": "烊化：阿胶、龟甲胶等胶类药材，以及糖、蜂蜜、芒硝等易溶性矿物药。", "sec": "三、常用浸出制剂"}, {"q": "汤剂中，旋覆花等附绒毛的药材应如何处理？", "opts": ["包煎", "先煎", "后下", "冲服"], "ans": 0, "hint": "绒毛、易浮、黏液质多 → 包煎。", "exp": "包煎：青黛、蒲黄、紫苏子等易浮于水面的药材；车前子等含淀粉、黏液质较高的药材；旋覆花等附绒毛的药材。", "sec": "三、常用浸出制剂"}, {"q": "汤剂中，人参、鹿茸等贵重药材应如何处理？", "opts": ["另煎", "烊化", "包煎", "冲服"], "ans": 0, "hint": "贵重又怕跟大锅乱炖 → 另煎。", "exp": "另煎：人参、鹿茸等贵重药材；冲服：麝香、羚羊角、三七、珍珠等贵重药或挥发性极强、不溶性药。", "sec": "三、常用浸出制剂"}, {"q": "下列干燥方法中，适用于热敏物料的是？", "opts": ["喷雾干燥", "常压干燥", "微波干燥", "红外线干燥"], "ans": 0, "hint": "热敏物料 → 喷雾干燥；微波兼灭菌杀虫。", "exp": "干燥方法：常压干燥、减压干燥、喷雾干燥（适用于热敏物料）、冷冻干燥、沸腾干燥、微波干燥（兼灭菌杀虫）等。", "sec": "四、浓缩干燥与质量控制"}, {"q": "浸出制剂质量控制中，含醇量测定属于哪一类标准？", "opts": ["理化标准", "卫生学标准", "药材来源标准", "制法规范"], "ans": 0, "hint": "含量、醇量、水分、相对密度等 → 理化标准。", "exp": "理化标准检查项目包括：含量控制（化学测定法、生物测定法、药材比量法）、含醇量测定、其他检查（水分、挥发性残渣、相对密度、灰分、酸碱度）；另有药材来源、制法规范、卫生学标准。", "sec": "四、浓缩干燥与质量控制"}]}, {"id": 7, "title": "外用膏剂", "short": "外用膏剂", "workshop": "软膏车间", "product": "软膏·乳膏·凝胶", "icon": "tube", "quote": "油水相融靠乳化，涂抹顺滑才算合格膏。", "notes": [["软膏剂概念与特点", "药物与油脂性或水溶性基质混合制成的均匀的半固体外用制剂。主要起保护、润滑和局部治疗作用；某些药物透皮吸收后可产生全身作用；可随时中止给药；形成封闭性油膜，促进皮肤水合作用。"], ["软膏剂质量要求", "外观均匀细腻、涂于皮肤无粗糙感；适当黏稠性、易涂布且不融化；稳定、无酸败异臭变色变硬，乳膏不得有油水分离及胀气；安全无刺激；用于大面积烧伤及严重损伤皮肤的软膏剂应无菌。"], ["乳膏剂", "药物溶解或分散于乳状液型基质中形成的均匀半固体外用制剂，又称乳剂型软膏剂；分 O/W 型与 W/O 型。特点：易涂布、油腻感小、易水洗；含水、能吸收少量渗出液，适用于湿润及糜烂创面；久贮易失水变干、易霉败，需加保湿剂和防腐剂。"], ["软膏剂基质分类", "油脂性基质：烃类（凡士林、固体石蜡、液状石蜡、硅酮）、类脂类（羊毛脂、蜂蜡、鲸蜡、豚脂）、油脂类（植物油）；水溶性基质：甘油明胶、纤维素衍生物（MC、CMC-Na）、聚乙二醇（PEG）类；乳剂型基质：O/W 型、W/O 型。"], ["基质特点", "油脂性：润滑、无刺激性；形成封闭性油膜促进水合；不易长菌；释药性能差、不适用于有渗出液的创面、不易水洗除；主要用于遇水不稳定的药物。水溶性：释药速度快、无油腻性、易涂布；能吸收组织渗出液，多用于湿润、糜烂创面；润滑性差；易霉败，需加防腐剂和保湿剂。"], ["凡士林与羊毛脂", "凡士林适用于遇水不稳定的药物，但穿透性和吸水性差，常与羊毛脂合用改善吸水性，不适用于急性炎症和多量渗出液的患处。羊毛脂吸水性强，常与凡士林合用。"], ["制备方法", "研和法：常温均匀混合，用于基质熔点、状态相近的软膏，适用于不耐热药物和少量油脂性基质软膏；等量递加，不溶药过六号筛。熔和法：用于基质熔点不同（尤其含固体基质）的软膏，大量生产油脂性基质软膏常用；先熔化熔点最高的基质，按熔点高低依次加入，冷凝不可过快，膏状后停止搅拌。乳化法：专门用于制备乳膏剂；油相 70~80℃，水相同温或略高。"], ["药物加入方法", "可溶性药物先溶解；不溶于基质的药物粉碎至能通过六号筛；鱼石脂等半固体黏稠药物先与等量麻油或羊毛脂混合；共熔组分（樟脑、薄荷脑、麝香草酚）先研磨共熔，再与冷却至 40℃ 左右的基质混匀；受热易破坏或挥发性药物基质冷至 40℃ 左右再混合。"], ["质量检查与贮存", "混悬型软膏剂、含饮片细粉的软膏不得检出大于 180μm 的粒子；软膏剂遮光、密闭、阴凉贮存；乳膏剂遮光、密封，25℃ 以下贮存，不得冷冻。"], ["眼膏剂", "药物与适宜基质均匀混合制成的溶液型或混悬型膏状无菌眼用半固体制剂。基质：黄凡士林:羊毛脂:液状石蜡＝8:1:1；基质 150℃ 干热灭菌 1~2 小时；不溶于基质的药物粉碎成能通过九号筛的极细粉；启用后最多可使用 4 周。"], ["凝胶剂", "药物与能形成凝胶的辅料制成的具凝胶特性的稠厚液体或半固体制剂，主要供外用。按分散系统分双相凝胶（混悬型、乳状液型）和单相凝胶（水性、油性）。水性凝胶基质：卡波姆（1% 水分散液 pH 约 3.11，加碱中和，pH 6~11 时黏度、稠度最大）、纤维素衍生物（MC、CMC-Na）；避光密闭、25℃ 以下防结冰。"], ["贴膏剂", "药物与适宜基质制成膏状物涂布于背衬材料上供皮肤贴敷的薄片状柔性制剂，可产生全身性或局部作用；分橡胶膏剂、凝胶膏剂（原巴布膏剂）、贴剂。"]], "games": [{"type": "classify", "title": "软膏基质归类", "desc": "把基质投进“油脂性”或“水溶性”料斗。", "bins": ["油脂性基质", "水溶性基质"], "items": [{"text": "凡士林", "bin": 0, "why": "凡士林属油脂性基质（烃类）。"}, {"text": "固体石蜡", "bin": 0, "why": "固体石蜡属油脂性基质（烃类）。"}, {"text": "羊毛脂", "bin": 0, "why": "羊毛脂属油脂性基质（类脂类）。"}, {"text": "植物油", "bin": 0, "why": "植物油属油脂性基质（油脂类）。"}, {"text": "甘油明胶", "bin": 1, "why": "甘油明胶属水溶性基质。"}, {"text": "聚乙二醇", "bin": 1, "why": "聚乙二醇（PEG）类属水溶性基质。"}, {"text": "羧甲基纤维素钠", "bin": 1, "why": "纤维素衍生物（CMC-Na）属水溶性基质。"}]}, {"type": "match", "title": "软膏制备方法配对", "desc": "把制备方法和它的适用情形配成对。", "pairs": [{"l": "研和法", "r": "基质熔点状态相近、不耐热药物、少量油脂性基质软膏"}, {"l": "熔和法", "r": "基质熔点不同（含固体基质）、大量生产油脂性基质软膏"}, {"l": "乳化法", "r": "专门用于制备乳膏剂"}], "exp": "软膏剂制备：研和法（常温、基质状态相近、不耐热药物、少量）；熔和法（熔点不同、固体基质、大量生产）；乳化法（专用于乳膏剂）。"}], "quiz": [{"q": "下列属于油脂性基质中“烃类”的是？", "opts": ["凡士林", "羊毛脂", "植物油", "甘油明胶"], "ans": 0, "hint": "烃类：凡士林、固体石蜡、液状石蜡、硅酮；羊毛脂是类脂类，植物油是油脂类。", "exp": "油脂性基质中烃类包括凡士林、固体石蜡、液状石蜡、硅酮；羊毛脂属类脂类，植物油属油脂类，甘油明胶属水溶性基质。", "sec": "三、软膏剂基质的分类及常用基质"}, {"q": "乳膏剂按照基质不同，可分为？", "opts": ["O/W 型与 W/O 型", "溶液型与混悬型", "亲水型与疏水型", "单相型与双相型"], "ans": 0, "hint": "乳膏剂＝乳剂型软膏剂，分水包油（O/W）和油包水（W/O）。", "exp": "乳膏剂按照基质不同，可分为水包油型（O/W）乳膏剂与油包水型（W/O）乳膏剂。", "sec": "二、乳膏剂"}, {"q": "用熔和法配制含凡士林、固体石蜡、液状石蜡的软膏时，加入基质的顺序是？", "opts": ["先将熔点最高的基质加热熔化，再按熔点高低依次加入其余基质", "先将熔点最低的基质熔化，再按从低到高加入", "所有基质一次性同时加热", "先加液体基质，再加固体基质"], "ans": 0, "hint": "熔和法：熔点最高的先熔化，其余按熔点高→低依次加。", "exp": "熔和法：先将熔点最高的基质加热熔化，再按熔点高低的顺序依次加入其余基质；大量生产油脂性基质软膏常用此法。", "sec": "四、软膏剂和乳膏剂的制备方法"}, {"q": "乳化法制备乳膏时，油相温度一般保持在？", "opts": ["70~80℃", "40~50℃", "90~100℃", "室温即可"], "ans": 0, "hint": "油相 70~80℃，水相与油相同温或略高。", "exp": "乳化法油水两相的加热温度：保持油相温度在 70~80℃；水相加热至与油相同温度或略高于油相温度。", "sec": "四、软膏剂和乳膏剂的制备方法"}, {"q": "制备含不溶性药物的软膏时，药物加入前应粉碎成能通过？", "opts": ["六号筛", "三号筛", "九号筛", "一号筛"], "ans": 0, "hint": "软膏：六号筛；眼膏：九号筛（极细粉）。", "exp": "不溶于基质的药物在加入前须粉碎成能通过六号筛的粉末；眼膏剂应粉碎成能通过九号筛的极细粉。", "sec": "四、软膏剂和乳膏剂的制备方法"}, {"q": "眼膏剂的常用基质中，黄凡士林:羊毛脂:液状石蜡 的比例为？", "opts": ["8:1:1", "1:1:1", "3:2:1", "8:1:2"], "ans": 0, "hint": "眼膏基质：黄凡士林 8 份、羊毛脂 1 份、液状石蜡 1 份。", "exp": "眼膏剂基质：黄凡士林:羊毛脂:液状石蜡＝8:1:1。", "sec": "六、眼膏剂"}, {"q": "眼膏剂基质的灭菌条件是？", "opts": ["150℃ 干热灭菌 1~2 小时", "121℃ 热压灭菌 30 分钟", "100℃ 煮沸 1 小时", "紫外线照射 30 分钟"], "ans": 0, "hint": "眼膏基质：150℃ 干热灭菌 1~2 小时。", "exp": "眼膏剂基质的灭菌条件：150℃ 干热灭菌 1~2 小时。", "sec": "六、眼膏剂"}, {"q": "下列基质中，吸水性强、常与凡士林合用以改善吸水性的是？", "opts": ["羊毛脂", "液状石蜡", "植物油", "聚乙二醇"], "ans": 0, "hint": "羊毛脂吸水性强，和凡士林搭档补短板。", "exp": "羊毛脂吸水性强，常与凡士林合用，改善凡士林的吸水性。", "sec": "三、软膏剂基质的分类及常用基质"}, {"q": "用于大面积烧伤及严重损伤皮肤的软膏剂应？", "opts": ["无菌", "加着色剂", "为乳膏剂", "为水溶性基质"], "ans": 0, "hint": "大面积烧伤、严重损伤的皮肤屏障没了，软膏必须无菌。", "exp": "用于大面积烧伤及严重损伤的皮肤的软膏剂应无菌；用于烧伤治疗的非无菌制剂应在标签、说明书、适应证和注意事项下按规定标注。", "sec": "一、软膏剂"}, {"q": "判断：乳膏剂应在 25℃ 以下贮存，不得冷冻。", "opts": ["正确", "错误"], "ans": 0, "hint": "乳膏剂怕热也怕冻：25℃ 以下、不冷冻。", "exp": "正确。乳膏剂的贮存：遮光、密封，置 25℃ 以下贮存，不得冷冻；不得有油水分离及胀气现象。", "sec": "五、软膏剂的质量检查、包装与贮存"}], "boss": [{"q": "糊剂是指含有大量药物固体粉末的半固体外用制剂，一般含固体粉末？", "opts": ["25% 以上", "5% 以上", "50% 以上", "1% 以上"], "ans": 0, "hint": "糊剂含固体粉末一般 25% 以上。", "exp": "糊剂是指大量的药物固体粉末（一般含固体粉末 25% 以上）均匀分散在适宜基质中制成的半固体外用制剂。", "sec": "一、软膏剂"}, {"q": "混悬型软膏剂、含饮片细粉的软膏，粒度检查不得检出大于多大的粒子？", "opts": ["180μm", "50μm", "90μm", "10μm"], "ans": 0, "hint": "软膏粒度限值 180μm；眼用制剂是 90μm。", "exp": "粒度检查：混悬型软膏剂、含饮片细粉的软膏均不得检出大于 180μm 的粒子。", "sec": "五、软膏剂的质量检查、包装与贮存"}, {"q": "卡波姆水分散液加碱中和，pH 在什么范围时黏度和稠度最大？", "opts": ["6~11", "1~3", "3~5", "12~14"], "ans": 0, "hint": "卡波姆 1% 水分散液 pH 约 3.11；加碱中和到 pH 6~11 时黏度、稠度最大。", "exp": "卡波姆：1% 的水分散液 pH 约为 3.11，加碱中和时黏度逐渐上升，pH 为 6~11 时黏度和稠度最大。", "sec": "七、凝胶剂"}, {"q": "关于水溶性基质（如甘油明胶、聚乙二醇）的特点，说法正确的是？", "opts": ["能吸收组织渗出液，多用于湿润、糜烂的创面", "能形成封闭性油膜", "不易长菌", "释药性能差"], "ans": 0, "hint": "水溶性基质：释药快、无油腻、吸水、润滑性差、易霉败。", "exp": "水溶性基质（如甘油明胶、聚乙二醇）的特点：释药速度快；无油腻性；能吸收组织渗出液，多用于湿润、糜烂的创面；润滑性差；不稳定、易霉败；一般需加防腐剂和保湿剂。", "sec": "三、软膏剂基质的分类及常用基质"}, {"q": "判断：共熔组分（如樟脑、薄荷脑、麝香草酚等）可先研磨共熔，再与冷却至 40℃ 左右的基质混匀。", "opts": ["正确", "错误"], "ans": 0, "hint": "共熔组分先共熔，再和 40℃ 左右的基质混匀。", "exp": "正确。共熔组分如樟脑、薄荷脑、麝香草酚等，可先研磨共熔，再与冷却至 40℃ 左右的基质混匀。", "sec": "四、软膏剂和乳膏剂的制备方法"}, {"q": "眼膏剂中，不溶于基质的药物应粉碎成能通过几号筛的极细粉？", "opts": ["九号筛", "六号筛", "五号筛", "一号筛"], "ans": 0, "hint": "眼膏直接接触眼睛，要过九号筛。", "exp": "眼膏剂制备：药物不溶于基质时，应将其粉碎成能通过九号筛的极细粉。", "sec": "六、眼膏剂"}], "full": [{"q": "软膏剂按分散系统分类，可分为？", "opts": ["溶液型、混悬型、乳剂型", "油脂性、水溶性、乳剂型", "O/W 型、W/O 型", "单相型、双相型"], "ans": 0, "hint": "按分散系统看质地；按基质看油脂性/水溶性/乳剂型。", "exp": "软膏剂按分散系统分为溶液型、混悬型、乳剂型；按基质性质和特殊用途分为油膏剂、乳膏剂、凝胶剂、糊剂、眼膏剂等。", "sec": "一、软膏剂与乳膏剂"}, {"q": "下列软膏基质中，不能用于眼膏剂的是？", "opts": ["硅酮", "黄凡士林", "羊毛脂", "液状石蜡"], "ans": 0, "hint": "眼膏剂基质是黄凡士林、羊毛脂、液状石蜡；硅酮不行。", "exp": "眼膏剂基质为黄凡士林:羊毛脂:液状石蜡＝8:1:1；硅酮不能用于眼膏剂。", "sec": "二、软膏剂基质"}, {"q": "关于油脂性基质的特点，说法错误的是？", "opts": ["形成封闭性油膜，能促进皮肤水合", "润滑、无刺激性", "释药性能好，适用于有渗出液的创面", "不易长菌"], "ans": 2, "hint": "易考：油脂性基质释药差，不适用有渗出液的创面。", "exp": "油脂性基质润滑、无刺激性、能形成封闭性油膜促进水合、不易长菌；但释药性能差，不适用于有渗出液的创面，不易用水洗除。", "sec": "二、软膏剂基质"}, {"q": "下列属于 W/O 型乳化剂的是？", "opts": ["司盘", "一价皂（三乙醇胺皂）", "十二烷基硫酸钠", "吐温"], "ans": 0, "hint": "W/O：多价皂、司盘、单硬脂酸甘油酯、羊毛脂、十八醇、蜂蜡。", "exp": "W/O 型乳化剂：多价皂（钙、镁、铝、锌）、司盘、单硬脂酸甘油酯、羊毛脂、十八醇、蜂蜡；O/W 型：一价皂（钠、钾、氨、三乙醇胺）、十二烷基硫酸钠、吐温、乳化剂 OP、平平加 O。", "sec": "二、软膏剂基质"}, {"q": "适用于不耐热药物、少量油脂性基质软膏制备的方法是？", "opts": ["研和法", "熔和法", "乳化法", "干胶法"], "ans": 0, "hint": "常温混一混 → 研和法。", "exp": "研和法：常温下均匀混合，适用于不耐热药物和少量油脂性基质软膏；等量递加，不溶药物过六号筛。", "sec": "三、软膏剂制备方法"}, {"q": "软膏中热敏或挥发性药物，应在基质冷却至多少度左右再加入？", "opts": ["40℃", "70~80℃", "100℃", "室温以下即可"], "ans": 0, "hint": "怕热怕挥发→等基质凉到 40℃ 左右再加。", "exp": "受热易破坏或挥发性药物应在基质冷却降温至 40℃ 左右再混合，以减少药物的破坏或损失；共熔组分也可与冷却至 40℃ 左右的基质混匀。", "sec": "三、软膏剂制备方法"}, {"q": "混悬型眼膏剂进行粒度检查时，不得检出大于多少微米的粒子？", "opts": ["90μm", "50μm", "180μm", "10μm"], "ans": 0, "hint": "大于 50μm 不得过 2 个，且不得检出大于 90μm 的粒子。", "exp": "混悬型眼膏剂粒度要求：大于 50μm 的粒子不得过 2 个，且不得检出大于 90μm 的粒子；软膏剂混悬型不得检出大于 180μm 的粒子。", "sec": "四、眼膏剂与凝胶剂"}, {"q": "凝胶剂临床应用中，最常用的基质类型是？", "opts": ["水性凝胶", "油脂性凝胶", "烃类基质", "硅酮凝胶"], "ans": 0, "hint": "临床用水性凝胶最多。", "exp": "凝胶剂按分散系统分双相凝胶和单相凝胶；单相凝胶分水性凝胶、油性凝胶，临床应用的多是以水性凝胶为基质的凝胶剂，基质有卡波姆、纤维素衍生物、明胶、海藻酸钠等。", "sec": "四、眼膏剂与凝胶剂"}, {"q": "眼膏剂启用后最多可使用多长时间？", "opts": ["4 周", "1 周", "2 周", "3 个月"], "ans": 0, "hint": "眼膏剂、滴眼剂一样：启用后最多 4 周。", "exp": "眼膏剂应遮光密封贮存；眼用制剂启用后最多可使用 4 周。", "sec": "四、眼膏剂与凝胶剂"}, {"q": "下列属于水溶性软膏基质的是？", "opts": ["聚乙二醇", "凡士林", "羊毛脂", "植物油"], "ans": 0, "hint": "水溶性：甘油明胶、纤维素衍生物、聚乙二醇（PEG）。", "exp": "水溶性基质包括甘油明胶、纤维素衍生物（MC、CMC-Na）、聚乙二醇（PEG）类；凡士林、羊毛脂、植物油属油脂性基质。", "sec": "二、软膏剂基质"}]}, {"id": 8, "title": "散剂、颗粒剂与胶囊剂", "short": "散剂·颗粒·胶囊", "workshop": "固体制剂一车间", "product": "散剂·颗粒·胶囊", "icon": "capsule", "quote": "粉要细、粒要匀、胶囊别装水——三句话记牢。", "notes": [["散剂概念与特点", "原料药物与适宜辅料经粉碎、均匀混合制成的干燥粉末状制剂，供内服或外用。优点：表面积大、易分散、溶出快、起效快；便于分取剂量（尤其儿童）；制法简单、携带方便；对溃疡、创伤起保护、吸收分泌物、促凝血愈合作用。缺点：刺激性、吸湿性、化学活性增加，挥发性成分易散失；剂量大时不如片剂、胶囊剂、丸剂易服用。"], ["散剂制备与分剂量", "流程：粉碎→过筛→混合→分剂量→质量检查→包装；混合是关键工序。分剂量：容量法（效率高，准确性不如重量法）；重量法（准确但麻烦，主要用于含毒性药物和贵重药物的散剂）。"], ["散剂粒度与质量", "口服散剂为细粉；易挥发性药物、胃溃疡不溶性药物、皮肤或伤口局部用散剂、儿科用散剂为最细粉或极细粉（胃溃疡、局部、儿科为最细粉）。化学药散剂通过七号筛不少于 95%，中药散剂通过六号筛不少于 95%；化学药/生物制品 105℃ 干燥失重不得过 2.0%，中药散剂水分不得过 9.0%；包装贮存重点是防潮。"], ["倍散", "毒性药品、麻醉药品、精神药品等剂量小，加稀释剂制成稀释散（倍散）。1 份药物加 9 份稀释剂＝十倍散；剂量 0.01~0.1g 配十倍散，0.01~0.001g 配百倍散，0.001g 以下配千倍散；常用稀释剂：乳糖、淀粉、糊精、蔗糖粉等；着色剂（胭脂红）便于观察是否混匀、判别主药浓度；制备用等量递增法。"], ["颗粒剂分类与特点", "分类：可溶颗粒、混悬颗粒、泡腾颗粒（含碳酸氢钠和有机酸，遇水放出大量气体，不得直接吞服）、肠溶颗粒、缓释颗粒（不得嚼碎）。特点：吸收快、携带贮存方便；可加着色、芳香、矫味剂；可包衣成肠溶、缓释；易吸潮，应密封防潮贮存。"], ["颗粒剂制备", "流程：物料准备→制颗粒→干燥→整粒与分级→总混→质量检查→分剂量与包装。物料准备一般用 80~100 目粉末；制粒目的：增加流动性、防止分层、减少粉尘飞扬；湿法制粒（挤出、高速混合、流化、喷雾）、干法制粒（滚压、重压）；软材标准“手握成团，轻按即散”。"], ["颗粒剂干燥与质量", "干燥温度一般 50~80℃，对湿热稳定的药物可提高到 80~100℃，含水量一般控制在 3% 左右，干燥盘内湿粒厚度一般不超过 10cm；整粒目的是获得一定粒度范围的均匀颗粒；总混：加入崩解剂和润滑剂，挥发性成分溶于 95% 乙醇喷雾。质量：不能通过一号筛与能通过五号筛的总和不得超过 15%；化学药/生物制品减失重量不得过 2.0%，中药颗粒剂水分不得过 8.0%；溶化性 5 分钟应全部溶化或轻微浑浊。"], ["胶囊剂特点与分类", "特点：掩盖不良臭味；提高稳定性；生物利用度较高；可弥补其他固体剂型不足（油性液态可制软胶囊）；可延缓或定位释放。分类：按囊壳材质分硬胶囊、软胶囊；按释放特性分缓释、控释、肠溶胶囊等。"], ["囊材与空胶囊", "硬胶囊囊壳由囊帽和囊体两节组成，主要成分明胶；附加剂有增塑剂（山梨醇、甘油）、遮光剂（二氧化钛）、矫味剂（蔗糖或蜂蜜）、色素、防腐剂。空心胶囊规格 000、00、0、1、2、3、4、5 号共 8 种，000 号最大、5 号最小，常用 0、1、2 号。软胶囊囊材：明胶:增塑剂:水＝1:0.4~0.6:1（增塑剂一般为甘油）。"], ["胶囊制备与不宜情形", "硬胶囊流程：空心胶囊选择→内容物制备→充填→质量检查→包装。软胶囊：压制法（中间有缝，有缝胶丸）、滴制法（双层喷头，胶液包裹药液滴入液状石蜡冷却液）。不宜制成胶囊：药物的水溶液或稀乙醇溶液；易溶于水的药物及小剂量的刺激性药物；易风化的药物；吸湿性强的药物。"], ["胶囊剂质量", "中药硬胶囊剂水分不得过 9.0%；装量差异超出限度不得多于 2 粒，不得有 1 粒超出限度 1 倍。崩解时限：硬胶囊 30 分钟内全部崩解；软胶囊 1 小时内；肠溶胶囊先在盐酸溶液（9→1000）中 2 小时不得有裂缝或崩解，然后在人工肠液中 1 小时内全部崩解。贮存温度不高于 30℃。"]], "games": [{"type": "classify", "title": "胶囊适宜性判断", "desc": "把药物/需求投进“宜制成胶囊”或“不宜制成胶囊”。", "bins": ["宜制成胶囊", "不宜制成胶囊"], "items": [{"text": "含油量高或油性液态药物", "bin": 0, "why": "可弥补其他固体剂型不足，含油量高或油性液态药物可制成软胶囊。"}, {"text": "需掩盖不良臭味的药物", "bin": 0, "why": "胶囊剂可掩盖药物的不良臭味。"}, {"text": "需延缓或定位释放的药物", "bin": 0, "why": "胶囊剂可延缓或定位释放药物。"}, {"text": "药物的水溶液或稀乙醇溶液", "bin": 1, "why": "不宜制成胶囊：药物的水溶液或稀乙醇溶液。"}, {"text": "易风化的药物", "bin": 1, "why": "不宜制成胶囊：易风化的药物。"}, {"text": "吸湿性强的药物", "bin": 1, "why": "不宜制成胶囊：吸湿性强的药物。"}, {"text": "易溶于水的药物", "bin": 1, "why": "不宜制成胶囊：易溶于水的药物。"}, {"text": "小剂量的刺激性药物", "bin": 1, "why": "不宜制成胶囊：小剂量的刺激性药物。"}]}, {"type": "sort", "title": "颗粒剂生产流程", "desc": "按颗粒剂制备工艺流程顺序点击。", "steps": ["物料准备", "制颗粒", "干燥", "整粒与分级", "总混", "质量检查", "分剂量与包装"], "exp": "颗粒剂制备工艺流程：物料准备、制颗粒、干燥、整粒与分级、总混、质量检查、分剂量与包装。"}], "quiz": [{"q": "散剂制备过程中的关键工序是？", "opts": ["混合", "粉碎", "包装", "过筛"], "ans": 0, "hint": "原文明确：混合是制备散剂的关键工序。", "exp": "散剂制备流程为粉碎、过筛、混合、分剂量、质量检查、包装；混合是制备散剂的关键工序。", "sec": "一、散剂"}, {"q": "用乳糖作稀释剂，1 份药物加 9 份乳糖均匀混合制成的稀释散是？", "opts": ["十倍散", "百倍散", "千倍散", "五倍散"], "ans": 0, "hint": "1 份药＋9 份稀释剂＝10 份，就是“十倍散”。", "exp": "十倍散即 1 比 10 的倍散，是由 1 份药物加 9 份稀释剂均匀混合制成的散剂；乳糖是常用稀释剂之一。", "sec": "二、倍散"}, {"q": "某药物剂量为 0.005g，称取不便，宜配成？", "opts": ["百倍散", "十倍散", "千倍散", "不做倍散"], "ans": 0, "hint": "0.01~0.1g→十倍；0.01~0.001g→百倍；0.001g 以下→千倍。", "exp": "稀释倍数：剂量 0.01~0.1g 可配成十倍散，0.01~0.001g 配成百倍散（0.005g 在此范围），0.001g 以下配成千倍散。", "sec": "二、倍散"}, {"q": "散剂包装与贮存的重点是？", "opts": ["防潮", "防光", "防冻", "防震"], "ans": 0, "hint": "散剂表面积大、易吸潮，重点防潮。", "exp": "散剂包装贮存的重点在于防潮。", "sec": "一、散剂"}, {"q": "含有碳酸氢钠和有机酸（如枸橼酸）、遇水放出大量气体且不得直接吞服的颗粒剂是？", "opts": ["泡腾颗粒", "混悬颗粒", "肠溶颗粒", "缓释颗粒"], "ans": 0, "hint": "遇水“冒泡”的颗粒，不能直接倒嘴里。", "exp": "泡腾颗粒含有碳酸氢钠和有机酸，遇水可放出大量气体，不得直接吞服；缓释颗粒不得嚼碎。", "sec": "三、颗粒剂"}, {"q": "颗粒剂制软材的标准是？", "opts": ["手握成团，轻按即散", "手握成团，轻按不散", "松散如粉，一捏就碎", "湿润流水"], "ans": 0, "hint": "软材：手握成团，轻按即散。", "exp": "制粒前要先制软材，软材的标准是“手握成团，轻按即散”。", "sec": "三、颗粒剂"}, {"q": "空心胶囊的规格共有 8 种，其中最大的是？", "opts": ["000 号", "00 号", "5 号", "0 号"], "ans": 0, "hint": "000 最大、5 号最小，常用 0、1、2 号。", "exp": "空心胶囊规格有 000 号、00 号、0 号、1 号、2 号、3 号、4 号和 5 号八种，000 号最大、5 号最小，常用 0、1、2 号。", "sec": "四、胶囊剂"}, {"q": "以甘油为增塑剂的软胶囊，囊材中 明胶:增塑剂:水 的比例为？", "opts": ["1:0.4~0.6:1", "1:1:1", "8:1:1", "4:2:1"], "ans": 0, "hint": "软胶囊囊材：明胶:增塑剂:水＝1:0.4~0.6:1，增塑剂一般为甘油。", "exp": "软胶囊囊材组成为明胶:增塑剂:水＝1:0.4~0.6:1，增塑剂一般为甘油。", "sec": "四、胶囊剂"}, {"q": "下列药物中，不宜制成胶囊剂的是？", "opts": ["药物的水溶液或稀乙醇溶液", "含油量高的药物", "有不良臭味的药物", "需定位释放的药物"], "ans": 0, "hint": "胶囊壳怕水、怕风化、怕吸湿，遇水溶液/稀乙醇溶液、易溶、易风化、吸湿、小剂量刺激都不宜。", "exp": "不宜制成胶囊的药物：药物的水溶液或稀乙醇溶液；易溶于水的药物及小剂量的刺激性药物；易风化的药物；吸湿性强的药物。", "sec": "四、胶囊剂"}, {"q": "判断：肠溶胶囊先在盐酸溶液（9→1000）中检查 2 小时不得有裂缝或崩解现象，然后在人工肠液中 1 小时内应全部崩解。", "opts": ["正确", "错误"], "ans": 0, "hint": "肠溶胶囊的两段检查：盐酸 2 小时不裂，人工肠液 1 小时全崩。", "exp": "正确。肠溶胶囊先在盐酸溶液（9→1000）中 2 小时不得有裂缝或崩解现象，然后在人工肠液中 1 小时内应全部崩解。", "sec": "四、胶囊剂"}], "boss": [{"q": "化学药散剂通过七号筛的粉末不得少于？", "opts": ["95%", "85%", "90%", "99%"], "ans": 0, "hint": "化学药散剂过七号筛≥95%，中药散剂过六号筛≥95%。", "exp": "粒度：化学药散剂通过七号筛的粉末不少于 95%，中药散剂通过六号筛的粉末不少于 95%。", "sec": "一、散剂"}, {"q": "颗粒剂粒度检查：不能通过一号筛与能通过五号筛的总和不得超过？", "opts": ["15%", "5%", "10%", "25%"], "ans": 0, "hint": "颗粒剂粒度不合格限度：总和不得超过 15%。", "exp": "颗粒剂粒度：不能通过一号筛与能通过五号筛的总和不得超过 15%。", "sec": "三、颗粒剂"}, {"q": "中药硬胶囊剂的水分不得超过？", "opts": ["9.0%", "15.0%", "12.0%", "8.0%"], "ans": 0, "hint": "中药硬胶囊剂水分不得过 9.0%。", "exp": "胶囊剂质量检查：中药硬胶囊剂水分不得超过 9.0%。", "sec": "四、胶囊剂"}, {"q": "硬胶囊的崩解时限是？", "opts": ["30 分钟内全部崩解", "15 分钟内全部崩解", "1 小时内全部崩解", "2 小时内全部崩解"], "ans": 0, "hint": "硬胶囊 30 分钟；软胶囊 1 小时；肠溶胶囊另算。", "exp": "胶囊剂崩解时限：硬胶囊应在 30 分钟内全部崩解；软胶囊应在 1 小时内全部崩解。", "sec": "四、胶囊剂"}, {"q": "判断：用压制法制成的软胶囊中间有缝，又称有缝胶丸。", "opts": ["正确", "错误"], "ans": 0, "hint": "压出来有缝，滴出来无缝。", "exp": "正确。压制法制成的软胶囊中间有缝，又称有缝胶丸；滴制法制得的一般无缝。", "sec": "四、胶囊剂"}, {"q": "颗粒剂干燥时，温度一般为？", "opts": ["50~80℃", "30~40℃", "100~120℃", "室温"], "ans": 0, "hint": "颗粒剂干燥温度一般 50~80℃，对湿热稳定的可 80~100℃。", "exp": "颗粒剂干燥：温度一般为 50~80℃，对湿热稳定的药物可提高到 80~100℃，颗粒含水量一般控制在 3% 左右。", "sec": "三、颗粒剂"}], "full": [{"q": "散剂分剂量时，含毒性药物、贵重药物的散剂应采用？", "opts": ["重量法", "容量法", "量筒量取法", "估分法"], "ans": 0, "hint": "毒剧药、贵重药要准 → 重量法。", "exp": "分剂量方法：容量法效率高但准确性不如重量法；重量法分剂量准确，主要用于含毒性药物和贵重药物的散剂。", "sec": "一、散剂"}, {"q": "儿科用散剂、用于胃溃疡的不溶性药物散剂，其粉碎粒度要求为？", "opts": ["最细粉", "细粉", "中粉", "粗粉"], "ans": 0, "hint": "儿科、胃溃疡不溶药、皮肤伤口用散剂 → 最细粉。", "exp": "散剂粉碎粒度：口服散剂为细粉；易挥发性药物为最细粉或极细粉；胃溃疡不溶性药物、皮肤伤口局部用散剂、儿科用散剂应为最细粉。", "sec": "一、散剂"}, {"q": "中药散剂的水分限度是？", "opts": ["不得过 9.0%", "不得过 8.0%", "不得过 12.0%", "不得过 15.0%"], "ans": 0, "hint": "中药散剂 9.0%；中药颗粒剂 8.0%；中药硬胶囊 9.0%。", "exp": "散剂质量：化学药和生物制品 105℃ 干燥失重≤2.0%，中药散剂水分≤9.0%；化学药散剂过七号筛≥95%，中药散剂过六号筛≥95%。", "sec": "一、散剂"}, {"q": "百倍散是由 1 份药物加多少份稀释剂均匀混合制成？", "opts": ["99 份", "9 份", "100 份", "999 份"], "ans": 0, "hint": "百倍散：1＋99＝100 份；十倍散：1＋9 份。", "exp": "十倍散为 1 份药物加 9 份稀释剂；百倍散为 1 份药物加 99 份稀释剂；千倍散为 1 份药物加 999 份稀释剂。", "sec": "二、倍散"}, {"q": "倍散中加入胭脂红等着色剂的主要目的是？", "opts": ["便于观察是否混合均匀，并根据色泽深浅判别主药浓度", "增加药效", "掩盖苦味", "防止吸潮"], "ans": 0, "hint": "颜色深浅能看出匀不匀、浓不浓。", "exp": "倍散中着色剂的作用：①便于观察倍散是否混合均匀；②根据色泽深浅判别主药的浓度；常用胭脂红。", "sec": "二、倍散"}, {"q": "颗粒剂制粒方法中，属于干法制粒的是？", "opts": ["滚压法、重压法", "挤压制粒法、高速混合制粒法", "流化制粒法、喷雾制粒法", "湿法混合制粒法"], "ans": 0, "hint": "干法两种：滚压、重压。", "exp": "制粒方法：湿法制粒（挤压制粒、高速混合制粒、流化制粒、喷雾制粒）；干法制粒（滚压法、重压法）。", "sec": "三、颗粒剂"}, {"q": "中药颗粒剂的水分限度是？", "opts": ["不得过 8.0%", "不得过 9.0%", "不得过 6.0%", "不得过 12.0%"], "ans": 0, "hint": "中药颗粒剂 8.0%；中药散剂 9.0%；中药硬胶囊 9.0%。", "exp": "颗粒剂质量：化学药和生物制品 105℃ 干燥减失重量≤2.0%；中药颗粒剂水分≤8.0%。", "sec": "三、颗粒剂"}, {"q": "颗粒剂的溶化性检查要求是？", "opts": ["5 分钟内应全部溶化或轻微浑浊（泡腾颗粒 5 分钟内全部分散或溶解）", "15 分钟内全部溶化", "30 分钟内全部溶化", "1 小时内全部溶化"], "ans": 0, "hint": "溶化性 5 分钟。", "exp": "颗粒剂溶化性检查：5 分钟应全部溶化或轻微浑浊；泡腾颗粒 5 分钟内颗粒均应全部分散或溶解。", "sec": "三、颗粒剂"}, {"q": "软胶囊的崩解时限是？", "opts": ["1 小时", "30 分钟", "2 小时", "15 分钟"], "ans": 0, "hint": "硬胶囊 30 分钟，软胶囊 1 小时。", "exp": "崩解时限：硬胶囊应在 30 分钟内全部崩解；软胶囊应在 1 小时内全部崩解；肠溶胶囊先在盐酸中 2 小时不得裂缝或崩解，再在人工肠液中 1 小时内全部崩解。", "sec": "四、胶囊剂"}, {"q": "硬胶囊空心胶囊的规格共有 8 种，其中最常用的是？", "opts": ["0、1、2 号", "000、00、0 号", "3、4、5 号", "1、3、5 号"], "ans": 0, "hint": "000 最大、5 号最小，常用 0、1、2 号。", "exp": "空心胶囊规格 000、00、0、1、2、3、4、5 号共八种，000 号最大、5 号最小，常用的是 0 号、1 号和 2 号。", "sec": "四、胶囊剂"}, {"q": "硬胶囊壳附加剂中，二氧化钛的作用是？", "opts": ["遮光剂", "增塑剂", "矫味剂", "防腐剂"], "ans": 0, "hint": "二氧化钛遮光；山梨醇/甘油增塑；蔗糖/蜂蜜矫味。", "exp": "硬胶囊附加剂：增塑剂（山梨醇、甘油）、遮光剂（二氧化钛）、矫味剂（蔗糖或蜂蜜）、色素、防腐剂（羟苯酯类）。", "sec": "四、胶囊剂"}, {"q": "滴制法制备软胶囊时，胶液包裹药液后滴入什么冷却液中？", "opts": ["液状石蜡", "乙醇", "纯化水", "甘油"], "ans": 0, "hint": "滴制法滴入液状石蜡冷却液中，胶液凝固形成胶丸。", "exp": "滴制法：明胶液与药液经双层喷头喷出，胶液包裹药液滴入液状石蜡冷却液中，胶液凝固形成胶丸；压制法制成的软胶囊中间有缝，又称有缝胶丸。", "sec": "四、胶囊剂"}, {"q": "判断：固体剂型中，散剂是起效最快的一类。", "opts": ["正确", "错误"], "ans": 0, "hint": "散剂表面积大，易分散、溶出快、起效快。", "exp": "正确。散剂表面积大、易分散、药物溶出快、起效快；固体剂型中散剂起效最快。", "sec": "一、散剂"}]}, {"id": 9, "title": "片剂", "short": "片剂", "workshop": "压片车间", "product": "素片·包衣片", "icon": "tablet", "quote": "压片机一响，黄金万两；片重一偏，全批返工。", "notes": [["片剂概念与特点", "药物与适宜辅料均匀混合后经制粒或不经制粒压制而成的圆形片状或异型片状制剂。优点：剂量准确；质量稳定；使用方便、体积小、携带运输服用方便；便于识别；成本低廉；类型多样。缺点：幼儿及昏迷患者不易吞服；辅料有时影响溶出和生物利用度；制备难度较大；含挥发性成分不宜长期保存。"], ["片剂辅料——填充剂", "又称稀释剂，增加片重和体积，利于成型或分剂量。常用：淀粉、糖粉、糊精、乳糖、微晶纤维素、甘露醇、硫酸钙。微晶纤维素兼具填充、黏合、崩解三种作用，是粉末直接压片常用辅料。药物剂量小于 100mg 时需加稀释剂。"], ["片剂辅料——黏合剂与润湿剂", "黏合剂：依靠本身黏性赋予无黏性或黏性不足的物料以适宜黏性（淀粉浆、糖粉和糖浆、胶浆、羧甲基纤维素钠、羟丙甲纤维素、聚维酮）。干燥黏合剂：微晶纤维素、羟丙甲纤维素。润湿剂：本身无黏性，但能诱发待制粒物料的黏性（纯化水、乙醇）；乙醇常用 30%~70%，药料黏性大用较高浓度、黏性小用较低浓度。"], ["片剂辅料——崩解剂与润滑剂", "崩解剂：促进片剂在胃肠液中快速崩解成细小粒子（干淀粉、羧甲基淀粉钠、低取代羟丙纤维素、交联聚维酮、交联羧甲基纤维素钠、泡腾崩解剂）。泡腾崩解剂常用碳酸氢钠与枸橼酸，遇水产生二氧化碳。加入法：内加、外加、内外加（内加 50%~75%、外加 25%~50%）。润滑剂：助流剂（微粉硅胶，常用于粉末直接压片）、抗黏剂（滑石粉）、狭义润滑剂；硬脂酸镁为疏水性润滑剂，用量过大影响崩解和溶出度；水溶性润滑剂如聚乙二醇、月桂醇硫酸镁。"], ["片剂制备方法", "两大类四小类：制粒压片法（湿法制粒压片、干法制粒压片）；直接压片法（直接粉末或结晶压片、半干式颗粒或空白颗粒压片）。湿法制粒压片法应用最广泛，适用于药物不能直接压片、对湿和热稳定的药物；干法制粒压片法适用于对湿热敏感、遇水易分解、有吸湿性或直接压片流动性差的药物；直接粉末压片法适用于对湿热不稳定的药物。"], ["制粒与压片", "制粒目的：改善物料流动性和可压性；增大堆密度；减少各成分分层；避免粉末飞扬及黏附。湿法制粒流程：主药与辅料分别粉碎过筛后混合→加润湿剂或黏合剂制软材→制湿颗粒→干燥→整粒→加挥发油、润滑剂、崩解剂混匀→计算片重→压片。压片过程：填料、压片、出片。"], ["压片问题", "裂片：黏合剂选择不当或用量不足、细粉过多、压力过大、冲头与冲模圈不符；松片：药物弹性回复大、可压性差；黏冲：颗粒含水量过多、润滑剂使用不当、冲头表面粗糙、工作场所湿度太高；崩解迟缓：崩解剂不足、黏合剂黏性太强或过多、压力过大、疏水润滑剂过多；片重差异超限：颗粒大小不均或流动性差、下冲升降不灵活、加料斗装量时多时少。"], ["包衣", "包衣目的：提高美观度；避光、防潮提高稳定性；掩盖不良臭味；控制药物释放部位；避免配伍变化；控制释放速度；增加识别能力、提高用药安全性。分类：糖衣片（蔗糖为主，包衣后增重多达 100%）；薄膜衣片（片重仅增加 2%~4%）。方法：滚转包衣法（锅包衣法）、流化包衣法（流化床）、压制包衣法（旋转式压片机）。"], ["薄膜衣材料与包糖衣工序", "胃溶型：羟丙甲纤维素（HPMC）、羟丙纤维素、乙基纤维素、聚乙二醇、聚维酮、聚丙烯酸树脂等；肠溶型：虫胶、邻苯二甲酸醋酸纤维素（CAP）、丙烯酸树脂、羟丙甲纤维素邻苯二甲酸酯（HPMCP）；缓释型：甲基丙烯酸酯共聚物、乙基纤维素。包糖衣五道工序：隔离层→粉衣层→糖衣层→有色糖衣层→打光。"], ["崩解时限", "普通片 15 分钟；中药全粉片 30 分钟；浸膏（半浸膏）片 1 小时；糖衣片 1 小时；薄膜衣片 30 分钟；肠溶衣片先在盐酸溶液（9→1000）中 2 小时不得有裂缝、崩解或软化，再于 pH 6.8 磷酸盐缓冲液中 1 小时内全部崩解；含片不应在 10 分钟内全部崩解或溶化；舌下片 5 分钟；可溶片 3 分钟；泡腾片 5 分钟。口含片、咀嚼片、溶液片、缓控释片不需做崩解时限检查。"], ["重量差异与含量均匀度", "重量差异超出限度的不得多于 2 片，并不得有 1 片超出限度 1 倍；糖衣片查片芯，包糖衣后不再检查；薄膜衣片应在包衣后检查。凡检查含量均匀度的片剂，一般不再检查重量差异。含量均匀度：每一个单剂标示量小于 25mg 或主药含量小于每一个单剂重量 25% 者，均应检查。"], ["包装与贮存", "片剂一般均应密封包装，防潮、隔绝空气；对光敏感的药片应遮光。多剂量包装常用玻璃瓶或塑料瓶；单剂量包装常用泡罩包装和窄条式包装。"]], "games": [{"type": "match", "title": "片剂辅料配对", "desc": "把辅料类型和它的常用品种配成对。", "pairs": [{"l": "填充剂", "r": "淀粉、糖粉、糊精、乳糖"}, {"l": "黏合剂", "r": "淀粉浆、羟丙甲纤维素、聚维酮"}, {"l": "润湿剂", "r": "纯化水、乙醇"}, {"l": "崩解剂", "r": "干淀粉、羧甲基淀粉钠、交联聚维酮"}, {"l": "润滑剂", "r": "硬脂酸镁、微粉硅胶、滑石粉"}], "exp": "片剂常用辅料：填充剂（淀粉、糖粉、糊精、乳糖等）；黏合剂（淀粉浆、糖浆、HPMC、PVP 等）；润湿剂（纯化水、乙醇）；崩解剂（干淀粉、CMS-Na、PVPP 等）；润滑剂（硬脂酸镁、微粉硅胶、滑石粉等）。"}, {"type": "sort", "title": "包糖衣五道工序", "desc": "按包糖衣的先后顺序点击卡片，排错糖衣会“花”。", "steps": ["隔离层", "粉衣层", "糖衣层", "有色糖衣层", "打光"], "exp": "包糖衣五道工序：隔离层、粉衣层、糖衣层、有色糖衣层、打光。"}], "quiz": [{"q": "片剂辅料中，兼具填充、黏合、崩解三种作用，且是粉末直接压片常用辅料的是？", "opts": ["微晶纤维素", "淀粉", "硬脂酸镁", "滑石粉"], "ans": 0, "hint": "一种辅料干三件事：填充、黏合、崩解——微晶纤维素（MCC）。", "exp": "微晶纤维素（MCC）兼具填充、黏合、崩解三种作用，是粉末直接压片常用的辅料。", "sec": "三、片剂辅料的分类及常用辅料"}, {"q": "某片剂处方中主药每片只有 50mg，为便于成型和分剂量，需加入？", "opts": ["填充剂（稀释剂）", "润湿剂", "崩解剂", "润滑剂"], "ans": 0, "hint": "药物剂量很小时压不成片，需加稀释剂增加片重和体积。", "exp": "稀释剂又称填充剂，用来增加片剂的重量和体积，以利于成型或分剂量；当药物的剂量小于 100mg 时，需加入稀释剂（如该处方主药仅 50mg）。", "sec": "三、片剂辅料的分类及常用辅料"}, {"q": "本身无黏性，但能诱发待制粒物料的黏性、利于制粒的液体辅料（如纯化水、乙醇）是？", "opts": ["润湿剂", "黏合剂", "崩解剂", "润滑剂"], "ans": 0, "hint": "“本身没黏性，但能诱发黏性”——这是润湿剂（纯化水、乙醇）。", "exp": "润湿剂是指本身无黏性，但能诱发待制粒物料的黏性，以利于制粒的液体；常用纯化水、乙醇。", "sec": "三、片剂辅料的分类及常用辅料"}, {"q": "用乙醇作润湿剂时，常用浓度范围为？", "opts": ["30%~70%", "10%~20%", "80%~95%", "无水乙醇"], "ans": 0, "hint": "乙醇作润湿剂常用 30%~70%；药料黏性大用较高浓度。", "exp": "乙醇作润湿剂常用浓度为 30%~70%；药料黏性大时应使用较高浓度的乙醇，黏性小时用较低浓度。", "sec": "三、片剂辅料的分类及常用辅料"}, {"q": "崩解剂采用内外加入法时，内加一般占崩解剂总量的？", "opts": ["50%~75%", "25%~50%", "10%~20%", "100%"], "ans": 0, "hint": "内外加：内加 50%~75%，外加 25%~50%。", "exp": "内外加入法：内加 50%~75%，外加 25%~50%，使崩解发生在颗粒之间和颗粒内部，达到良好崩解效果。", "sec": "三、片剂辅料的分类及常用辅料"}, {"q": "硬脂酸镁用量过大，可能产生的影响是？", "opts": ["影响片剂崩解和药物的溶出度", "使片剂变硬、溶出加快", "使片剂颜色变深", "使片剂重量增加"], "ans": 0, "hint": "硬脂酸镁是疏水性润滑剂，加多了水进不去，崩解、溶出都变差。", "exp": "硬脂酸镁为疏水性润滑剂，用量过大可影响片剂崩解和药物的溶出度。", "sec": "三、片剂辅料的分类及常用辅料"}, {"q": "糖衣片以蔗糖为主要包衣材料，包衣后片重增重可达？", "opts": ["100%", "2%~4%", "10%~20%", "50%"], "ans": 0, "hint": "糖衣增重多达 100%；薄膜衣只增重 2%~4%。", "exp": "糖衣片以蔗糖为主要包衣材料，包衣后增重多达 100%；薄膜衣片片重仅增加 2%~4%。", "sec": "五、片剂包衣"}, {"q": "片剂包糖衣的五道工序，正确顺序是？", "opts": ["隔离层→粉衣层→糖衣层→有色糖衣层→打光", "隔离层→糖衣层→粉衣层→打光→有色糖衣层", "粉衣层→隔离层→糖衣层→打光→有色糖衣层", "糖衣层→隔离层→粉衣层→有色糖衣层→打光"], "ans": 0, "hint": "隔→粉→糖→有色糖→打光。", "exp": "糖包衣生产工艺依次为包隔离层、包粉衣层、包糖衣层、包有色糖衣层、打光。", "sec": "五、片剂包衣"}, {"q": "普通片剂的崩解时限是？", "opts": ["15 分钟", "30 分钟", "1 小时", "5 分钟"], "ans": 0, "hint": "普通片 15 分钟；中药全粉片 30 分钟；浸膏片、糖衣片 1 小时。", "exp": "崩解时限：普通片 15 分钟；中药全粉片 30 分钟；浸膏（半浸膏）片 1 小时；糖衣片 1 小时。", "sec": "六、片剂的质量控制"}, {"q": "判断：舌下片应在 5 分钟内全部崩解或溶化。", "opts": ["正确", "错误"], "ans": 0, "hint": "舌下片 5 分钟；含片 10 分钟内不得全崩；可溶片 3 分钟。", "exp": "正确。舌下片应在 5 分钟内全部崩解或溶化。", "sec": "六、片剂的质量控制"}], "boss": [{"q": "片重差异检查中，超出重量差异限度的不得多于几片，且不得有 1 片超出限度 1 倍？", "opts": ["2 片", "1 片", "3 片", "5 片"], "ans": 0, "hint": "超标不得多于 2 片，且不得有 1 片超限度 1 倍。", "exp": "片重差异：超出重量差异限度的不得多于 2 片，并不得有 1 片超出限度 1 倍。", "sec": "六、片剂的质量控制"}, {"q": "薄膜衣片应在盐酸溶液（9→1000）中检查，崩解时限为？", "opts": ["30 分钟内全部崩解", "15 分钟内全部崩解", "1 小时内全部崩解", "2 小时内全部崩解"], "ans": 0, "hint": "薄膜衣片 30 分钟；糖衣片 1 小时。", "exp": "薄膜衣片在盐酸溶液（9→1000）中进行检查，应在 30 分钟内全部崩解。", "sec": "六、片剂的质量控制"}, {"q": "黏冲的主要原因是？", "opts": ["颗粒含水量过多、润滑剂使用不当、冲头表面粗糙、工作场所湿度太高", "崩解剂用量不足、压力过大", "药物弹性回复大、可压性差", "细粉过多、压力过大"], "ans": 0, "hint": "黏冲＝粘冲头：水多、湿度大、润滑剂不对、冲头粗糙。", "exp": "黏冲主要原因是颗粒含水量过多、润滑剂使用不当、冲头表面粗糙和工作场所湿度太高等。", "sec": "四、片剂的制备"}, {"q": "含量均匀度检查：片剂每一个单剂标示量小于多少，或主药含量小于每一个单剂重量 25% 者，均应检查？", "opts": ["25mg", "10mg", "50mg", "100mg"], "ans": 0, "hint": "含量均匀度：单剂标示量＜25mg 或主药含量＜单剂重量 25%。", "exp": "含量均匀度：片剂每一个单剂标示量小于 25mg 或主药含量小于每一个单剂重量 25% 者，均应检查含量均匀度。", "sec": "六、片剂的质量控制"}, {"q": "片剂的制备方法中，应用最广泛的是？", "opts": ["湿法制粒压片法", "干法制粒压片法", "直接粉末压片法", "半干式颗粒压片法"], "ans": 0, "hint": "对湿、热稳定、又不能直接压片的药物——湿法制粒压片，应用最广。", "exp": "湿法制粒压片法适用于药物不能直接压片、对湿和热稳定的药物，是应用最广泛的方法。", "sec": "四、片剂的制备"}, {"q": "判断：凡检查溶出度、释放度的片剂，一般不再进行崩解时限检查。", "opts": ["正确", "错误"], "ans": 0, "hint": "查了溶出度/释放度，就不再查崩解时限。", "exp": "正确。凡规定溶出度、释放度或融变时限的制剂，不再进行崩解时限检查。", "sec": "六、片剂的质量控制"}], "full": [{"q": "下列片剂中，可以避免肝脏首过效应的是？", "opts": ["舌下片", "普通口服片", "肠溶片", "缓释片"], "ans": 0, "hint": "舌下片经口腔黏膜吸收，直接入血，避开首过效应。", "exp": "片剂分类：口服片（普通片、包衣片、泡腾片、咀嚼片、分散片、缓释片、控释片、多层片、肠溶片）；口腔用片（口含片、舌下片、口腔崩解片、口腔黏附片）；外用片（溶液片、阴道片、注射用片、植入片）。舌下片可避免首过效应。", "sec": "一、概念与分类"}, {"q": "溶液片、阴道片、植入片按给药途径属于？", "opts": ["外用片（其他给药途径片剂）", "口服片剂", "口腔用片", "包衣片"], "ans": 0, "hint": "溶液片、阴道片、注射用片、植入片 → 外用片。", "exp": "片剂分类：口服片、口腔用片（口含片、舌下片、口腔崩解片、口腔黏附片）、其他给药途径片剂（外用片：溶液片、阴道片与阴道泡腾片、注射用片、植入片）。", "sec": "一、概念与分类"}, {"q": "下列属于片剂黏合剂的是？", "opts": ["淀粉浆", "干淀粉", "微粉硅胶", "滑石粉"], "ans": 0, "hint": "黏合剂：淀粉浆、糖浆、胶浆、CMC-Na、HPMC、PVP；干淀粉是崩解剂。", "exp": "黏合剂常用淀粉浆、糖浆、胶浆、CMC-Na、HPMC、PVP；干淀粉为崩解剂；微粉硅胶为助流剂；滑石粉为抗黏剂。", "sec": "二、片剂的辅料"}, {"q": "崩解剂采用内外加入法时，外加部分一般占崩解剂总量的？", "opts": ["25%~50%", "50%~75%", "10%~20%", "80%~90%"], "ans": 0, "hint": "外加 25%~50%，内加 50%~75%。", "exp": "崩解剂加入方法：内加法（崩解发生在颗粒内部）；外加法（颗粒之间，崩解迅速）；内外加法：内加 50%~75%，外加 25%~50%。", "sec": "二、片剂的辅料"}, {"q": "片剂辅料中，常作助流剂、改善粉体流动性的是？", "opts": ["微粉硅胶", "硬脂酸镁", "滑石粉", "干淀粉"], "ans": 0, "hint": "助流：微粉硅胶；抗黏：滑石粉；润滑：硬脂酸镁。", "exp": "润滑剂是助流剂、抗黏剂和狭义润滑剂的总称：助流剂如微粉硅胶（改善粉体流动性，常用于粉末直接压片）；抗黏剂如滑石粉；狭义润滑剂如硬脂酸镁（疏水性，用量过大影响崩解与溶出）。", "sec": "二、片剂的辅料"}, {"q": "下列属于片剂直接压片法的是？", "opts": ["粉末直接压片法、空白颗粒压片法", "湿法制粒压片法", "干法制粒压片法", "制粒压片法"], "ans": 0, "hint": "直接压片：粉末直接压片、空白颗粒压片（半干式颗粒压片）。", "exp": "片剂制备方法：制粒压片法（湿法制粒压片、干法制粒压片）；直接压片法（粉末直接压片、空白颗粒压片）。", "sec": "三、制备"}, {"q": "片剂压片时出现“松片”，主要原因是？", "opts": ["药物弹性回复大、可压性差", "颗粒含水量过多", "崩解剂用量不足", "细粉过多、压力过大"], "ans": 0, "hint": "松片＝压不实：弹性回复大、可压性差。", "exp": "松片主要原因是药物弹性回复大、可压性差；解决措施是选用黏性强的黏合剂、增大压片机压力等。", "sec": "四、压片问题"}, {"q": "下列不属于“崩解迟缓”原因的是？", "opts": ["崩解剂用量不足", "黏合剂黏性过强", "压片时压力过大", "颗粒含水量过多"], "ans": 3, "hint": "颗粒含水量过多是黏冲的原因。", "exp": "崩解迟缓原因：崩解剂用量不足、黏合剂黏性太强或用量过多、压片压力过大、疏水润滑剂用量过多等。颗粒含水量过多是黏冲的主要原因。", "sec": "四、压片问题"}, {"q": "下列不属于片剂包衣目的的是？", "opts": ["提高美观度、便于识别", "避光防潮，提高稳定性", "掩盖药物不良臭味", "加快药物溶出速度"], "ans": 3, "hint": "易考：包衣不能“加快溶出”。", "exp": "包衣目的：美观、避光防潮提高稳定性、掩盖不良臭味、控制药物释放部位、控制释放速度、避免配伍变化、便于识别；不能“加快溶出”。", "sec": "五、包衣"}, {"q": "下列属于肠溶型薄膜包衣材料的是？", "opts": ["邻苯二甲酸醋酸纤维素（CAP）", "羟丙甲纤维素（HPMC）", "聚乙二醇", "聚维酮"], "ans": 0, "hint": "肠溶：虫胶、CAP、丙烯酸树脂、HPMCP；HPMC/聚乙二醇/聚维酮为胃溶型。", "exp": "薄膜衣材料：胃溶型（HPMC、HPC、聚乙二醇、聚维酮、聚丙烯酸树脂）；肠溶型（虫胶、CAP、丙烯酸树脂、HPMCP）；缓释型（甲基丙烯酸酯共聚物、乙基纤维素）。", "sec": "五、包衣"}, {"q": "包糖衣的五道工序中，粉衣层的主要作用是？", "opts": ["消除片剂的棱角", "防止水分进入片芯", "增加光泽", "控制药物释放"], "ans": 0, "hint": "隔离层防水分、粉衣层消棱角、打光增光泽。", "exp": "包糖衣五道工序：隔离层→粉衣层→糖衣层→有色糖衣层→打光；隔离层防止水分进入片芯，粉衣层消除棱角，打光增加光泽。", "sec": "五、包衣"}, {"q": "浸膏（半浸膏）片、糖衣片的崩解时限是？", "opts": ["1 小时", "30 分钟", "15 分钟", "2 小时"], "ans": 0, "hint": "普通片 15min；中药全粉片 30min；浸膏片、糖衣片 1h。", "exp": "崩解时限：普通片 15 分钟；中药全粉片 30 分钟；浸膏（半浸膏）片、糖衣片 1 小时；薄膜衣片 30 分钟。", "sec": "六、质量检查"}, {"q": "肠溶衣片在盐酸中检查 2 小时不得有裂缝、崩解或软化后，再在 pH 6.8 的磷酸盐缓冲液中应于多长时间内全部崩解？", "opts": ["1 小时", "30 分钟", "2 小时", "15 分钟"], "ans": 0, "hint": "肠溶片：盐酸 2 小时过关 → pH6.8 缓冲液 1 小时全崩。", "exp": "肠溶衣片先在盐酸溶液（9→1000）中检查 2 小时不得有裂缝、崩解或软化，再于 pH 6.8 的磷酸盐缓冲液中 1 小时内全部崩解。", "sec": "六、质量检查"}, {"q": "片剂质量检查中，包衣片中畸形片不得超过的比例是？", "opts": ["0.3%", "1%", "3%", "5%"], "ans": 0, "hint": "畸形片不得超过 0.3%。", "exp": "片剂外观要求表面完整光洁、色泽均匀、字迹清晰、无杂色斑点和异物，包衣片中畸形片不得超过 0.3%。", "sec": "六、质量检查"}, {"q": "下列属于片剂缺点的是？", "opts": ["幼儿及昏迷患者不易吞服", "剂量准确", "质量稳定", "便于识别、成本低廉"], "ans": 0, "hint": "片剂优点 6 条；幼儿、昏迷患者不易吞服是缺点。", "exp": "片剂优点：剂量准确、质量稳定、使用方便（体积小、携带运输服用方便）、便于识别、成本低廉、类型多样。缺点：幼儿及昏迷患者不易吞服；辅料有时影响溶出和生物利用度；制备难度较大；含挥发性成分不宜长期保存。", "sec": "七、片剂特点"}, {"q": "含片在崩解时限检查中的要求是？", "opts": ["10 分钟内不应全部崩解或溶化", "5 分钟内全部崩解", "30 分钟内全部崩解", "3 分钟内全部溶化"], "ans": 0, "hint": "含片是慢慢含的：10 分钟内不应全崩解。", "exp": "崩解时限：含片不应在 10 分钟内全部崩解或溶化；舌下片 5 分钟；可溶片 3 分钟；泡腾片 5 分钟。", "sec": "六、质量检查"}]}, {"id": 10, "title": "其他剂型", "short": "其他剂型", "workshop": "特型车间", "product": "栓剂·滴丸·膜剂·气雾剂", "icon": "suppository", "quote": "栓、丸、膜、雾，各有各的门道，别张冠李戴。", "notes": [["栓剂", "药物与适宜基质制成的供腔道给药的固体制剂。按施用腔道分直肠栓、阴道栓、尿道栓；按释药特性分普通栓、缓释栓。特点：局部作用；全身作用（直肠用药可避免肝脏首过效应，塞入肛门浅部约 2cm 处）。"], ["栓剂基质与制备", "油脂性基质：可可豆脂（β 型稳定）、香果脂、半合成脂肪酸甘油酯、全合成脂肪酸甘油酯；水溶性基质：聚乙二醇类、甘油明胶、泊洛沙姆。凡士林不能用作栓剂基质。润滑剂：油脂性基质用软皂、甘油各 1 份与 95% 乙醇 5 份混合的肥皂乙醇溶液；水溶性基质用液状石蜡或植物油。制备：热熔法、冷压法。融变时限：油脂性基质 30 分钟，水溶性基质 60 分钟。"], ["中药丸剂分类", "按辅料分类：水丸（以水或黄酒、醋、稀药汁、糖液等为润湿剂）；蜜丸（蜂蜜为黏合剂）；水蜜丸（蜂蜜和水）；浓缩丸；糊丸（米粉、米糊或面糊）；蜡丸（蜂蜡）。按制法分泛制丸、塑制丸。蜂蜜炼制：嫩蜜用于黏性较强的药物，中蜜用于黏性适中，老蜜用于黏性较差的药物。"], ["中药丸剂制备与质量", "塑制法又称搓丸法，关键步骤是制丸块；泛制法又称泛丸法，关键步骤是起模。水分：蜜丸和浓缩蜜丸不得过 15.0%，水蜜丸与浓缩水蜜丸不得过 12.0%，水丸、糊丸、浓缩水丸不得过 9.0%，蜡丸不检查水分。溶散时限：小蜜丸、水蜜丸和水丸 1 小时；浓缩水丸、浓缩蜜丸、浓缩水蜜丸和糊丸 2 小时；滴丸 30 分钟，包衣滴丸 1 小时。"], ["滴丸剂", "原料药物与适宜基质加热熔融混匀，滴入不相混溶、互不作用的冷凝介质中制成的球形或类球形制剂。水溶性基质制成速效、高效滴丸，非水溶性或肠溶性基质制成缓控释滴丸；速效救心丸是水溶性基质速效、高效滴丸的代表品种。水溶性基质选非水溶性冷凝液（液状石蜡、煤油、植物油、二甲基硅油等）；非水溶性基质选水溶性冷凝液。药液 80~90℃ 保温，滴管口与冷凝液面距离宜 5cm 以下。溶散时限：滴丸 30 分钟，包衣滴丸 1 小时。"], ["膜剂", "药物与适宜成膜材料经加工制成的膜状制剂；一般厚度 0.1~0.2mm，面积 1cm² 的可供口服或黏膜用，0.5cm² 的供眼用。最常用成膜材料是聚乙烯醇（PVA）；天然高分子成膜性较差，合成高分子成膜性好。制备：匀浆制膜法（涂膜法，常用于 PVA 膜材）、热塑制膜法、复合制膜法（一般用于缓释膜剂）。缺点：载药量小。"], ["气雾剂", "原料药物或与附加剂与适宜抛射剂共同装封于具有特制阀门系统的耐压容器中，使用时借抛射剂压力将内容物呈雾状物喷至腔道黏膜或皮肤的制剂。组成：抛射剂（喷射动力来源，可兼作溶剂或稀释剂）、药物与附加剂、耐压容器、阀门系统。分类：按处方组成分二相气雾剂（溶液型）、三相气雾剂（混悬型、乳剂型）。"], ["气雾剂特点与要求", "特点：分布均匀、起效快，避免胃肠道破坏和肝脏首过效应；可直接用于腔道黏膜或皮肤；制造成本较高；抛射剂有制冷效应，多次使用于受伤皮肤可引起不适与刺激。吸入气雾剂雾滴（粒）大小通常控制在 10μm 以下，其中大多数应在 5μm 以下。"], ["喷雾剂与粉雾剂", "喷雾剂：借助手动泵压力、高压气体、超声振动等将内容物呈雾状释出；气雾剂含抛射剂，喷雾剂不含抛射剂；喷雾剂动力来源为手动泵或压缩气体。吸入粉雾剂：固体微粉化药物以胶囊、泡囊或多剂量贮库形式，采用干粉吸入装置，由患者吸入至肺部；给药动力为患者吸气时产生的气流。"]], "games": [{"type": "classify", "title": "栓剂基质投放", "desc": "把辅料投进“油脂性基质”“水溶性基质”或“不能用作栓剂基质”。", "bins": ["油脂性基质", "水溶性基质", "不能用作栓剂基质"], "items": [{"text": "可可豆脂", "bin": 0, "why": "可可豆脂属油脂性基质，β 型稳定。"}, {"text": "半合成脂肪酸甘油酯", "bin": 0, "why": "半合成脂肪酸甘油酯属油脂性基质。"}, {"text": "聚乙二醇类", "bin": 1, "why": "聚乙二醇类属水溶性基质。"}, {"text": "甘油明胶", "bin": 1, "why": "甘油明胶属水溶性基质。"}, {"text": "泊洛沙姆", "bin": 1, "why": "泊洛沙姆属水溶性基质。"}, {"text": "凡士林", "bin": 2, "why": "原文特别提示：凡士林不能用作栓剂基质。"}]}, {"type": "match", "title": "其他剂型关键词配对", "desc": "把剂型和它最关键的考点配成对。", "pairs": [{"l": "栓剂", "r": "直肠给药可避免肝脏首过效应"}, {"l": "滴丸剂", "r": "速效救心丸是其代表品种"}, {"l": "膜剂", "r": "最常用成膜材料是聚乙烯醇（PVA）"}, {"l": "气雾剂", "r": "含抛射剂，借其压力喷出"}, {"l": "喷雾剂", "r": "不含抛射剂，靠手动泵或压缩气体"}], "exp": "栓剂（直肠给药避免首过效应）；滴丸（速效救心丸，水溶性基质速效高效滴丸）；膜剂（PVA 最常用成膜材料）；气雾剂含抛射剂；喷雾剂不含抛射剂。"}], "quiz": [{"q": "按施用腔道的不同，栓剂可分为？", "opts": ["直肠栓、阴道栓、尿道栓", "普通栓、缓释栓", "硬栓、软栓", "水溶性栓、油脂性栓"], "ans": 0, "hint": "按腔道：直肠、阴道、尿道；按释药：普通、缓释。", "exp": "按施用腔道的不同，栓剂分为直肠栓、阴道栓、尿道栓；按释药特性分为普通栓、缓释栓。", "sec": "一、栓剂"}, {"q": "用于全身作用的栓剂主要是？", "opts": ["直肠栓", "阴道栓", "尿道栓", "鼻腔栓"], "ans": 0, "hint": "直肠用药也能起全身作用，且可避免肝脏首过效应。", "exp": "用于全身作用的栓剂主要是直肠栓；直肠用药可起到全身作用，并避免肝脏的首过效应。", "sec": "一、栓剂"}, {"q": "栓剂塞入肛门浅部（约 2cm 处）的意义是？", "opts": ["可避免肝脏的首过效应", "增加局部刺激性", "便于融化", "减少药物吸收"], "ans": 0, "hint": "浅部约 2cm 处，避开直肠上静脉，避免首过效应。", "exp": "插入深度与首过效应的关系：塞入肛门浅部（约 2cm 处）时，可避免肝脏首过效应。", "sec": "一、栓剂"}, {"q": "下列辅料中，不能用作栓剂基质的是？", "opts": ["凡士林", "可可豆脂", "甘油明胶", "聚乙二醇类"], "ans": 0, "hint": "原文特别点出：凡士林不能用作栓剂基质。", "exp": "凡士林不能用作栓剂基质；可可豆脂属油脂性基质，甘油明胶、聚乙二醇类属水溶性基质。", "sec": "一、栓剂"}, {"q": "以可可豆脂为基质的栓剂，其融变时限是？", "opts": ["30 分钟", "60 分钟", "15 分钟", "1 小时以上"], "ans": 0, "hint": "油脂性基质 30 分钟，水溶性基质 60 分钟。", "exp": "栓剂融变时限：油脂性基质 30 分钟（如可可豆脂）；水溶性基质 60 分钟。", "sec": "一、栓剂"}, {"q": "中药丸剂中，以米粉、米糊或面糊为黏合剂的是？", "opts": ["糊丸", "水丸", "蜜丸", "蜡丸"], "ans": 0, "hint": "糊丸＝米糊/面糊；蜡丸＝蜂蜡；蜜丸＝蜂蜜。", "exp": "糊丸以米粉、米糊或面糊等为黏合剂；蜡丸以蜂蜡为黏合剂；蜜丸以蜂蜜为黏合剂。", "sec": "二、中药丸剂"}, {"q": "蜜丸和浓缩蜜丸的水分要求是？", "opts": ["不得过 15.0%", "不得过 12.0%", "不得过 9.0%", "不检查水分"], "ans": 0, "hint": "蜜丸 15%，水蜜丸 12%，水丸/糊丸 9%，蜡丸不查。", "exp": "中药丸剂水分：蜜丸和浓缩蜜丸不得过 15.0%，水蜜丸与浓缩水蜜丸不得过 12.0%，水丸、糊丸、浓缩水丸不得过 9.0%，蜡丸不检查水分。", "sec": "二、中药丸剂"}, {"q": "速效救心丸是选用什么基质制成的速效、高效滴丸？", "opts": ["水溶性基质", "非水溶性基质", "肠溶性基质", "混合基质"], "ans": 0, "hint": "水溶性基质→速效高效；非水溶性/肠溶性→缓控释。", "exp": "速效救心丸是选用水溶性基质制成的速效、高效滴丸的代表品种；水溶性基质制成速效、高效滴丸，非水溶性或肠溶性基质制成缓控释滴丸。", "sec": "三、滴丸剂"}, {"q": "膜剂最常用的成膜材料是？", "opts": ["聚乙烯醇（PVA）", "明胶", "淀粉", "阿拉伯胶"], "ans": 0, "hint": "合成高分子成膜性好，PVA 最常用。", "exp": "聚乙烯醇（PVA）是最常用的成膜材料；天然高分子（明胶、淀粉、阿拉伯胶等）成膜性较差，常需与其他成膜材料合用。", "sec": "四、膜剂"}, {"q": "判断：吸入气雾剂的雾滴（粒）大小通常应控制在 10μm 以下，其中大多数应在 5μm 以下。", "opts": ["正确", "错误"], "ans": 0, "hint": "吸入气雾剂：一般 10μm 以下，大多数 5μm 以下。", "exp": "正确。吸入气雾剂的雾滴（粒）大小通常应控制在 10μm 以下，其中大多数应在 5μm 以下。", "sec": "五、气雾剂"}], "boss": [{"q": "气雾剂与喷雾剂的主要区别是？", "opts": ["气雾剂含抛射剂，喷雾剂不含抛射剂", "气雾剂不含抛射剂，喷雾剂含抛射剂", "气雾剂靠手动泵，喷雾剂靠抛射剂", "两者没有区别"], "ans": 0, "hint": "带“抛射剂”的是气雾剂；喷雾剂靠手动泵或压缩气体。", "exp": "气雾剂含抛射剂，喷雾剂不含抛射剂；喷雾剂动力来源依靠手动泵或压缩气体。", "sec": "六、喷雾剂与粉雾剂"}, {"q": "滴丸剂制备时，若用水溶性基质，应选用的冷凝液是？", "opts": ["非水溶性冷凝液（液状石蜡、煤油、植物油、二甲基硅油等）", "水", "不同浓度的乙醇", "稀酸溶液"], "ans": 0, "hint": "水溶性基质配非水溶性冷凝液；非水溶性基质配水溶性冷凝液。", "exp": "冷凝液的选择：水溶性基质应选用非水溶性冷凝液，如液状石蜡、煤油、植物油、二甲基硅油等；非水溶性基质应选用水溶性冷凝液。", "sec": "三、滴丸剂"}, {"q": "滴丸的溶散时限一般是？", "opts": ["30 分钟", "1 小时", "15 分钟", "2 小时"], "ans": 0, "hint": "滴丸 30 分钟，包衣滴丸 1 小时。", "exp": "滴丸剂质量要求：滴丸应在 30 分钟内全部溶散，包衣滴丸应在 1 小时内全部溶散。", "sec": "三、滴丸剂"}, {"q": "膜剂的厚度一般为？", "opts": ["0.1~0.2mm", "0.5~1mm", "1~2mm", "0.01~0.02mm"], "ans": 0, "hint": "膜剂厚度 0.1~0.2mm。", "exp": "膜剂一般厚度为 0.1~0.2mm，面积 1cm² 的可供口服或黏膜用，0.5cm² 的供眼用。", "sec": "四、膜剂"}, {"q": "中药丸剂塑制法和泛制法的关键步骤分别是？", "opts": ["制丸块、起模", "起模、制丸块", "包衣、干燥", "炼蜜、制软材"], "ans": 0, "hint": "塑制法（搓丸法）关键制丸块；泛制法（泛丸法）关键起模。", "exp": "塑制法又称搓丸法，关键步骤是制丸块；泛制法又称泛丸法，关键步骤是起模。", "sec": "二、中药丸剂"}, {"q": "判断：按处方组成，二相气雾剂为溶液型气雾剂，三相气雾剂为混悬型、乳剂型气雾剂。", "opts": ["正确", "错误"], "ans": 0, "hint": "二相＝溶液型；三相＝混悬型、乳剂型。", "exp": "正确。按处方组成分为二相气雾剂（溶液型气雾剂）、三相气雾剂（混悬型、乳剂型气雾剂）。", "sec": "五、气雾剂"}], "full": [{"q": "可可豆脂作为栓剂基质，其稳定晶型是？", "opts": ["β 型", "α 型", "γ 型", "δ 型"], "ans": 0, "hint": "可可豆脂 β 型稳定。", "exp": "栓剂油脂性基质：可可豆脂（β 型稳定）、香果脂、半合成脂肪酸甘油酯、全合成脂肪酸甘油酯；水溶性基质：PEG 类、甘油明胶、泊洛沙姆。", "sec": "一、栓剂"}, {"q": "栓剂的质量检查中，检查的项目是？", "opts": ["融变时限", "崩解时限", "溶化性", "含量均匀度与溶出度"], "ans": 0, "hint": "易考：栓剂查“融变时限”，不查“崩解时限”。", "exp": "栓剂质量检查：融变时限（油脂性基质 30 分钟、水溶性基质 60 分钟）、重量差异、微生物限度与含量等；栓剂查融变时限，不查崩解时限。", "sec": "一、栓剂"}, {"q": "水丸常用的润湿剂/黏合剂是？", "opts": ["水、黄酒、醋、稀药汁、糖液", "蜂蜜", "蜂蜡", "米粉、米糊或面糊"], "ans": 0, "hint": "水丸用水/酒/醋/药汁/糖液；蜜丸用蜂蜜；糊丸用米糊；蜡丸用蜂蜡。", "exp": "中药丸剂按辅料分：水丸（水、黄酒、醋、稀药汁、糖液）、蜜丸（蜂蜜）、水蜜丸（蜂蜜和水）、浓缩丸、糊丸（米粉、米糊或面糊）、蜡丸（蜂蜡）。", "sec": "二、丸剂"}, {"q": "水蜜丸的水分限度是？", "opts": ["不得过 12.0%", "不得过 9.0%", "不得过 15.0%", "不检查水分"], "ans": 0, "hint": "蜜丸 15%、水蜜丸 12%、水丸/糊丸 9%、蜡丸不查。", "exp": "中药丸剂水分：蜜丸和浓缩蜜丸≤15.0%；水蜜丸与浓缩水蜜丸≤12.0%；水丸、糊丸、浓缩水丸≤9.0%；蜡丸不检查水分。", "sec": "二、丸剂"}, {"q": "水丸、糊丸的水分限度是？", "opts": ["不得过 9.0%", "不得过 12.0%", "不得过 15.0%", "不得过 6.0%"], "ans": 0, "hint": "水丸、糊丸、浓缩水丸 ≤9.0%。", "exp": "中药丸剂水分：水丸、糊丸、浓缩水丸不得过 9.0%；水蜜丸、浓缩水蜜丸不得过 12.0%；蜜丸、浓缩蜜丸不得过 15.0%。", "sec": "二、丸剂"}, {"q": "浓缩丸、糊丸的溶散时限是？", "opts": ["2 小时", "1 小时", "30 分钟", "3 小时"], "ans": 0, "hint": "小蜜丸/水蜜丸/水丸 1h；浓缩丸/糊丸 2h。", "exp": "中药丸剂溶散时限：小蜜丸、水蜜丸、水丸 1 小时；浓缩丸、糊丸 2 小时；滴丸 30 分钟，包衣滴丸 1 小时。", "sec": "二、丸剂"}, {"q": "蜡丸使用的黏合剂是？", "opts": ["蜂蜡", "蜂蜜", "米糊", "糖浆"], "ans": 0, "hint": "蜡丸＝蜂蜡。", "exp": "蜡丸以蜂蜡为黏合剂；蜜丸以蜂蜜为黏合剂；糊丸以米粉、米糊或面糊为黏合剂。", "sec": "二、丸剂"}, {"q": "滴丸滴制时，药液在加料漏斗中的保温温度及滴管口距冷凝液面的距离要求是？", "opts": ["80~90℃ 保温，距离 5cm 以下", "40~50℃ 保温，距离 10cm 以下", "100℃ 以上保温，距离越远越好", "室温，距离不限"], "ans": 0, "hint": "药液 80~90℃ 保温，滴管口距液面 5cm 以下。", "exp": "滴丸剂制备：药液在加料漏斗中于 80~90℃ 保温；滴管口与冷凝液面的距离宜控制在 5cm 以下；水溶性基质选非水溶性冷凝液，非水溶性基质选水溶性冷凝液。", "sec": "三、滴丸剂"}, {"q": "膜剂中甘油、丙二醇、山梨醇的主要作用是？", "opts": ["增塑剂", "遮光剂", "成膜材料", "填充剂"], "ans": 0, "hint": "甘油=增塑剂；二氧化钛=遮光剂；PVA=成膜材料。", "exp": "膜剂辅料：成膜材料（最常用聚乙烯醇 PVA，还有 EVA、HPMC、CMC-Na、PVP 等）；增塑剂（甘油、丙二醇、山梨醇）；遮光剂（二氧化钛）；矫味剂（蔗糖）等。", "sec": "四、膜剂"}, {"q": "气雾剂中，控制药物喷射剂量的部件是？", "opts": ["阀门系统", "抛射剂", "耐压容器", "药物与附加剂"], "ans": 0, "hint": "阀门系统控制喷射剂量；抛射剂是动力。", "exp": "气雾剂组成：抛射剂（喷射动力来源，可兼作溶剂或稀释剂）、药物与附加剂、耐压容器、阀门系统（控制药物喷射的剂量）。", "sec": "五、气雾剂、喷雾剂与粉雾剂"}, {"q": "吸入粉雾剂的给药动力是？", "opts": ["患者吸气时产生的气流", "抛射剂", "手动泵或压缩气体", "超声振动"], "ans": 0, "hint": "粉雾剂靠患者自己吸；喷雾剂靠手动泵；气雾剂靠抛射剂。", "exp": "粉雾剂给药动力为患者吸气时产生的气流；喷雾剂依靠手动泵、高压气体、超声振动等；气雾剂靠抛射剂压力。", "sec": "五、气雾剂、喷雾剂与粉雾剂"}, {"q": "下列不属于喷雾剂动力来源的是？", "opts": ["抛射剂", "手动泵", "压缩气体", "超声振动"], "ans": 0, "hint": "带抛射剂的是气雾剂；喷雾剂不含抛射剂。", "exp": "喷雾剂系指原料药物或与适宜辅料填充于特制装置中，使用时借助手动泵压力、高压气体、超声振动或其他方法将内容物呈雾状释出；气雾剂含抛射剂，喷雾剂不含抛射剂。", "sec": "五、气雾剂、喷雾剂与粉雾剂"}]}], "qa": [{"no": 1, "ch": 1, "mod": "剂型总论", "q": "剂型按形态分类可分为哪四种类型。", "a": "气体剂型、液体剂型、半固体剂型、固体剂型。", "hint": "4 个，按物态从“气”一路排到“固”。", "tip": "4 种，按物态由虚到实：气 → 液 → 半固 → 固。", "points": [{"label": "", "items": ["气体剂型", "液体剂型", "半固体剂型", "固体剂型"]}]}, {"no": 2, "ch": 1, "mod": "剂型总论", "q": "剂型按给药途径分类可分为哪两大类和哪六小类。", "a": "经胃肠道给药剂型（口服给药剂型）；非经胃肠道给药剂型（注射给药剂型、呼吸道给药剂型、皮肤给药剂型、黏膜给药剂型、腔道给药剂型）。", "hint": "两大类、六小类：先分“经不经胃肠”；非经胃肠那 5 个小类按给药部位，从注射开始数。", "tip": "2 大类 6 小类：经胃肠只 1 个（口服）；非经胃肠 5 个：注、呼、皮、黏、腔。", "points": [{"label": "", "items": ["经胃肠道给药剂型（口服给药剂型）", "非经胃肠道给药剂型（注射给药剂型、呼吸道给药剂型、皮肤给药剂型、黏膜给药剂型、腔道给药剂型）"]}]}, {"no": 3, "ch": 1, "mod": "剂型总论", "q": "剂型按分散系统分类可分为哪六种类型。", "a": "溶液型、胶体溶液型、乳剂型、混悬型、气体分散型、固体分散型。", "hint": "6 种，名字都以“型”结尾，按溶液→胶体溶液→乳剂→混悬→气体分散→固体分散的顺序想。", "tip": "6 种，按原文顺序串：溶液 → 胶体溶液 → 乳剂 → 混悬 → 气体分散 → 固体分散。", "points": [{"label": "", "items": ["溶液型", "胶体溶液型", "乳剂型", "混悬型", "气体分散型", "固体分散型"]}]}, {"no": 4, "ch": 1, "mod": "剂型总论", "q": "简述药物剂型的重要性。", "a": "可改变药物作用性质；可改变药物作用速度；可降低药物毒副作用；可具靶向作用；可影响药效的发挥。", "hint": "5 点，句式都是“可……”，围绕剂型能改变或影响什么来想。", "tip": "5 点提字：性、速、毒、靶、效（性质、速度、毒副作用、靶向、药效发挥）。", "points": [{"label": "", "items": ["可改变药物作用性质", "可改变药物作用速度", "可降低药物毒副作用", "可具靶向作用", "可影响药效的发挥"]}]}, {"no": 5, "ch": 1, "mod": "中国药典", "q": "《中国药典》分为几部，分别收载什么内容？", "a": "分为一部、二部、三部、四部，一部收载中药材及饮片、植物油脂和提取物、成方制剂和单味制剂；二部收载化学药品、抗生素、生化药品、放射性药品；三部收载生物制品；四部收载通则，包括检验方法、制剂通则、药用辅料、试剂试药配制。", "hint": "4 部：一部中药、二部化学药、三部生物制品、四部通则（带辅料、试药）。", "tip": "记“一中二化三生四通则”：一部中药（3 项）、二部化学药（4 类）、三部生物制品、四部通则（4 项）。", "points": [{"label": "", "items": ["分为一部、二部、三部、四部，一部收载中药材及饮片、植物油脂和提取物、成方制剂和单味制剂", "二部收载化学药品、抗生素、生化药品、放射性药品", "三部收载生物制品", "四部收载通则，包括检验方法、制剂通则、药用辅料、试剂试药配制"]}]}, {"no": 6, "ch": 1, "mod": "中国药典", "q": "《中国药典》2025年版各部的共同组成是：", "a": "凡例、正文、索引。", "hint": "3 部分：翻开药典先看什么、再看什么、最后靠什么查。", "tip": "3 部分：凡例 → 正文 → 索引。", "points": [{"label": "", "items": ["凡例", "正文", "索引"]}]}, {"no": 7, "ch": 2, "mod": "粉碎与混合", "q": "简述粉碎的意义。", "a": "增加药物的表面积，促进药物的溶解与吸收；有利于进一步制备各种剂型；便于混合均匀和服用；加速药材中有效成分的浸出；利于中药材的干燥和贮存。", "hint": "5 点：从“表面积变大”起头，往下推——溶吸、制型、混匀服用、浸出、干燥贮存。", "tip": "5 点提字：溶吸、制剂、混服、浸出、干贮（增大表面积→溶解吸收；利于制备剂型；便于混匀服用；加速浸出；利于干燥贮存）。", "points": [{"label": "", "items": ["增加药物的表面积，促进药物的溶解与吸收", "有利于进一步制备各种剂型", "便于混合均匀和服用", "加速药材中有效成分的浸出", "利于中药材的干燥和贮存"]}]}, {"no": 8, "ch": 2, "mod": "粉碎与混合", "q": "简述粉碎的方法。", "a": "干法粉碎【单独粉碎和混合粉碎分为一般混合粉碎和特殊粉碎（串料、串油、蒸罐）】；和湿法粉碎；低温粉碎；超微粉碎；流能粉碎。", "hint": "5 类；干法里头还分单独/混合，混合再分一般/特殊（串料、串油、蒸罐）。", "tip": "5 类：干、湿、低温、超微、流能；干法下分单独/混合，混合再分一般/特殊（串料、串油、蒸罐）。", "points": [{"label": "", "items": ["干法粉碎【单独粉碎和混合粉碎分为一般混合粉碎和特殊粉碎（串料、串油、蒸罐）】", "湿法粉碎", "低温粉碎", "超微粉碎", "流能粉碎"]}]}, {"no": 9, "ch": 2, "mod": "粉碎与混合", "q": "简述常用的混合方法。", "a": "搅拌混合、混合筒混合（V型、槽型、双锥、三维混合）、过筛混合和研磨混合", "hint": "4 法，都是动作：搅、筒、筛、研；混合筒的 4 种形状别漏。", "tip": "4 法：搅、筒、筛、研；混合筒 4 型：V 型、槽型、双锥、三维。", "points": [{"label": "", "items": ["搅拌混合", "混合筒混合（V型、槽型、双锥、三维混合）", "过筛混合", "研磨混合"]}]}, {"no": 10, "ch": 2, "mod": "制药用水与溶解度", "q": "简述制药用水的分类。", "a": "饮用水、纯化水、注射用水、灭菌注射用水。", "hint": "4 级，纯度从低到高：能喝的→纯化→注射→灭菌注射。", "tip": "4 级递进：饮用 → 纯化 → 注射 → 灭菌注射。", "points": [{"label": "", "items": ["饮用水", "纯化水", "注射用水", "灭菌注射用水"]}]}, {"no": 11, "ch": 2, "mod": "制药用水与溶解度", "q": "简述纯化水的制备方法。", "a": "蒸馏法、电渗析法、反渗透法、离子交换法。", "hint": "4 法，一个字一个：蒸、电、反、离。", "tip": "4 法：蒸、电渗析、反渗透、离子交换。", "points": [{"label": "", "items": ["蒸馏法", "电渗析法", "反渗透法", "离子交换法"]}]}, {"no": 12, "ch": 2, "mod": "制药用水与溶解度", "q": "简述增加药物溶解度的方法。", "a": "制成可溶性盐、应用混合溶剂、加入助溶剂、加入增溶剂、引入亲水性基团。", "hint": "5 招，首字：盐、混、助、增、亲。", "tip": "5 法：成盐、混合溶剂、助溶剂、增溶剂、亲水基团（“盐→混→助→增→亲”）。", "points": [{"label": "", "items": ["制成可溶性盐", "应用混合溶剂", "加入助溶剂", "加入增溶剂", "引入亲水性基团"]}]}, {"no": 13, "ch": 2, "mod": "灭菌法", "q": "简述物理灭菌法的分类。", "a": "湿热灭菌法、干热灭菌法、射线灭菌法、滤过除菌法。", "hint": "4 类，首字：湿、干、射、滤。", "tip": "4 法：湿热、干热、射线、滤过除菌（“湿、干、射、滤”）。", "points": [{"label": "", "items": ["湿热灭菌法", "干热灭菌法", "射线灭菌法", "滤过除菌法"]}]}, {"no": 14, "ch": 2, "mod": "灭菌法", "q": "简述湿热灭菌法的分类。", "a": "热压灭菌法、流通蒸汽灭菌法、煮沸灭菌法、低温间歇灭菌法。", "hint": "4 种，压力从高到低：热压→流通蒸汽→煮沸→低温间歇。", "tip": "4 法：热压、流通蒸汽、煮沸、低温间歇。", "points": [{"label": "", "items": ["热压灭菌法", "流通蒸汽灭菌法", "煮沸灭菌法", "低温间歇灭菌法"]}]}, {"no": 15, "ch": 3, "mod": "表面活性剂", "q": "简述表面活性剂的应用。", "a": "增溶、乳化、润湿、起泡剂和消泡剂、去污剂、消毒和杀菌。", "hint": "6 项，都是“拿来干什么”：增溶、乳化、润湿、起泡消泡、去污、消毒杀菌。", "tip": "6 项：增溶、乳化、润湿、起泡剂和消泡剂、去污剂、消毒和杀菌。", "points": [{"label": "", "items": ["增溶", "乳化", "润湿", "起泡剂和消泡剂", "去污剂", "消毒和杀菌"]}]}, {"no": 16, "ch": 3, "mod": "表面活性剂", "q": "简述表面活性剂的特性。", "a": "形成胶束、亲水亲油平衡值、Krafft点（离子型）、昙点（聚氧乙烯型）、生物学性质。", "hint": "5 项：胶束、HLB、两个“点”（一个离子型、一个聚氧乙烯型）、生物性质。", "tip": "5 项：胶束、HLB 值、Krafft 点（离子型）、昙点（聚氧乙烯型）、生物学性质；两个“点”按类型对应记。", "points": [{"label": "", "items": ["形成胶束", "亲水亲油平衡值", "Krafft点（离子型）", "昙点（聚氧乙烯型）", "生物学性质"]}]}, {"no": 17, "ch": 4, "mod": "液体制剂", "q": "低分子溶液剂可分为哪五种类型。", "a": "溶液剂、糖浆剂、醑剂、甘油剂、芳香水剂。", "hint": "5 种，首字：溶、糖、醑、甘、香水。", "tip": "5 类：溶液剂、糖浆剂、醑剂、甘油剂、芳香水剂。", "points": [{"label": "", "items": ["溶液剂", "糖浆剂", "醑剂", "甘油剂", "芳香水剂"]}]}, {"no": 18, "ch": 4, "mod": "液体制剂", "q": "高分子溶液剂的不稳定现象。", "a": "絮凝作用、盐析作用、脱水作用、凝聚作用、陈化作用。", "hint": "5 个“作用”，首字：絮、盐、脱、凝、陈。", "tip": "5 个“作用”：絮凝、盐析、脱水、凝聚、陈化。", "points": [{"label": "", "items": ["絮凝作用", "盐析作用", "脱水作用", "凝聚作用", "陈化作用"]}]}, {"no": 19, "ch": 4, "mod": "液体制剂", "q": "乳剂的制备方法：", "a": "胶溶法（干胶法、湿胶法）、新生皂法、机械法、两相交替加入法。", "hint": "4 法，首字：胶、皂、机、加；胶溶里又分干胶、湿胶。", "tip": "4 法：胶溶（干胶/湿胶）、新生皂、机械、两相交替加入。", "points": [{"label": "", "items": ["胶溶法（干胶法、湿胶法）", "新生皂法", "机械法", "两相交替加入法"]}]}, {"no": 20, "ch": 4, "mod": "液体制剂", "q": "简述液体制剂的特点。", "a": "吸收快，起效迅速；给药途径广泛；易于分取剂量；减少某些药物的刺激性。", "hint": "4 点，抓住“快、广、好分、刺激小”。", "tip": "4 点：吸收快起效迅速、给药途径广泛、易分剂量、减少某些药物刺激性。", "points": [{"label": "", "items": ["吸收快，起效迅速", "给药途径广泛", "易于分取剂量", "减少某些药物的刺激性"]}]}, {"no": 21, "ch": 4, "mod": "液体制剂", "q": "液体制剂按分散系统分类可分为哪五种类型。", "a": "均相液体制剂（低分子溶液剂和高分子溶液剂）；非均相液体制剂（溶胶剂、混悬剂、乳剂）。", "hint": "5 类：均相 2 个＋非均相 3 个，括号里别漏。", "tip": "均相 2：低分子溶液剂 + 高分子溶液剂；非均相 3：溶胶剂、混悬剂、乳剂。", "points": [{"label": "", "items": ["均相液体制剂（低分子溶液剂和高分子溶液剂）", "非均相液体制剂（溶胶剂、混悬剂、乳剂）"]}]}, {"no": 22, "ch": 4, "mod": "液体制剂", "q": "简述溶胶剂的性质。", "a": "布朗运动；丁铎尔效应；胶粒带电，电泳现象；稳定性（水化膜、电荷）。", "hint": "4 项：布朗运动、丁铎尔效应、带电+电泳、稳定性（看水化膜和电荷）。", "tip": "4 项：布朗运动、丁铎尔效应、胶粒带电+电泳、稳定性（水化膜、电荷）。", "points": [{"label": "", "items": ["布朗运动", "丁铎尔效应", "胶粒带电，电泳现象", "稳定性（水化膜、电荷）"]}]}, {"no": 23, "ch": 4, "mod": "液体制剂", "q": "简述乳剂不稳定的现象。", "a": "分层、絮凝、转相、合并与破裂、酸败。", "hint": "5 个现象，首字：分、絮、转、破、败。", "tip": "5 现象：分、絮、转、破、败（分层、絮凝、转相、合并与破裂、酸败）；与题 18 “高分子溶液剂不稳定现象”对照记。", "points": [{"label": "", "items": ["分层", "絮凝", "转相", "合并与破裂", "酸败"]}]}, {"no": 24, "ch": 5, "mod": "注射剂与热原", "q": "简述热原的性质。", "a": "耐热性、水溶性、不挥发性、滤过性、可吸附性、其他（能被强酸、强碱、强氧化剂、超声波等破坏）。", "hint": "5 个“性”＋“其他”：耐热、水溶、不挥发、滤过、可吸附。", "tip": "5 性 + 其他：耐热、水溶、不挥发、滤过、可吸附；其他＝能被强酸、强碱、强氧化剂、超声波等破坏。", "points": [{"label": "", "items": ["耐热性", "水溶性", "不挥发性", "滤过性", "可吸附性", "其他（能被强酸、强碱、强氧化剂、超声波等破坏）"]}]}, {"no": 25, "ch": 5, "mod": "注射剂与热原", "q": "简述热原的除去方法。", "a": "高温法、酸碱法、吸附法、离子交换法、凝胶过滤法、其他（反渗透法、超滤法）。", "hint": "5 法＋“其他”：高温、酸碱、吸附、离子交换、凝胶过滤。", "tip": "5 法 + 其他：高温、酸碱、吸附、离子交换、凝胶过滤；其他＝反渗透、超滤。", "points": [{"label": "", "items": ["高温法", "酸碱法", "吸附法", "离子交换法", "凝胶过滤法", "其他（反渗透法、超滤法）"]}]}, {"no": 26, "ch": 5, "mod": "注射剂与热原", "q": "简述注射剂的特点。", "a": "药效迅速作用可靠；适用于不宜口服的药物；适用于不能口服给药的病人；可以产生准确局部定位作用；可产生长效作用；较其他液体制剂耐贮存。", "hint": "6 点：速效可靠开头，中间有 2 条“不宜/不能口服”，最后是定位、长效、耐贮存。", "tip": "6 点：速效可靠；不宜口服的药；不能口服的人；定位；长效；耐贮存。", "points": [{"label": "", "items": ["药效迅速作用可靠", "适用于不宜口服的药物", "适用于不能口服给药的病人", "可以产生准确局部定位作用", "可产生长效作用", "较其他液体制剂耐贮存"]}]}, {"no": 27, "ch": 5, "mod": "注射剂与热原", "q": "注射剂按分散系统可分为哪四种类型。", "a": "溶液型注射剂、乳剂型注射剂、混悬型注射剂、注射用无菌粉末。", "hint": "4 型：前 3 个是液体型（溶液、乳剂、混悬），第 4 个是粉。", "tip": "4 型：溶液型、乳剂型、混悬型、注射用无菌粉末（前 3 个是液体型，第 4 个是粉末）。", "points": [{"label": "", "items": ["溶液型注射剂", "乳剂型注射剂", "混悬型注射剂", "注射用无菌粉末"]}]}, {"no": 28, "ch": 5, "mod": "注射剂与热原", "q": "简述注射剂的质量要求。", "a": "无菌、无热原、无可见异物（澄明度）、pH：4～9 、渗透压（等渗）、安全性、稳定性、其他。", "hint": "8 项：先“三无”＋pH 范围＋等渗，再安全、稳定、其他。", "tip": "“三无”：无菌、无热原、无可见异物（澄明度）+ pH 4～9 + 渗透压（等渗）+ 安全性、稳定性、其他。", "points": [{"label": "", "items": ["无菌", "无热原", "无可见异物（澄明度）", "pH：4～9", "渗透压（等渗）", "安全性", "稳定性", "其他"]}]}, {"no": 29, "ch": 5, "mod": "注射剂与热原", "q": "简述注射剂的附加剂种类。", "a": "等渗调节剂；pH调节剂；抗氧剂、络合物、充入惰性气体；局部止痛剂、抑菌剂、增溶剂、延效剂、助溶剂、乳化剂。", "hint": "按原文分号分 4 组：等渗调节剂、pH 调节剂，剩下两组各是一串功能剂。", "tip": "按原文分号分 4 组：等渗调节剂｜pH 调节剂｜抗氧剂+络合物+充入惰性气体｜局部止痛、抑菌、增溶、延效、助溶、乳化（6 项）。", "points": [{"label": "", "items": ["等渗调节剂", "pH调节剂", "抗氧剂、络合物、充入惰性气体", "局部止痛剂、抑菌剂、增溶剂、延效剂、助溶剂、乳化剂"]}]}, {"no": 30, "ch": 5, "mod": "注射剂与热原", "q": "简述热原的污染途径。", "a": "注射溶剂；原辅料；容器、用具、管道和装置；生产过程；输液器。", "hint": "5 个环节：从注射溶剂、原辅料，一直想到生产过程、输液器。", "tip": "5 途径：注射溶剂、原辅料、容器/用具/管道/装置、生产过程、输液器。", "points": [{"label": "", "items": ["注射溶剂", "原辅料", "容器、用具、管道和装置", "生产过程", "输液器"]}]}, {"no": 31, "ch": 6, "mod": "浸出制剂", "q": "常用浸出制剂按溶剂可分为哪三大类和哪六大类。", "a": "四大类：水浸出制剂、含醇浸出制剂、含糖浸出制剂、精制浸出制剂。七大类：汤剂、合剂与口服液、煎膏剂、酒剂、酊剂、流浸膏剂、浸膏剂。", "hint": "注意原题问“三/六”、答案写“四/七”：四类按溶剂，七类按剂型名（汤剂打头）。", "tip": "原文问“三大类/六大类”、答“四大类/七大类”（照录）。四类：水、醇、糖、精制；七类：汤剂、合剂与口服液、煎膏剂、酒剂、酊剂、流浸膏剂、浸膏剂。", "points": [{"label": "四大类：", "items": ["水浸出制剂", "含醇浸出制剂", "含糖浸出制剂", "精制浸出制剂"]}, {"label": "七大类：", "items": ["汤剂", "合剂与口服液", "煎膏剂", "酒剂", "酊剂", "流浸膏剂", "浸膏剂"]}]}, {"no": 32, "ch": 6, "mod": "浸出制剂", "q": "简述浸出制剂常用的浸出方法及适用范围。", "a": "煎煮法：适用于有效成分能溶于水，且对湿热稳定的药材；浸渍法：适用于黏性强、无组织结构、新鲜易膨胀、遇热易挥发或破坏的药材有效成分的提取；渗漉法：适用于贵重药材、毒性药材、含量低的药材和高浓度制剂的制备。", "hint": "3 法：煎煮、浸渍、渗漉；各对应一类药材，先想“水溶耐热”给谁。", "tip": "煎煮→水溶+耐湿热；浸渍→黏、无组织结构、新鲜易膨胀、遇热易挥发/破坏；渗漉→贵重、毒性、含量低、高浓度制剂。", "points": [{"label": "", "items": ["煎煮法：适用于有效成分能溶于水，且对湿热稳定的药材", "浸渍法：适用于黏性强、无组织结构、新鲜易膨胀、遇热易挥发或破坏的药材有效成分的提取", "渗漉法：适用于贵重药材、毒性药材、含量低的药材和高浓度制剂的制备"]}]}, {"no": 33, "ch": 7, "mod": "软膏剂与制粒", "q": "简述软膏剂常用的基质。", "a": "油脂性基质（烃类、类脂类、油脂类）、水溶性基质、乳剂型基质。", "hint": "3 类基质：油脂性（里头还有 3 小类）、水溶性、乳剂型。", "tip": "3 类：油脂性（烃类、类脂类、油脂类）、水溶性、乳剂型。", "points": [{"label": "", "items": ["油脂性基质（烃类、类脂类、油脂类）", "水溶性基质", "乳剂型基质"]}]}, {"no": 34, "ch": 8, "mod": "软膏剂与制粒", "q": "简述制粒的方法。", "a": "湿法制粒（挤压制粒法、高速混合制粒法、一步制粒法、喷雾制粒法）、干法制粒（滚压法、重压法）、手工制粒、分步制粒。", "hint": "4 类：湿法（4 种）、干法（2 种）、手工、分步。", "tip": "4 类：湿法（挤出、高速混合、一步、喷雾）、干法（滚压、重压）、手工、分步。", "points": [{"label": "", "items": ["湿法制粒（挤压制粒法、高速混合制粒法、一步制粒法、喷雾制粒法）", "干法制粒（滚压法、重压法）", "手工制粒", "分步制粒"]}]}, {"no": 35, "ch": 8, "mod": "颗粒剂与胶囊剂", "q": "简述颗粒剂按溶解性可分为哪五种类型。", "a": "可溶颗粒、混悬颗粒、泡腾颗粒、肠溶颗粒、缓、控释颗粒。", "hint": "5 类，首字：可溶、混悬、泡腾、肠溶、缓控释。", "tip": "5 类：可溶、混悬、泡腾、肠溶、缓、控释。", "points": [{"label": "", "items": ["可溶颗粒", "混悬颗粒", "泡腾颗粒", "肠溶颗粒", "缓、控释颗粒"]}]}, {"no": 36, "ch": 8, "mod": "颗粒剂与胶囊剂", "q": "简述胶囊剂的优点。", "a": "掩味；提高药物稳定性；药物生物利用度较高；可弥补其他固体剂型的不足；可延缓或定位释放药物。", "hint": "5 点：掩味、提稳、生物利用度高、补其他固体剂型不足、缓/定位释放。", "tip": "5 点：掩味、稳、生物利用度高、补其他固体剂型不足、延缓/定位释放。", "points": [{"label": "", "items": ["掩味", "提高药物稳定性", "药物生物利用度较高", "可弥补其他固体剂型的不足", "可延缓或定位释放药物"]}]}, {"no": 37, "ch": 8, "mod": "颗粒剂与胶囊剂", "q": "简述不宜制成胶囊剂的药物有哪些。", "a": "药物的水溶液或稀乙醇溶液；易溶于水的药物；易风化性药物；吸湿性药物；小剂量的刺激性药物。", "hint": "5 类，都与水/吸湿/刺激有关：水或稀乙醇溶液、易溶于水、易风化、吸湿、小剂量刺激。", "tip": "5 类：水溶液或稀乙醇溶液、易溶于水、易风化、吸湿、小剂量刺激。", "points": [{"label": "", "items": ["药物的水溶液或稀乙醇溶液", "易溶于水的药物", "易风化性药物", "吸湿性药物", "小剂量的刺激性药物"]}]}, {"no": 38, "ch": 9, "mod": "片剂", "q": "简述片剂常用的辅料及其作用。", "a": "填充剂：增加片重和体积，利于成型和分剂量，吸收液体成分、稀释固体药物；润湿剂：诱发制粒物料的粘性，利于制粒的液体；粘合剂：赋予无粘性或粘性不足的物料的粘性；崩解剂：促进药物快速崩解成细小粒子；润滑剂：起润滑、助流、抗黏的作用。", "hint": "5 种辅料：填、润、粘、崩、滑；作用各抓“增重、诱发、赋予、促崩、润滑”。", "tip": "5 辅料：填充（增重增容/成型分剂量/吸液稀释）、润湿（诱发粘性）、粘合（赋予粘性）、崩解（促崩成细粒）、润滑（润滑助流抗黏）。", "points": [{"label": "", "items": ["填充剂：增加片重和体积，利于成型和分剂量，吸收液体成分、稀释固体药物", "润湿剂：诱发制粒物料的粘性，利于制粒的液体", "粘合剂：赋予无粘性或粘性不足的物料的粘性", "崩解剂：促进药物快速崩解成细小粒子", "润滑剂：起润滑、助流、抗黏的作用"]}]}, {"no": 39, "ch": 9, "mod": "片剂", "q": "简述片剂的制备方法。", "a": "制粒压片法（干法制粒压片法、湿粒制粒压片法）、直接压片法（直接粉末压片法或结晶压片法、半干式颗粒压片法或空白颗粒压片法）。", "hint": "2 大路：制粒压片（干法、湿粒）、直接压片（粉末/结晶、半干式/空白颗粒）。", "tip": "2 路：制粒压片（干法制粒、湿粒制粒）；直接压片（粉末/结晶、半干式/空白颗粒）。", "points": [{"label": "", "items": ["制粒压片法（干法制粒压片法、湿粒制粒压片法）", "直接压片法（直接粉末压片法或结晶压片法、半干式颗粒压片法或空白颗粒压片法）"]}]}, {"no": 40, "ch": 9, "mod": "片剂", "q": "简述片剂的优点。", "a": "剂量准确、质量稳定、服用方便、便于识别、类型多种、成本低廉。", "hint": "6 点，首字：准、稳、便、识、多、廉。", "tip": "6 点提字：准、稳、便、识、多、廉。", "points": [{"label": "", "items": ["剂量准确", "质量稳定", "服用方便", "便于识别", "类型多种", "成本低廉"]}]}, {"no": 41, "ch": 9, "mod": "片剂", "q": "简述包衣的目的。", "a": "提高稳定性，提高美观度，掩味，控制释药部位，控制释放速度，避免配伍变化，便于识别。", "hint": "7 项目的，首字：稳、美、味、部位、速度、配伍、识别。", "tip": "7 点：稳、美、味、释药部位、释放速度、配伍、识别。", "points": [{"label": "", "items": ["提高稳定性", "提高美观度", "掩味", "控制释药部位", "控制释放速度", "避免配伍变化", "便于识别"]}]}, {"no": 42, "ch": 9, "mod": "片剂", "q": "简述包糖衣的工序。", "a": "隔离层、粉衣层、糖衣层、有色糖衣层、打光。", "hint": "5 步，由内到外：隔离→粉衣→糖衣→有色糖衣→打光。", "tip": "5 步顺序：隔离层 → 粉衣层 → 糖衣层 → 有色糖衣层 → 打光。", "points": [{"label": "", "items": ["隔离层", "粉衣层", "糖衣层", "有色糖衣层", "打光"]}]}, {"no": 43, "ch": 9, "mod": "片剂", "q": "简述压片松片的原因及解决方法。", "a": "原因：黏合剂或润滑剂用量不足或黏性差、颗粒松、细粉多、颗粒的含水量过多、结晶水失去多。解决办法：选择适当黏合剂，重新制粒喷入适量稀乙醇或和含水量多的颗粒掺合压片。", "hint": "分原因和办法：原因 5 项，办法 3 招（选黏合剂、重制粒+喷稀乙醇、与含水多的颗粒掺合）。", "tip": "原因 5 项；对策 3 招：选对黏合剂；重制粒+喷稀乙醇；与含水量多的颗粒掺合压片。", "points": [{"label": "原因：", "items": ["黏合剂或润滑剂用量不足或黏性差", "颗粒松", "细粉多", "颗粒的含水量过多", "结晶水失去多"]}, {"label": "解决办法：", "items": ["选择适当黏合剂", "重新制粒喷入适量稀乙醇或和含水量多的颗粒掺合压片"]}]}, {"no": 44, "ch": 9, "mod": "片剂", "q": "简述压片裂片的原因及解决方法。", "a": "原因：①黏合剂用量不足或黏性差、颗粒不均匀、细粉过多②颗粒中的油类成分多，降低黏合力③颗粒的含水量过多、结晶水失去多④药物本身具弹性⑤压力过大、车速过快。解决办法：选择适当的黏合剂，重新制粒；加吸收剂；喷入适量稀乙醇或和含水量多的颗粒掺合压片；加糖粉增加黏性、降低弹性；减低压力、减慢车速。", "hint": "原因 5 条、办法 5 招，一条对一条：黏合剂/不匀、油多、水与结晶水、弹性、压力车速。", "tip": "原因①—⑤对 5 招：黏合剂/颗粒不匀→重制粒；油类多→加吸收剂；水多/结晶水失→喷稀乙醇/掺合；有弹性→加糖粉；压力大/车速快→减压减速。", "points": [{"label": "原因：", "items": ["黏合剂用量不足或黏性差、颗粒不均匀、细粉过多", "颗粒中的油类成分多，降低黏合力", "颗粒的含水量过多、结晶水失去多", "药物本身具弹性", "压力过大、车速过快"]}, {"label": "解决办法：", "items": ["选择适当的黏合剂，重新制粒", "加吸收剂", "喷入适量稀乙醇或和含水量多的颗粒掺合压片", "加糖粉增加黏性、降低弹性", "减低压力、减慢车速"]}]}, {"no": 45, "ch": 9, "mod": "片剂", "q": "简述压片黏冲的原因及解决方法。", "a": "原因：颗粒的含水量过多、车间湿度过大、润滑剂的用量不足或混合不匀、冲头粗糙或不净；解决办法：继续干燥、降低空间湿度，加大润滑剂的用量，充分混匀，更换冲头。", "hint": "原因 4 条、办法 5 招：水、湿度、润滑剂、冲头逐个对应。", "tip": "原因 4 项对 5 招：水多→干燥；湿度过大→降湿；润滑剂不足/不匀→加量+混匀；冲头粗糙/不净→换冲头。", "points": [{"label": "原因：", "items": ["颗粒的含水量过多", "车间湿度过大", "润滑剂的用量不足或混合不匀", "冲头粗糙或不净"]}, {"label": "解决办法：", "items": ["继续干燥", "降低空间湿度", "加大润滑剂的用量", "充分混匀", "更换冲头"]}]}, {"no": 46, "ch": 9, "mod": "片剂", "q": "简述压片崩解迟缓的原因及解决方法。", "a": "原因：崩解剂的用量不足，润滑剂的用量过大，黏合剂的黏性过强，颗粒太硬，压力过大。解决办法：加大崩解剂的用量，减少用量或换用，减低黏合剂的用量或换用，减低压力。", "hint": "原因 5 条、办法 4 招：崩解剂、润滑剂、黏合剂、压力逐个调。", "tip": "原因 5 项对 4 招：崩解剂不足→加量；润滑剂过大→减量/换用；黏合剂过强→减量/换用；颗粒硬/压力大→减压。", "points": [{"label": "原因：", "items": ["崩解剂的用量不足", "润滑剂的用量过大", "黏合剂的黏性过强", "颗粒太硬", "压力过大"]}, {"label": "解决办法：", "items": ["加大崩解剂的用量", "减少用量或换用", "减低黏合剂的用量或换用", "减低压力"]}]}, {"no": 47, "ch": 9, "mod": "片剂", "q": "简述压片片重差异超限的原因及解决方法。", "a": "原因：颗粒的流动性不好、大小不匀，冲头与模孔的吻合性不好，加料斗的装量时多时少。解决办法：重新制粒，更换冲头、模圈，停车、检修。", "hint": "原因 3 组、办法 3 招：制粒、换冲头模圈、停车检修。", "tip": "原因 3 组对 3 招：流动差/大小不匀→重新制粒；吻合性差→换冲头、模圈；装量不稳→停车、检修。", "points": [{"label": "原因：", "items": ["颗粒的流动性不好、大小不匀", "冲头与模孔的吻合性不好", "加料斗的装量时多时少"]}, {"label": "解决办法：", "items": ["重新制粒", "更换冲头、模圈", "停车、检修"]}]}, {"no": 48, "ch": 10, "mod": "丸剂", "q": "按工艺和形状丸剂可分为哪几种？", "a": "大蜜丸、小蜜丸、微丸、滴丸、浓缩丸。", "hint": "5 种：大蜜丸、小蜜丸起头，中间有微丸、滴丸，最后是浓缩丸。", "tip": "5 种：大蜜丸、小蜜丸、微丸、滴丸、浓缩丸。", "points": [{"label": "", "items": ["大蜜丸", "小蜜丸", "微丸", "滴丸", "浓缩丸"]}]}, {"no": 49, "ch": 10, "mod": "丸剂", "q": "按辅料丸剂可分为哪几种？", "a": "水丸、蜜丸、水蜜丸、浓缩丸、糊丸、蜡丸、微丸。", "hint": "7 种：水丸、蜜丸、水蜜丸打头，还有浓缩丸、糊丸、蜡丸、微丸。", "tip": "7 种：水丸、蜜丸、水蜜丸、浓缩丸、糊丸、蜡丸、微丸；与题 48 共有：微丸、浓缩丸。", "points": [{"label": "", "items": ["水丸", "蜜丸", "水蜜丸", "浓缩丸", "糊丸", "蜡丸", "微丸"]}]}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DB = JSON.parse(document.getElementById("db").textContent);
+  var CHS = DB.chapters;
+  var QA = DB.qa || [];
+  var CH = {};
+  CHS.forEach(function (c) {
+    CH[c.id] = c;
+    c.quiz.forEach(function (q, i) { q._key = "q" + c.id + "_" + i; q._ch = c.id; });
+    c.boss.forEach(function (q, i) { q._key = "b" + c.id + "_" + i; q._ch = c.id; });
+    (c.full || []).forEach(function (q, i) { q._key = "f" + c.id + "_" + i; q._ch = c.id; });
+    c.games.forEach(function (g, i) { g._gid = c.id + "_" + i; g._ch = c.id; g._gi = i; });
+  });
+
+  var COLORS = {
+    1: ["#0E6B63", "#E2F1EF"], 2: ["#34619E", "#E7EEF8"], 3: ["#6A4FB3", "#EEE9F8"],
+    4: ["#0B7A8C", "#E2F2F5"], 5: ["#B23A48", "#F8E7E9"], 6: ["#3B7A3F", "#E7F1E6"],
+    7: ["#9A6A12", "#F8F0DF"], 8: ["#7A5A3A", "#F1EADF"], 9: ["#3A4C9E", "#E8EBF8"],
+    10: ["#A44A77", "#F6E7EF"]
+  };
+  var TITLES = ["见习生", "操作工", "班组长", "质检员", "工艺员", "车间主任", "生产主管", "技术总监", "副厂长", "厂长"];
+  var STORE = "zhiji-factory-v1";
+  var LETTERS = "ABCDEF";
+  var SVG_STAR = '<span class="st">★</span>';
+
+  var BADGES = [
+    { id: "firstPass", name: "首战告捷", desc: "首次通过任意车间验收", icon: "flag" },
+    { id: "quizPerfect", name: "满分学徒", desc: "必刷题最佳成绩 10/10", icon: "star" },
+    { id: "combo10", name: "十连击", desc: "单次答题连续答对 10 题", icon: "bolt" },
+    { id: "fixer5", name: "错题克星", desc: "重练中改正 5 道错题", icon: "band" },
+    { id: "gamer10", name: "游戏达人", desc: "完成 10 个小游戏", icon: "pad" },
+    { id: "director", name: "制剂厂长", desc: "10 个车间全部验收通过", icon: "crown" },
+    { id: "qaAll", name: "简答全通", desc: "49 道简答题全部掌握", icon: "check" },
+    { id: "fullAll", name: "考点全通", desc: "考点全覆盖题全部答对过", icon: "scope" }
+  ];
+
+  var ICONS = {
+    flag: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3a1 1 0 0 1 1 1v1h9.6a1 1 0 0 1 .92 1.4L16.1 9.5l1.42 3.1a1 1 0 0 1-.92 1.4H7v6a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.2 6.1 20.4l1.2-6.6L2.4 9.2l6.7-.9z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2L4.4 13.6h6.1L9 22l9-12.2h-6.1z"/></svg>',
+    band: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>',
+    pad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10 8h4M10 12h4M10 16h2"/></svg>',
+    crown: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.2 4L12 5l4.8 7L21 8l-2 11H5z"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>',
+    scope: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+    medal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.2 6.1 20.4l1.2-6.6L2.4 9.2l6.7-.9z"/></svg>'
+  };
+
+  var PROD_ICONS = {
+    card: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="12" y="8" width="24" height="32" rx="4"/><path d="M17 17h14M17 23h14M17 29h8"/></svg>',
+    powder: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="10" width="18" height="6" rx="2" fill="currentColor"/><path d="M17 18h14v18a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z"/><circle cx="21" cy="27" r="1.6" fill="currentColor"/><circle cx="27" cy="32" r="1.6" fill="currentColor"/><circle cx="26" cy="24" r="1.6" fill="currentColor"/></svg>',
+    flask: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8h8M22 8v10L13.5 34a3 3 0 0 0 2.7 4.3h15.6A3 3 0 0 0 34.5 34L26 18V8"/><path d="M17.5 31h13"/></svg>',
+    bottle: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="7" width="10" height="6" rx="1.5" fill="currentColor"/><path d="M18 13h12l3 5v18a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V18z"/><path d="M15 26h18"/></svg>',
+    syringe: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 39l6-6M15 33l18-18M25 15l8 8M31 9l8 8M27 13l4-4M19 29l4 4"/></svg>',
+    bowl: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 23h34a17 17 0 0 1-34 0z"/><path d="M24 23V11M18 11h12M17 34h14"/></svg>',
+    tube: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h12v10l4 22a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3l4-22z"/><rect x="22" y="12" width="4" height="6" fill="currentColor" stroke="none"/><path d="M17.5 35h13"/></svg>',
+    capsule: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-35 24 24)"><rect x="6" y="18" width="36" height="12" rx="6"/><path d="M24 18h12a6 6 0 0 1 0 12H24z" fill="currentColor" stroke="none"/></g></svg>',
+    tablet: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M13 24h22"/></svg>',
+    suppository: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8c7 8 11 14 11 21a11 11 0 0 1-22 0c0-7 4-13 11-21z"/><path d="M19 30a5 5 0 0 0 5 5"/></svg>'
+  };
+
+  /* ---------- 状态 ---------- */
+  function fresh() {
+    return { doneGames: {}, quizDone: {}, quizBest: {}, bossPassed: {}, bossBest: {}, wrong: {}, qaMastered: {}, qaWrong: {}, fullDone: {}, fullBest: {}, fullMastered: {}, points: 0, bestCombo: 0, fixedWrong: 0, badges: {}, sound: true };
+  }
+  var S;
+  try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(STORE) || "{}") || {}); } catch (e) { S = fresh(); }
+  ["doneGames", "quizDone", "quizBest", "bossPassed", "bossBest", "wrong", "badges", "qaMastered", "qaWrong", "fullDone", "fullBest", "fullMastered"].forEach(function (k) { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+  if (typeof S.points !== "number") S.points = 0;
+  if (typeof S.sound !== "boolean") S.sound = true;
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function starsOf(ch) {
+    var st = 0;
+    if (S.doneGames[ch.id + "_0"] && S.doneGames[ch.id + "_1"]) st++;
+    if ((S.quizBest[ch.id] || 0) >= 8) st++;
+    if (S.bossPassed[ch.id]) st++;
+    return st;
+  }
+  function totalStars() { var n = 0; CHS.forEach(function (c) { n += starsOf(c); }); return n; }
+  function passedCount() { var n = 0; CHS.forEach(function (c) { if (S.bossPassed[c.id]) n++; }); return n; }
+  function titleOf() { return TITLES[Math.min(passedCount(), TITLES.length - 1)]; }
+  function wrongCount() { var n = 0; for (var k in S.wrong) { if (S.wrong[k]) n++; } return n; }
+  function qaMasteredCount() { var n = 0; for (var k in S.qaMastered) { if (S.qaMastered[k]) n++; } return n; }
+  function qaWrongCount() { var n = 0; for (var k in S.qaWrong) { if (S.qaWrong[k]) n++; } return n; }
+  function fullMasteredCount() { var n = 0; for (var k in S.fullMastered) { if (S.fullMastered[k]) n++; } return n; }
+  function totalFullCount() { var n = 0; CHS.forEach(function (c) { n += (c.full || []).length; }); return n; }
+  function doneGameCount() { var n = 0; for (var k in S.doneGames) { if (S.doneGames[k]) n++; } return n; }
+  function starsHtml(n, big) {
+    var h = "";
+    for (var i = 1; i <= 3; i++) h += '<span class="st' + (i <= n ? " on" : "") + '">★</span>';
+    return h;
+  }
+  function starsPlain(n) { var h = ""; for (var i = 1; i <= 3; i++) h += '<span class="st' + (i <= n ? " on" : "") + '">★</span>'; return h; }
+
+  /* ---------- 顶栏 ---------- */
+  function renderTop() {
+    $("hTitle").textContent = titleOf();
+    $("hPoints").textContent = S.points || 0;
+    $("hStars").textContent = totalStars() + "/" + (CHS.length * 3);
+    var prod = 0; CHS.forEach(function (c) { if (S.bossPassed[c.id]) prod++; });
+    $("hProd").textContent = prod + "/" + CHS.length;
+    $("soundBtn").textContent = S.sound ? "音效：开" : "音效：关";
+    var wc = wrongCount() + qaWrongCount();
+    $("wrongBadge").textContent = wc;
+    $("wrongBadge").classList.toggle("hidden", wc === 0);
+  }
+
+  /* ---------- 音效 ---------- */
+  var ac = null;
+  function beep(freq, start, dur, type, vol) {
+    if (!S.sound) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ac) ac = new AC();
+      if (ac.state === "suspended") ac.resume();
+      var t0 = ac.currentTime + start;
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function sGood() { beep(523.25, 0, 0.1, "triangle", 0.09); beep(659.25, 0.07, 0.1, "triangle", 0.09); beep(783.99, 0.14, 0.16, "triangle", 0.09); }
+  function sBad() { beep(220, 0, 0.15, "sine", 0.08); beep(180, 0.11, 0.18, "sine", 0.07); }
+  function sWin() { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { beep(f, i * 0.1, 0.2, "triangle", 0.09); }); }
+  function sBadge() { beep(880, 0, 0.09, "sine", 0.08); beep(1174.66, 0.08, 0.15, "sine", 0.08); }
+
+  /* ---------- 提示条 ---------- */
+  function showToast(msg, ms) {
+    var t = document.createElement("div");
+    t.className = "toast"; t.textContent = msg;
+    $("toasts").appendChild(t);
+    setTimeout(function () { t.classList.add("out"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 320); }, ms || 1700);
+  }
+
+  /* ---------- 彩带 ---------- */
+  var cvs = $("confetti"), ctx = cvs.getContext("2d"), parts = [], raf = null;
+  function sizeCanvas() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+  window.addEventListener("resize", sizeCanvas); sizeCanvas();
+  function confetti(n) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    n = n || 90;
+    var colors = ["#0E6B63", "#F2C14E", "#CE4B35", "#3467B0", "#7C5CBF", "#F28C5B"];
+    for (var i = 0; i < n; i++) parts.push({ x: Math.random() * cvs.width, y: -20 - Math.random() * cvs.height * 0.3, vx: (Math.random() - 0.5) * 2.4, vy: 2 + Math.random() * 3.2, s: 4 + Math.random() * 5, c: colors[i % colors.length], r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.28, life: 1 });
+    if (!raf) raf = requestAnimationFrame(stepConfetti);
+  }
+  function stepConfetti() {
+    raf = null; ctx.clearRect(0, 0, cvs.width, cvs.height);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.035; p.r += p.vr; p.life -= 0.0055;
+      if (p.y > cvs.height + 30 || p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
+      ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    }
+    if (parts.length) raf = requestAnimationFrame(stepConfetti); else ctx.clearRect(0, 0, cvs.width, cvs.height);
+  }
+
+  /* ---------- 成就 ---------- */
+  function unlock(id) {
+    if (S.badges[id]) return;
+    var b = null;
+    for (var i = 0; i < BADGES.length; i++) if (BADGES[i].id === id) b = BADGES[i];
+    if (!b) return;
+    S.badges[id] = 1; save();
+    if (sess && sess.newBadges) sess.newBadges.push(b.name);
+    if (gsess && gsess.newBadges) gsess.newBadges.push(b.name);
+    showToast("解锁成就：" + b.name);
+    sBadge();
+  }
+
+  /* ---------- 视图 ---------- */
+  var VIEWS = ["map", "workshop", "qa", "quiz", "game", "result", "book", "wrong"];
+  function showView(v) {
+    VIEWS.forEach(function (x) { $("view-" + x).classList.toggle("hidden", x !== v); });
+    window.scrollTo(0, 0);
+  }
+  function setTab(name) {
+    var bs = document.querySelectorAll(".tab");
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("active", bs[i].getAttribute("data-tab") === name);
+  }
+  function clearSessions() { if (sess && sess.timer) clearInterval(sess.timer); sess = null; gsess = null; }
+
+  /* ============ 地图 ============ */
+  function renderMap() {
+    clearSessions();
+    var passed = passedCount(), ts = totalStars();
+    var nextT = passed < 9 ? TITLES[passed + 1] : null;
+    var h = "";
+    h += '<div class="hero"><div class="hero-main">';
+    h += '<div class="hero-title">你目前是 <b>' + esc(titleOf()) + '</b></div>';
+    h += '<div class="hero-sub">' + (nextT ? "再通过 " + (1) + " 个车间验收，晋升「" + nextT + "」" : "10 个车间全部验收通过——制剂厂长就是你！") + "　进度 " + passed + " / " + CHS.length + " 个车间</div>";
+    h += '<div class="bar"><div class="bar-fill" style="width:' + Math.round(passed * 100 / CHS.length) + '%"></div></div>';
+    h += '</div><div class="hero-badges">';
+    h += '<div class="chipstat"><b>' + passed + "/" + CHS.length + '</b><span>已验收车间</span></div>';
+    h += '<div class="chipstat"><b>' + ts + "/" + (CHS.length * 3) + '</b><span>车间星级</span></div>';
+    h += '<div class="chipstat"><b>' + fullMasteredCount() + "/" + totalFullCount() + '</b><span>考点覆盖</span></div>';
+    h += '<div class="chipstat"><b>' + qaMasteredCount() + "/" + QA.length + '</b><span>简答掌握</span></div>';
+    h += '</div></div>';
+
+    h += '<h2 class="sect">选择车间 <span class="small">每个车间 = 一章 · 可自由挑着做，按顺序更顺</span></h2><div class="grid-w">';
+    CHS.forEach(function (c) {
+      var col = COLORS[c.id];
+      var st = starsOf(c);
+      var state = S.bossPassed[c.id] ? "done" : ((S.doneGames[c.id + "_0"] || S.doneGames[c.id + "_1"] || S.quizDone[c.id]) ? "doing" : "new");
+      var tag = state === "done" ? '<span class="wtag done">已验收</span>' : (state === "doing" ? '<span class="wtag doing">进行中</span>' : '<span class="wtag new">未开工</span>');
+      h += '<button type="button" class="wcard' + (state === "done" ? " done" : "") + '" style="--accent:' + col[0] + ';--cs:' + col[1] + '" data-act="open-workshop" data-ch="' + c.id + '">';
+      h += '<div class="wtop"><span class="wicon">' + PROD_ICONS[c.icon] + '</span><span class="wstars">' + starsHtml(st) + '</span></div>';
+      h += '<div class="wno">第 ' + c.id + ' 车间</div>';
+      h += '<h3>' + esc(c.workshop) + '</h3>';
+      h += '<div class="wsub">' + esc(c.short) + ' · ' + esc(c.product) + '</div>';
+      h += '<div class="wsub">' + tag + '</div>';
+      h += '</button>';
+    });
+    h += '</div>';
+
+    h += '<h2 class="sect">制剂图鉴 <span class="small">通过车间验收解锁 · 已收集 ' + passed + ' / ' + CHS.length + '</span></h2><div class="grid-p">';
+    CHS.forEach(function (c) {
+      var col = COLORS[c.id], un = !!S.bossPassed[c.id];
+      h += '<div class="pcard' + (un ? "" : " locked") + '" style="--accent:' + col[0] + ';--cs:' + col[1] + '"><span class="picon">' + PROD_ICONS[c.icon] + '</span><b>' + esc(c.product) + '</b><span>' + (un ? "第 " + c.id + " 车间 · 已收集" : "通过第 " + c.id + " 车间验收解锁") + '</span></div>';
+    });
+    h += '</div>';
+
+    var got = 0;
+    for (var b = 0; b < BADGES.length; b++) if (S.badges[BADGES[b].id]) got++;
+    h += '<h2 class="sect">成就徽章 <span class="small">已解锁 ' + got + " / " + BADGES.length + '</span></h2><div class="grid-b">';
+    BADGES.forEach(function (bg) {
+      var has = !!S.badges[bg.id];
+      h += '<div class="badge' + (has ? "" : " locked") + '"><div class="bicon">' + ICONS[bg.icon] + '</div><div class="bname">' + esc(bg.name) + '</div><div class="bdesc">' + esc(bg.desc) + '</div></div>';
+    });
+    h += '</div>';
+    $("view-map").innerHTML = h;
+    showView("map"); setTab("map");
+  }
+
+  /* ============ 车间页 ============ */
+  function openWorkshop(chId) {
+    clearSessions();
+    renderWorkshop(chId);
+    showView("workshop"); setTab("map");
+  }
+  function renderWorkshop(chId) {
+    var c = CH[chId], col = COLORS[c.id];
+    var st = starsOf(c);
+    var g0 = !!S.doneGames[c.id + "_0"], g1 = !!S.doneGames[c.id + "_1"];
+    var qBest = S.quizBest[c.id] || 0, qDone = !!S.quizDone[c.id];
+    var bossPassed = !!S.bossPassed[c.id], bossBest = S.bossBest[c.id] || 0;
+    var h = '<div style="--accent:' + col[0] + '">';
+    h += '<button type="button" class="btn btn-ghost backbtn" data-act="tab" data-tab="map">← 返回车间地图</button>';
+    h += '<div class="wbanner" style="--accent:' + col[0] + ';--cs:' + col[1] + '"><div class="wb-left"><span class="wb-icon">' + PROD_ICONS[c.icon] + '</span><div><div class="wb-title">第 ' + c.id + ' 车间</div><h2>' + esc(c.workshop) + '</h2><div class="wb-sub">' + esc(c.title) + ' · 图鉴「' + esc(c.product) + '」</div></div></div>';
+    h += '<div class="wb-right"><div class="wb-stars">' + starsHtml(st) + '</div></div></div>';
+    h += '<div class="quote"><div class="master">师</div><div class="bubble">' + esc(c.quote) + '</div></div>';
+
+    h += '<h2 class="sect">车间任务 <span class="small">小游戏 + 必刷题 + 考点全覆盖 + 验收</span></h2><div class="missions">';
+    c.games.forEach(function (g, gi) {
+      var done = !!S.doneGames[c.id + "_" + gi];
+      h += '<button type="button" class="mission' + (done ? " done" : "") + '" data-act="start-game" data-ch="' + c.id + '" data-gi="' + gi + '">';
+      h += '<div class="mtype">小游戏 ' + (gi + 1) + '</div><h3>' + esc(g.title) + '</h3><p>' + esc(g.desc) + '</p>';
+      h += '<div class="mstate">' + (done ? "✓ 已完成" : "▶ 点击开始") + '</div></button>';
+    });
+    h += '<button type="button" class="mission' + (qDone ? " done" : "") + '" data-act="start-quiz" data-ch="' + c.id + '" data-kind="quiz">';
+    h += '<div class="mtype">必刷题</div><h3>本章必刷 10 题</h3><p>选择 + 判断，共 10 题；答错自动进错题本。</p>';
+    h += '<div class="mstate">' + (qDone ? "最佳 " + qBest + "/10" + (qBest >= 8 ? " ✓ 已得星" : "（≥8 题得星）") : "▶ 点击开始") + '</div></button>';
+    var fList = c.full || [];
+    var fBest = S.fullBest[c.id] || 0, fDone = !!S.fullDone[c.id];
+    var fCov = fList.filter(function (x) { return S.fullMastered[x._key]; }).length;
+    h += '<button type="button" class="mission' + (fDone ? " done" : "") + '" data-act="start-quiz" data-ch="' + c.id + '" data-kind="full">';
+    h += '<div class="mtype">考点全覆盖</div><h3>本章考点全覆盖 · ' + fList.length + ' 题</h3><p>逐条覆盖本章考点，重点（加粗与标红）优先；答对即点亮一个考点，错题进错题本。</p>';
+    h += '<div class="mstate">已覆盖 ' + fCov + '/' + fList.length + (fDone ? ' · 最佳 ' + fBest + '/' + fList.length : ' · ▶ 点击开始') + '</div></button>';
+    h += '<button type="button" class="mission' + (bossPassed ? " done" : "") + (!qDone ? " locked" : "") + '" data-act="start-quiz" data-ch="' + c.id + '" data-kind="boss">';
+    h += '<div class="mtype">车间验收</div><h3>验收 Boss · 6 题</h3><p>' + (qDone ? "答对 ≥5 题过关，解锁图鉴「" + esc(c.product) + "」，得第 3 颗星。" : "先完成本章必刷题，才能开始验收。") + '</p>';
+    h += '<div class="mstate">' + (bossPassed ? "✓ 已通过" + (bossBest >= 5 ? " · 最佳 " + bossBest + "/6" : "") : (qDone ? "▶ 点击挑战" : "需要先完成必刷题")) + '</div></button>';
+    h += '</div>';
+
+    var qaCh = QA.filter(function (x) { return x.ch === c.id; });
+    var qaDone = qaCh.filter(function (x) { return S.qaMastered[x.no]; }).length;
+    h += '<div class="qastrip"><span>本章相关简答题 <b>' + qaCh.length + '</b> 题 · 已掌握 ' + qaDone + ' / ' + qaCh.length + '</span><button type="button" class="btn btn-line" data-act="go-qa" data-ch="' + c.id + '">去简答关 →</button></div>';
+    h += '<details class="notes" open><summary>本章必背卡 <span>' + c.notes.length + ' 条</span></summary>';
+    c.notes.forEach(function (n) { h += '<div class="note-item"><b>' + esc(n[0]) + '</b><p>' + esc(n[1]) + '</p></div>'; });
+    h += '</details></div>';
+    $("view-workshop").innerHTML = h;
+  }
+
+  /* ============ 结算 ============ */
+  var lastRes = null;
+  function showResult(res) {
+    lastRes = res;
+    var h = '<div class="result-wrap"><div class="result-card">';
+    h += '<div class="res-medal">' + ICONS[res.icon || "medal"] + '</div>';
+    h += '<h2>' + esc(res.title) + '</h2>';
+    if (res.stars != null) h += '<div class="res-stars">' + starsHtml(res.stars) + '</div>';
+    h += '<div class="res-big">' + esc(res.big) + '<span>' + esc(res.bigLabel) + '</span></div>';
+    if (res.lines && res.lines.length) h += '<ul class="res-lines">' + res.lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
+    if (res.note) h += '<p class="res-note">' + esc(res.note) + '</p>';
+    if (res.newBadges && res.newBadges.length) h += '<div class="res-new">新成就：' + esc(res.newBadges.join("、")) + '</div>';
+    h += '<p class="res-msg">' + esc(res.msg) + '</p><div class="res-btns">';
+    (res.buttons || []).forEach(function (b, i) { h += '<button type="button" class="btn ' + b.cls + '" data-act="res-btn" data-i="' + i + '">' + esc(b.label) + '</button>'; });
+    h += '</div></div></div>';
+    $("view-result").innerHTML = h;
+    showView("result");
+  }
+
+  /* ============ 答题引擎 ============ */
+  var sess = null;
+  function startQuiz(chId, kind) {
+    var c = CH[chId];
+    if (kind === "boss" && !S.quizDone[chId]) { showToast("先完成本章必刷题，再来车间验收"); return; }
+    clearSessions();
+    var qlist = kind === "quiz" ? c.quiz : (kind === "boss" ? c.boss : (c.full || []));
+    sess = { kind: kind, chId: chId, list: qlist.slice(), idx: 0, correct: 0, combo: 0, maxCombo: 0, chosen: null, revealed: false, hintOn: false, t0: Date.now(), newBadges: [], timer: null };
+    showView("quiz"); setTab("map"); renderQuiz();
+  }
+  function startWrongPractice() {
+    var list = [];
+    CHS.forEach(function (c) { c.quiz.concat(c.boss, c.full || []).forEach(function (q) { if (S.wrong[q._key]) list.push(q); }); });
+    if (!list.length) { showToast("错题本是空的，先去闯关吧"); return; }
+    clearSessions();
+    sess = { kind: "wrong", chId: 0, list: list, idx: 0, correct: 0, combo: 0, maxCombo: 0, chosen: null, revealed: false, hintOn: false, t0: Date.now(), newBadges: [], timer: null };
+    showView("quiz"); setTab("wrong"); renderQuiz();
+  }
+  function renderQuiz() {
+    if (!sess) return;
+    var s = sess, q = s.list[s.idx], c = CH[q._ch];
+    var title = s.kind === "boss" ? ("车间验收 · " + c.workshop) : (s.kind === "wrong" ? ("错题重练 · 第 " + q._ch + " 章 " + c.short) : (s.kind === "full" ? ("考点全覆盖 · " + c.workshop) : ("必刷题 · " + c.workshop)));
+    var h = '<div class="quiz-wrap">';
+    h += '<div class="quiz-top"><button type="button" class="btn btn-ghost" data-act="quiz-quit">← 返回</button><div class="quiz-title">' + esc(title) + '</div><div class="quiz-right">';
+    if (s.combo >= 2) h += '<span class="combo-chip">连击 ×' + s.combo + '</span>';
+    h += '<span class="quiz-counter">第 ' + (s.idx + 1) + " / " + s.list.length + ' 题</span></div></div>';
+    h += '<div class="quiz-card">';
+    h += '<div class="qtop"><span class="qmod">第 ' + q._ch + ' 章 · ' + esc(c.short) + (s.kind === "boss" ? " · 验收" : (s.kind === "wrong" ? " · 错题" : (s.kind === "full" ? " · 全覆盖" : ""))) + '</span></div>';
+    h += '<div class="qtext">' + esc(q.q) + '</div>';
+    if (!s.revealed) {
+      h += '<div class="hint-area"><button type="button" class="btn-hint" data-act="quiz-hint">' + (s.hintOn ? "收起提示" : "提示") + '</button>';
+      if (s.hintOn) h += '<div class="hintbox">' + esc(q.hint) + '</div>';
+      h += '</div>';
+    }
+    h += '<div class="opts' + (q.opts.length === 2 ? " judge" : "") + '">';
+    q.opts.forEach(function (o, i) {
+      var cls = "opt";
+      if (s.revealed) {
+        cls += " locked";
+        if (i === q.ans) cls += " correct";
+        if (s.chosen === i && i !== q.ans) cls += " wrong";
+      }
+      h += '<button type="button" class="' + cls + '" data-act="quiz-opt" data-i="' + i + '"' + (s.revealed ? " disabled" : "") + '><i class="ol">' + LETTERS[i] + '</i><span>' + esc(o) + '</span></button>';
+    });
+    h += '</div>';
+    if (s.revealed) {
+      var ok = s.chosen === q.ans;
+      h += '<div class="feed ' + (ok ? "ok" : "bad") + '"><div class="feed-top">' + (ok ? "✓ 答对了！" : "✗ 答错了，正确答案：" + LETTERS[q.ans] + "．" + esc(q.opts[q.ans])) + '</div>';
+      h += '<div class="feed-exp">' + esc(q.exp) + '</div>';
+      h += '<div class="feed-sec">第 ' + q._ch + ' 章 · ' + esc(q.sec) + '</div></div>';
+      h += '<button type="button" class="btn-reveal" data-act="quiz-next">' + (s.idx >= s.list.length - 1 ? "查看成绩" : "下一题") + '</button>';
+    }
+    h += '</div></div>';
+    $("view-quiz").innerHTML = h;
+  }
+  function recordAnswer(q, ok) {
+    if (ok) {
+      if (S.wrong[q._key]) {
+        delete S.wrong[q._key];
+        S.fixedWrong = (S.fixedWrong || 0) + 1;
+        if (S.fixedWrong >= 5) unlock("fixer5");
+      }
+      sess.combo++; sess.correct++;
+      if (sess.combo > sess.maxCombo) sess.maxCombo = sess.combo;
+      if (sess.combo > (S.bestCombo || 0)) S.bestCombo = sess.combo;
+      if (sess.combo >= 10) unlock("combo10");
+      S.points = (S.points || 0) + 10 + Math.min(sess.combo - 1, 5) * 2;
+      if (sess.kind === "full") {
+        S.fullMastered[q._key] = 1;
+        if (fullMasteredCount() >= totalFullCount()) unlock("fullAll");
+      }
+      sGood();
+    } else {
+      S.wrong[q._key] = 1;
+      sess.combo = 0;
+      sBad();
+    }
+    save(); renderTop();
+  }
+  function finishQuizSession() {
+    var s = sess; if (!s) return;
+    var c = CH[s.chId];
+    var res;
+    if (s.kind === "quiz") {
+      S.quizDone[s.chId] = true;
+      var best = Math.max(S.quizBest[s.chId] || 0, s.correct);
+      S.quizBest[s.chId] = best;
+      if (best === 10) unlock("quizPerfect");
+      save(); renderTop();
+      var msg = s.correct === 10 ? "满分！这章的重点你拿下了。" : (s.correct >= 8 ? "过了 8 题线，车间加一星；错题去错题本扫一遍，验收更稳。" : "还没到 8 题线，先回必背卡看一遍，再来一遍。");
+      res = { title: "必刷题完成", big: s.correct + " / " + s.list.length, bigLabel: "本次答对", lines: ["最佳 " + best + "/10", "最高连击 ×" + s.maxCombo], msg: msg, newBadges: s.newBadges, buttons: [{ label: "再练一遍", cls: "btn-line", fn: function () { startQuiz(s.chId, "quiz"); } }, { label: "返回车间", cls: "btn-main", fn: function () { openWorkshop(s.chId); } }] };
+      if (s.correct === 10) confetti(90);
+      sWin();
+    } else if (s.kind === "full") {
+      S.fullDone[s.chId] = true;
+      var fB = Math.max(S.fullBest[s.chId] || 0, s.correct);
+      S.fullBest[s.chId] = fB;
+      if (fullMasteredCount() >= totalFullCount()) unlock("fullAll");
+      save(); renderTop();
+      var fTotal = (c.full || []).length;
+      var fCov = (c.full || []).filter(function (x) { return S.fullMastered[x._key]; }).length;
+      var fm = s.correct === fTotal ? "全对！本章考点一网打尽。" : "已完成一遍：答对即点亮考点，错了的会进错题本，回头再扫一遍。";
+      res = { title: "考点全覆盖完成", big: s.correct + " / " + s.list.length, bigLabel: "本次答对", lines: ["本章已覆盖 " + fCov + "/" + fTotal, "最高连击 ×" + s.maxCombo], msg: fm, newBadges: s.newBadges, buttons: [{ label: "再刷一遍", cls: "btn-line", fn: function () { startQuiz(s.chId, "full"); } }, { label: "返回车间", cls: "btn-main", fn: function () { openWorkshop(s.chId); } }] };
+      if (s.correct === fTotal) confetti(110);
+      sWin();
+    } else if (s.kind === "boss") {
+      var passed = s.correct >= 5;
+      var isNew = passed && !S.bossPassed[s.chId];
+      if (passed) { S.bossPassed[s.chId] = true; unlock("firstPass"); if (passedCount() >= CHS.length) unlock("director"); }
+      S.bossBest[s.chId] = Math.max(S.bossBest[s.chId] || 0, s.correct);
+      save(); renderTop();
+      var bmsg = passed ? (isNew ? "车间验收通过！图鉴「" + c.product + "」已入册，获得第 3 颗星。" : "验收通过，稳！") : "差一点，答对 5 题才过关；把错题扫一遍，再战一次。";
+      res = { title: passed ? "车间验收通过" : "车间验收未通过", big: s.correct + " / " + s.list.length, bigLabel: "答对题数", lines: ["最高连击 ×" + s.maxCombo, (passed ? "图鉴「" + c.product + "」" + (isNew ? "解锁" : "已拥有") : "还差 " + (5 - s.correct) + " 题过关")], msg: bmsg, newBadges: s.newBadges, buttons: [{ label: "返回车间", cls: "btn-main", fn: function () { openWorkshop(s.chId); } }, { label: "再验一次", cls: "btn-line", fn: function () { startQuiz(s.chId, "boss"); } }] };
+      if (passed) confetti(130);
+      sWin();
+    } else {
+      save(); renderTop();
+      var remain = wrongCount();
+      res = { title: "错题重练完成", big: s.correct + " / " + s.list.length, bigLabel: "本次记住", lines: ["错题本还剩 " + remain + " 题", "最高连击 ×" + s.maxCombo], msg: remain === 0 ? "错题清零，漂亮！" : "还剩的错题再刷一遍就会了。", newBadges: s.newBadges, buttons: [{ label: "返回错题本", cls: "btn-main", fn: function () { renderWrongView(); } }, { label: "继续练错题", cls: "btn-line", fn: function () { startWrongPractice(); } }] };
+      if (remain === 0) confetti(110);
+      sWin();
+    }
+    sess = null;
+    showResult(res);
+  }
+
+  /* ============ 小游戏引擎 ============ */
+  var gsess = null;
+  function startGame(chId, gi) {
+    var c = CH[chId], g = c.games[gi];
+    clearSessions();
+    gsess = { chId: chId, gi: gi, g: g, errors: 0, firstTry: 0, fb: null, busy: false, total: 0, newBadges: [] };
+    var t = g.type;
+    if (t === "classify") { gsess.idx = 0; gsess.itemErr = false; gsess.total = g.items.length; }
+    else if (t === "match") { gsess.sel = null; gsess.matched = {}; gsess.pe = {}; gsess.right = shuffle(g.pairs.map(function (p, i) { return { text: p.r, pi: i }; })); gsess.total = g.pairs.length; }
+    else if (t === "sort") { gsess.pool = shuffle(g.steps.map(function (x, i) { return { text: x, i: i }; })); gsess.seq = []; gsess.total = g.steps.length; }
+    else if (t === "param") { gsess.ri = 0; gsess.roundOk = false; gsess.vals = g.rounds[0].params.map(function (p) { return p.start; }); gsess.total = g.rounds.length; }
+    showView("game"); setTab("map"); renderGame();
+  }
+  function gameProgress(s) {
+    var t = s.g.type;
+    if (t === "classify") return "第 " + Math.min(s.idx + 1, s.total) + " / " + s.total + " 件";
+    if (t === "match") return "已配对 " + (Object.keys(s.matched).length) + " / " + s.total + " 对";
+    if (t === "sort") return "已排 " + s.seq.length + " / " + s.total + " 步";
+    return "第 " + (s.ri + 1) + " / " + s.total + " 轮";
+  }
+  function renderGame() {
+    if (!gsess) return;
+    var s = gsess, g = s.g;
+    var h = '<div class="game-wrap">';
+    h += '<div class="quiz-top"><button type="button" class="btn btn-ghost" data-act="game-back">← 返回车间</button><div class="quiz-title">' + esc(g.title) + '</div><span class="quiz-counter">' + gameProgress(s) + '</span></div>';
+    h += '<div class="gdesc">' + esc(g.desc) + '</div>';
+    h += '<div class="gcard">' + gameBody(s) + '</div></div>';
+    $("view-game").innerHTML = h;
+  }
+  function gameBody(s) {
+    var g = s.g, t = g.type, h = "";
+    if (t === "classify") {
+      var it = g.items[s.idx];
+      if (s.fb) h += '<div class="gfb ' + (s.fb.ok ? "ok" : "bad") + '">' + esc(s.fb.text) + '</div>';
+      h += '<div class="gitem">' + esc(it.text) + '</div>';
+      h += '<div class="bins">';
+      g.bins.forEach(function (b, i) { h += '<button type="button" class="bin" data-act="classify-bin" data-bin="' + i + '">' + esc(b) + '</button>'; });
+      h += '</div>';
+      return h;
+    }
+    if (t === "match") {
+      var allDone = Object.keys(s.matched).length >= g.pairs.length;
+      if (s.fb && !allDone) h += '<div class="gfb ' + (s.fb.ok ? "ok" : "bad") + '">' + esc(s.fb.text) + '</div>';
+      h += '<div class="mgrid"><div class="mcol">';
+      g.pairs.forEach(function (p, i) {
+        var dn = !!s.matched[i];
+        h += '<button type="button" class="ml' + (dn ? " done" : "") + (s.sel === i && !dn ? " sel" : "") + '" data-act="match-left" data-i="' + i + '"' + (dn ? " disabled" : "") + '>' + esc(p.l) + '</button>';
+      });
+      h += '</div><div class="mcol">';
+      s.right.forEach(function (r, i) {
+        var dn = !!s.matched[r.pi];
+        h += '<button type="button" class="mr' + (dn ? " done" : "") + '" data-act="match-right" data-i="' + i + '"' + (dn ? " disabled" : "") + '>' + esc(r.text) + '</button>';
+      });
+      h += '</div></div>';
+      return h;
+    }
+    if (t === "sort") {
+      if (s.fb) h += '<div class="gfb ' + (s.fb.ok ? "ok" : "bad") + '">' + esc(s.fb.text) + '</div>';
+      h += '<div class="seq">';
+      g.steps.forEach(function (st, i) {
+        var filled = i < s.seq.length;
+        h += '<div class="slot' + (filled ? " filled" : "") + '"><span class="sno">' + (i + 1) + '</span>' + (filled ? esc(s.seq[i].text) : "待排入") + '</div>';
+      });
+      h += '</div><div class="pool">';
+      s.pool.forEach(function (p, i) { h += '<button type="button" class="chip" data-act="sort-pick" data-i="' + i + '">' + esc(p.text) + '</button>'; });
+      h += '</div>';
+      return h;
+    }
+    if (t === "param") {
+      var r = g.rounds[s.ri];
+      h += '<div class="pask">' + esc(r.ask) + '</div>';
+      r.params.forEach(function (p, i) {
+        h += '<div class="prow"><div class="plabel">' + esc(p.label) + '</div><input type="range" data-pv="' + i + '" min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' + s.vals[i] + '"><div class="pval" id="pv' + i + '">' + s.vals[i] + esc(p.unit) + '</div></div>';
+      });
+      if (s.roundOk) {
+        h += '<div class="gfb ok">✓ 调对了！</div><div class="gexp">' + esc(r.exp) + '<span>第 ' + s.chId + ' 章 · ' + esc(r.sec) + '</span></div>';
+        h += '<button type="button" class="btn-reveal" data-act="param-next">' + (s.ri >= g.rounds.length - 1 ? "完成本游戏" : "下一轮") + '</button>';
+      } else {
+        if (s.fb) h += '<div class="gfb bad">' + esc(s.fb) + '</div>';
+        h += '<button type="button" class="btn-reveal" data-act="param-submit">确认参数</button>';
+      }
+      return h;
+    }
+    return "";
+  }
+  function finishGame() {
+    if (!gsess) return;
+    var s = gsess;
+    s.busy = true;
+    var g = s.g, gid = s.chId + "_" + s.gi;
+    var firstDone = !S.doneGames[gid];
+    S.doneGames[gid] = true;
+    if (firstDone) S.points = (S.points || 0) + 15;
+    if (doneGameCount() >= 10) unlock("gamer10");
+    save(); renderTop();
+    var perfect = s.errors === 0;
+    var res = {
+      title: g.title + " · 完成",
+      big: s.firstTry + " / " + s.total, bigLabel: "一次做对",
+      lines: ["失误 " + s.errors + " 次"],
+      note: g.exp || "",
+      msg: perfect ? "零失误，漂亮！" : "完成了！错的那几处再看一遍就记住了。",
+      newBadges: s.newBadges,
+      buttons: [
+        { label: "返回车间", cls: "btn-main", fn: function () { openWorkshop(s.chId); } },
+        { label: "再玩一遍", cls: "btn-line", fn: function () { startGame(s.chId, s.gi); } }
+      ]
+    };
+    if (perfect) confetti(90);
+    sWin();
+    gsess = null;
+    showResult(res);
+  }
+
+  /* ============ 简答关（昨日 49 题） ============ */
+  var CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+  var qaView = { mode: "card", ch: 0, onlyWrong: false, shuffle: false, order: [], pos: 0, reveal: false, hintOn: false };
+
+  function pointsHtmlQ(it) {
+    var h = "";
+    for (var b = 0; b < it.points.length; b++) {
+      var blk = it.points[b];
+      if (blk.label) h += '<div class="pblock-label">' + esc(blk.label) + "</div>";
+      h += '<ul class="plist">';
+      for (var i = 0; i < blk.items.length; i++) h += '<li><span class="pnum">' + (CIRCLED.charAt(i) || "·") + '</span><span class="ptext">' + esc(blk.items[i]) + "</span></li>";
+      h += "</ul>";
+    }
+    return h;
+  }
+  function qaPool() {
+    if (qaView.onlyWrong) return QA.filter(function (q) { return S.qaWrong[q.no]; });
+    if (qaView.ch) return QA.filter(function (q) { return q.ch === qaView.ch; });
+    return QA.slice();
+  }
+  function qaBuildOrder() {
+    var base = qaPool();
+    qaView.order = qaView.shuffle ? shuffle(base.slice()) : base;
+    if (qaView.pos >= qaView.order.length) qaView.pos = 0;
+    qaView.reveal = false; qaView.hintOn = false;
+  }
+  function goQA(chId, onlyWrong) {
+    clearSessions();
+    qaView.onlyWrong = !!onlyWrong;
+    if (onlyWrong) qaView.mode = "card";
+    qaView.ch = onlyWrong ? 0 : (chId || 0);
+    qaView.pos = 0;
+    qaBuildOrder();
+    showView("qa"); setTab("qa"); renderQA();
+  }
+  function renderQA() {
+    var pool = qaPool();
+    if (!qaView.order.length && pool.length) qaBuildOrder();
+    var list = qaView.onlyWrong ? pool : qaView.order;
+    if (!list.length && pool.length) { qaBuildOrder(); list = qaView.order; }
+    var masteredAll = qaMasteredCount();
+    var h = '<div class="qa-wrap">';
+    h += '<div class="qa-head"><div class="qa-head-left"><h2>简答关 · 49 道简答题</h2></div>';
+    h += '<div class="qa-head-right"><div class="qa-prog">已掌握 <b>' + masteredAll + '</b> / ' + QA.length + '</div><div class="bar" style="max-width:none"><div class="bar-fill" style="width:' + Math.round(masteredAll * 100 / QA.length) + '%"></div></div></div></div>';
+    h += '<div class="qatool"><div class="qachips">';
+    h += '<button type="button" class="chip small' + (!qaView.onlyWrong && !qaView.ch ? " active" : "") + '" data-act="qa-chip" data-ch="0">全部 ' + QA.length + '</button>';
+    CHS.forEach(function (c) {
+      var n = 0, d = 0;
+      QA.forEach(function (q) { if (q.ch === c.id) { n++; if (S.qaMastered[q.no]) d++; } });
+      if (!n) return;
+      h += '<button type="button" class="chip small' + (!qaView.onlyWrong && qaView.ch === c.id ? " active" : "") + '" data-act="qa-chip" data-ch="' + c.id + '">第' + c.id + '章 ' + esc(c.short) + ' ' + d + '/' + n + '</button>';
+    });
+    h += '</div><div class="qa-right">';
+    if (qaView.mode === "card") h += '<label class="switch"><input type="checkbox" id="qaShuffle"' + (qaView.shuffle ? " checked" : "") + '><span>乱序</span></label>';
+    h += '<div class="seg"><button type="button" data-act="qa-mode" data-mode="browse"' + (qaView.mode === "browse" ? ' class="active"' : "") + '>背记清单</button><button type="button" data-act="qa-mode" data-mode="card"' + (qaView.mode === "card" ? ' class="active"' : "") + '>翻卡自测</button></div></div></div>';
+    if (qaView.onlyWrong && list.length) h += '<div class="qa-notice">当前只显示待巩固的简答题 ' + list.length + ' 题 <button type="button" class="linkbtn" data-act="go-qa" data-ch="0">看全部</button></div>';
+    if (!list.length) {
+      h += '<div class="empty"><p>这里没有简答题</p><span>' + (qaView.onlyWrong ? "错题已经清空，去翻卡自测继续练吧" : "换个章节看看") + '</span>' + (qaView.onlyWrong ? '<div style="margin-top:10px"><button type="button" class="btn btn-line" data-act="go-qa" data-ch="0">看全部简答</button></div>' : "") + '</div></div>';
+      $("view-qa").innerHTML = h; return;
+    }
+    if (qaView.mode === "browse") {
+      h += '<div class="qalist">';
+      list.forEach(function (q) {
+        var done = !!S.qaMastered[q.no];
+        h += '<article class="qacard"><div class="qacard-head"><span class="nochip">题 ' + q.no + '</span><span class="modtag">第 ' + q.ch + ' 章 · ' + esc(q.mod) + '</span>' + (S.qaWrong[q.no] ? '<span class="state-tag bad">待巩固</span>' : "") + '<button type="button" class="donebtn' + (done ? " on" : "") + '" data-act="qa-toggle" data-no="' + q.no + '">' + (done ? "已掌握 ✓" : "标记已掌握") + '</button></div>';
+        h += '<div class="qatext">' + esc(q.q) + '</div><div class="qa-ans">' + pointsHtmlQ(q) + '</div><div class="tipbox">' + esc(q.tip) + '</div></article>';
+      });
+      h += '</div>';
+    } else {
+      var it = list[qaView.pos];
+      var done2 = !!S.qaMastered[it.no];
+      h += '<div class="cardwrap"><div class="cardpos"><span>第 ' + (qaView.pos + 1) + ' / ' + list.length + ' 张</span><span>' + (done2 ? "已掌握" : "") + '</span></div>';
+      h += '<div class="flashcard"><span class="fc-mod">题 ' + it.no + ' · 第 ' + it.ch + ' 章 · ' + esc(it.mod) + '</span><div class="fc-q">' + esc(it.q) + '</div>';
+      if (!qaView.reveal) {
+        h += '<div class="hint-area"><button type="button" class="btn-hint" data-act="qa-hint">' + (qaView.hintOn ? "收起提示" : "给点提示") + '</button>';
+        if (qaView.hintOn) h += '<div class="hintbox">' + esc(it.hint) + '</div>';
+        h += '</div><div class="fc-actions"><button type="button" class="btn-reveal" data-act="qa-reveal">显示答案</button></div>';
+      } else {
+        h += '<div class="fc-a"><div class="qa-ans">' + pointsHtmlQ(it) + '</div><div class="tipbox">' + esc(it.tip) + '</div></div>';
+        h += '<div class="fc-actions"><button type="button" class="btn-bad" data-act="qa-grade" data-g="0">再练练</button><button type="button" class="btn-good" data-act="qa-grade" data-g="1">记住了</button></div>';
+      }
+      h += '</div></div>';
+    }
+    h += '</div>';
+    $("view-qa").innerHTML = h;
+  }
+
+  /* ============ 工艺手册 ============ */
+  var bookKeyword = "";
+  function renderBook() {
+    var h = '<div class="book-head"><input id="bookSearch" class="search" type="search" placeholder="搜知识点关键词，如：热原、HLB、崩解时限、栓剂" value="' + esc(bookKeyword) + '" autocomplete="off"></div>';
+    h += '<p class="hint" id="bookHint"></p><div id="bookList"></div>';
+    $("view-book").innerHTML = h;
+    updateBookList();
+  }
+  function updateBookList() {
+    var kw = (bookKeyword || "").trim().toLowerCase();
+    var hitCh = 0;
+    var list = "";
+    CHS.forEach(function (c) {
+      var notes = c.notes.filter(function (n) {
+        if (!kw) return true;
+        return (n[0] + " " + n[1]).toLowerCase().indexOf(kw) >= 0;
+      });
+      if (!notes.length) return;
+      hitCh++;
+      list += '<div class="bcard"><div class="bcard-head"><span class="cno">第 ' + c.id + ' 章</span>' + esc(c.title) + '</div>';
+      notes.forEach(function (n) { list += '<div class="note-item"><b>' + esc(n[0]) + '</b><p>' + esc(n[1]) + '</p></div>'; });
+      list += '</div>';
+    });
+    $("bookHint").textContent = kw ? ("搜索“" + bookKeyword + "”：命中 " + hitCh + " 章") : ("共 10 章 · 把每章的必背卡放这里，随时翻。");
+    $("bookList").innerHTML = list || '<div class="empty"><p>没有找到相关知识点</p><span>换个关键词试试，比如“灭菌”“片剂”“崩解”</span></div>';
+  }
+
+  /* ============ 错题本 ============ */
+  function allWrongQs() {
+    var out = [];
+    CHS.forEach(function (c) { c.quiz.concat(c.boss, c.full || []).forEach(function (q) { if (S.wrong[q._key]) out.push(q); }); });
+    return out;
+  }
+  function renderWrongView() {
+    clearSessions();
+    var arr = allWrongQs();
+    var qarr = QA.filter(function (q) { return S.qaWrong[q.no]; });
+    var total = arr.length + qarr.length;
+    var h = '<div class="wrong-head"><div><h2>错题本</h2><p class="hint">' + (total ? "选择题错题 " + arr.length + " 题 · 简答题待巩固 " + qarr.length + " 题。练习中答对/记住了会自动移出。" : "答错的选择题、点“再练练”的简答题都会自动进来，答对/记住了自动离开。") + '</p></div><div class="wrong-actions">';
+    h += '<button type="button" class="btn btn-main" data-act="wrong-practice"' + (arr.length ? "" : " disabled") + '>开始错题重练（' + arr.length + '）</button>';
+    h += '<button type="button" class="btn btn-line" data-act="go-qa-wrong"' + (qarr.length ? "" : " disabled") + '>重练错题简答（' + qarr.length + '）</button></div></div>';
+    if (!total) {
+      h += '<div class="empty"><svg viewBox="0 0 64 64" fill="none" stroke="#A8B5AA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h36v30H14z"/><path d="M20 20V12h24v8"/><path d="M22 32h12M22 40h20"/></svg><p>错题本是空的</p><span>去车间地图或简答关练一练，答错的题会自动收进来</span></div>';
+    } else {
+      if (arr.length) {
+        h += '<h3 class="sect" style="font-size:15px;margin-top:14px">选择题错题（' + arr.length + '）</h3>';
+        arr.forEach(function (q) {
+          var c = CH[q._ch];
+          h += '<article class="wrong-card"><div class="bcard-head"><span class="cno">第 ' + q._ch + ' 章</span><span class="modtag">' + esc(c.short) + '</span></div>';
+          h += '<div class="wq">' + esc(q.q) + '</div>';
+          h += '<div class="wa">正确答案：' + LETTERS[q.ans] + '．' + esc(q.opts[q.ans]) + '</div>';
+          h += '<div class="we">' + esc(q.exp) + '</div>';
+          h += '<div class="ws">第 ' + q._ch + ' 章 · ' + esc(q.sec) + '</div>';
+          h += '<div class="wbtns"><button type="button" class="fixbtn" data-act="wrong-remove" data-key="' + q._key + '">已掌握，移出</button></div></article>';
+        });
+      }
+      if (qarr.length) {
+        h += '<h3 class="sect" style="font-size:15px;margin-top:14px">简答题待巩固（' + qarr.length + '）</h3>';
+        qarr.forEach(function (q) {
+          h += '<article class="qacard"><div class="qacard-head"><span class="nochip">题 ' + q.no + '</span><span class="modtag">第 ' + q.ch + ' 章 · ' + esc(q.mod) + '</span><button type="button" class="donebtn" data-act="qa-wrong-remove" data-no="' + q.no + '">已掌握，移出</button></div>';
+          h += '<div class="qatext">' + esc(q.q) + '</div><div class="qa-ans">' + pointsHtmlQ(q) + '</div><div class="tipbox">' + esc(q.tip) + '</div></article>';
+        });
+      }
+    }
+    $("view-wrong").innerHTML = h;
+    showView("wrong"); setTab("wrong");
+  }
+
+  /* ============ 事件委托 ============ */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    var ch = parseInt(el.getAttribute("data-ch") || "0", 10);
+
+    if (act === "tab") {
+      var tab = el.getAttribute("data-tab");
+      if (tab === "map") { renderMap(); }
+      else if (tab === "qa") { goQA(0); }
+      else if (tab === "book") { clearSessions(); renderBook(); showView("book"); setTab("book"); }
+      else if (tab === "wrong") { renderWrongView(); }
+      return;
+    }
+    if (act === "sound") { S.sound = !S.sound; save(); renderTop(); if (S.sound) sGood(); return; }
+    if (act === "reset") {
+      if (!window.confirm("确定清空全部进度吗？（车间、星级、工分、图鉴、成就都会重置）")) return;
+      var snd = S.sound; S = fresh(); S.sound = snd; save(); renderTop(); renderMap(); showToast("进度已重置"); return;
+    }
+    if (act === "go-qa") { goQA(ch); return; }
+    if (act === "go-qa-wrong") { goQA(0, true); return; }
+    if (act === "qa-chip") { qaView.ch = ch; qaView.onlyWrong = false; qaView.pos = 0; qaBuildOrder(); renderQA(); return; }
+    if (act === "qa-mode") {
+      qaView.mode = el.getAttribute("data-mode");
+      qaView.pos = 0; qaView.reveal = false; qaView.hintOn = false;
+      if (qaView.mode === "card") qaBuildOrder();
+      renderQA(); return;
+    }
+    if (act === "qa-hint") { if (!qaView.reveal) { qaView.hintOn = !qaView.hintOn; renderQA(); } return; }
+    if (act === "qa-reveal") { if (!qaView.reveal) { qaView.reveal = true; renderQA(); } return; }
+    if (act === "qa-toggle") {
+      var qno = parseInt(el.getAttribute("data-no"), 10);
+      if (S.qaMastered[qno]) { delete S.qaMastered[qno]; }
+      else {
+        S.qaMastered[qno] = 1; delete S.qaWrong[qno]; S.points = (S.points || 0) + 6;
+        if (qaMasteredCount() >= QA.length) unlock("qaAll");
+      }
+      save(); renderTop(); renderQA(); return;
+    }
+    if (act === "qa-wrong-remove") {
+      var qno2 = parseInt(el.getAttribute("data-no"), 10);
+      S.qaMastered[qno2] = 1; delete S.qaWrong[qno2];
+      if (qaMasteredCount() >= QA.length) unlock("qaAll");
+      save(); renderTop(); renderWrongView(); showToast("已移出错题本"); return;
+    }
+    if (act === "qa-grade") {
+      if (!qaView.reveal) return;
+      var lst = qaView.order;
+      if (!lst.length) return;
+      var itm = lst[qaView.pos];
+      var good = el.getAttribute("data-g") === "1";
+      if (good) {
+        var isNew = !S.qaMastered[itm.no];
+        S.qaMastered[itm.no] = 1; delete S.qaWrong[itm.no];
+        if (isNew) S.points = (S.points || 0) + 6;
+        if (qaMasteredCount() >= QA.length) unlock("qaAll");
+        sGood();
+      } else {
+        S.qaWrong[itm.no] = 1; delete S.qaMastered[itm.no];
+        sBad();
+      }
+      save(); renderTop();
+      var last = qaView.pos >= lst.length - 1;
+      qaView.pos = last ? 0 : qaView.pos + 1;
+      qaView.reveal = false; qaView.hintOn = false;
+      if (last) showToast("这一轮 " + lst.length + " 道简答过完了！");
+      renderQA();
+      return;
+    }
+    if (act === "open-workshop") { openWorkshop(ch); return; }
+    if (act === "start-game") { startGame(ch, parseInt(el.getAttribute("data-gi"), 10)); return; }
+    if (act === "start-quiz") { startQuiz(ch, el.getAttribute("data-kind")); return; }
+    if (act === "quiz-quit") {
+      if (sess) { var k = sess.kind, cid = sess.chId; sess = null; if (k === "wrong") { renderWrongView(); } else { openWorkshop(cid); } }
+      return;
+    }
+    if (act === "quiz-hint") { if (sess && !sess.revealed) { sess.hintOn = !sess.hintOn; renderQuiz(); } return; }
+    if (act === "quiz-opt") {
+      if (!sess || sess.revealed) return;
+      var i = parseInt(el.getAttribute("data-i"), 10);
+      var q = sess.list[sess.idx];
+      sess.chosen = i; sess.revealed = true;
+      recordAnswer(q, i === q.ans);
+      renderQuiz();
+      return;
+    }
+    if (act === "quiz-next") {
+      if (!sess) return;
+      sess.idx++;
+      if (sess.idx >= sess.list.length) { finishQuizSession(); return; }
+      sess.chosen = null; sess.revealed = false; sess.hintOn = false;
+      renderQuiz();
+      return;
+    }
+    if (act === "game-back") { openWorkshop(gsess ? gsess.chId : (sess ? sess.chId : 1)); return; }
+    if (act === "res-btn") {
+      var ri = parseInt(el.getAttribute("data-i"), 10);
+      if (lastRes && lastRes.buttons && lastRes.buttons[ri]) lastRes.buttons[ri].fn();
+      return;
+    }
+    if (act === "classify-bin") {
+      if (!gsess || gsess.busy) return;
+      var s = gsess, g = s.g, bi = parseInt(el.getAttribute("data-bin"), 10), it = g.items[s.idx];
+      if (bi === it.bin) {
+        if (!s.itemErr) { s.firstTry++; S.points = (S.points || 0) + 5; }
+        s.fb = { ok: true, text: "✓ " + it.why };
+        s.busy = true; save(); renderTop(); sGood(); renderGame();
+        setTimeout(function () {
+          if (!gsess || gsess !== s) return;
+          s.busy = false; s.fb = null; s.idx++; s.itemErr = false;
+          if (s.idx >= g.items.length) finishGame(); else renderGame();
+        }, 850);
+      } else {
+        s.errors++; s.itemErr = true;
+        s.fb = { ok: false, text: "✗ 放错啦——" + it.why };
+        save(); renderTop(); sBad(); renderGame();
+      }
+      return;
+    }
+    if (act === "match-left") {
+      if (!gsess || gsess.busy) return;
+      var s2 = gsess, li = parseInt(el.getAttribute("data-i"), 10);
+      if (s2.matched[li]) return;
+      s2.sel = li; s2.fb = null; renderGame();
+      return;
+    }
+    if (act === "match-right") {
+      if (!gsess || gsess.busy) return;
+      var s3 = gsess, ridx = parseInt(el.getAttribute("data-i"), 10);
+      var opt = s3.right[ridx];
+      if (s3.matched[opt.pi]) return;
+      if (s3.sel === null) { showToast("先选左边的一项，再选右边"); return; }
+      if (opt.pi === s3.sel) {
+        if (!s3.pe[s3.sel]) { s3.firstTry++; S.points = (S.points || 0) + 5; }
+        s3.matched[s3.sel] = true;
+        s3.fb = { ok: true, text: "✓ 配对成功！" };
+        s3.sel = null; save(); renderTop(); sGood(); renderGame();
+        if (Object.keys(s3.matched).length >= s3.g.pairs.length) {
+          s3.busy = true; s3.fb = { ok: true, text: "✓ 全部配对成功！" }; renderGame();
+          setTimeout(function () { if (gsess === s3) finishGame(); }, 850);
+        }
+      } else {
+        s3.errors++; s3.pe[s3.sel] = true;
+        s3.fb = { ok: false, text: "✗ 这两项不配对，再想想～" };
+        save(); renderTop(); sBad(); renderGame();
+      }
+      return;
+    }
+    if (act === "sort-pick") {
+      if (!gsess || gsess.busy) return;
+      var s4 = gsess, pi = parseInt(el.getAttribute("data-i"), 10), p = s4.pool[pi];
+      if (!p) return;
+      if (p.i === s4.seq.length) {
+        s4.seq.push(p); s4.pool.splice(pi, 1); s4.firstTry++; S.points = (S.points || 0) + 5;
+        s4.fb = { ok: true, text: "✓ 第 " + s4.seq.length + " 步：" + p.text };
+        save(); renderTop(); sGood(); renderGame();
+        if (s4.seq.length >= s4.g.steps.length) {
+          s4.busy = true; s4.fb = { ok: true, text: "✓ 工艺流程排好了！" }; renderGame();
+          setTimeout(function () { if (gsess === s4) finishGame(); }, 900);
+        }
+      } else {
+        s4.errors++; s4.fb = { ok: false, text: "✗ 这一步不对，再想想～" };
+        save(); renderTop(); sBad(); renderGame();
+      }
+      return;
+    }
+    if (act === "param-submit") {
+      if (!gsess || gsess.busy || gsess.roundOk) return;
+      var s5 = gsess, r = s5.g.rounds[s5.ri], bad = [];
+      r.params.forEach(function (p, i) { if (s5.vals[i] < p.tmin || s5.vals[i] > p.tmax) bad.push(p.label); });
+      if (!bad.length) {
+        s5.roundOk = true; s5.fb = null; s5.firstTry++; S.points = (S.points || 0) + 8;
+        save(); renderTop(); sGood(); renderGame();
+      } else {
+        s5.errors++; s5.fb = "还差一点：" + bad.join("、") + " 没调到位，再调调看～";
+        save(); renderTop(); sBad(); renderGame();
+      }
+      return;
+    }
+    if (act === "param-next") {
+      if (!gsess || !gsess.roundOk) return;
+      var s6 = gsess; s6.ri++;
+      if (s6.ri >= s6.g.rounds.length) { finishGame(); return; }
+      s6.roundOk = false; s6.fb = null; s6.vals = s6.g.rounds[s6.ri].params.map(function (p) { return p.start; });
+      renderGame();
+      return;
+    }
+    if (act === "wrong-practice") { startWrongPractice(); return; }
+    if (act === "wrong-remove") {
+      var key = el.getAttribute("data-key");
+      if (S.wrong[key]) { delete S.wrong[key]; save(); renderTop(); renderWrongView(); showToast("已移出错题本"); }
+      return;
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "qaShuffle") { qaView.shuffle = t.checked; qaView.pos = 0; qaBuildOrder(); renderQA(); return; }
+    if (t.id === "bookSearch") { bookKeyword = t.value; updateBookList(); return; }
+    if (t.getAttribute && t.getAttribute("data-pv") !== null && gsess && gsess.g.type === "param") {
+      var i = parseInt(t.getAttribute("data-pv"), 10);
+      gsess.vals[i] = parseInt(t.value, 10);
+      var lab = $("pv" + i);
+      if (lab) lab.textContent = t.value + gsess.g.rounds[gsess.ri].params[i].unit;
+    }
+  });
+
+  /* ---------- 启动 ---------- */
+  renderTop();
+  renderMap();
+})();
+</script>
+</body>
+</html>
